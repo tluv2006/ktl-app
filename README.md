@@ -1,7 +1,11 @@
+<p align="center"><img src="public/img/banner.webp" alt="KTL Magic: The Gathering League" width="100%"></p>
+
 # KTL Commander League app
 
 The site, API and Discord bot for the KTL Gaming Commander league and the Alaska tournament week (Dec 26 2026 to Jan 1 2027).
 Live at **https://ktl.gridconnectllc.com**.
+
+Screenshots were taken from this code with sample battles; card images come from Scryfall.
 
 ## What's in it
 
@@ -15,6 +19,32 @@ Live at **https://ktl.gridconnectllc.com**.
 | Infrastructure | `infra/template.yaml` | CloudFormation for everything: S3 + CloudFront (+ WAF), Cognito, DynamoDB, the Lambdas, schedules, custom domain, budget alert. |
 
 All data lives in one DynamoDB table with pod-scoped keys (`pk = POD#<pod>`), so more pods can be added later without mixing data.
+
+## Screenshots
+
+| | |
+|---|---|
+| **Home** with the live countdown<br><img src="docs/screenshots/home.webp" width="420"> | **Life Counter** with a slab battle locked in from Discord<br><img src="docs/screenshots/life-slab-battle.webp" width="420"> |
+| **Slab reveal**: the card back floats in space<br><img src="docs/screenshots/reveal-float.webp" width="420"> | ...then spins and pops with fireworks<br><img src="docs/screenshots/reveal.webp" width="420"> |
+| **The Vault**: slabs up for grabs, entered from Discord<br><img src="docs/screenshots/vault.webp" width="420"> | **Decks** as Magic cards with color pips and art<br><img src="docs/screenshots/decks.webp" width="420"> |
+| **Spin Wheel** with commander art<br><img src="docs/screenshots/wheel.webp" width="420"> | **Cash Shop** prize tiles<br><img src="docs/screenshots/shop.webp" width="420"> |
+| **Standings** podium<br><img src="docs/screenshots/standings.webp" width="420"> | **Mode Dice**<br><img src="docs/screenshots/mode-dice.webp" width="420"> |
+
+On a phone, with the bottom tab bar:
+
+<p><img src="docs/screenshots/phone-home.webp" width="260"> <img src="docs/screenshots/phone-decks.webp" width="260"></p>
+
+The Discord bot in #battle-request and #slab-entry (mockup built from the bot's real messages):
+
+<img src="docs/screenshots/discord-bot.webp" width="520">
+
+## Brand
+
+| Banner | Logo | Wordmark | Icon |
+|---|---|---|---|
+| <img src="docs/brand/banner.png" width="300"> | <img src="docs/brand/logo-arcane.png" width="150"> | <img src="docs/brand/wordmark-ktl.png" width="70"> | <img src="docs/brand/icon-d20.png" width="70"> |
+
+Full-size originals are in `docs/brand/`. The site uses trimmed web versions from `public/img/` (banner, transparent logo, wordmark used as the site icon).
 
 ## Roles
 
