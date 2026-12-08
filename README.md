@@ -46,6 +46,34 @@ The Discord bot in #battle-request and #slab-entry (mockup built from the bot's 
 
 Full-size originals are in `docs/brand/`. The site uses trimmed web versions from `public/img/` (banner, transparent logo, wordmark used as the site icon).
 
+## How to use it
+
+### Discord bot commands
+
+| Where | Command or post | Who | What happens |
+|---|---|---|---|
+| #battle-request | `/battle start player1:@a player2:@b [player3 … player6] [title:"Name"]` | Anyone | Starts a slab battle with 2 to 6 Discord members (no bots). The line-up is locked in on the site's Life Counter page. |
+| #battle-request | `/battle winner player:@name` | Tluv (admin) only | Declares the winner of the running battle. Only that player can then press **Reveal** on the site. |
+| #slab-entry | `[[Card Name]]` | Anyone | Within a minute the bot replies with the card and a menu of printings. |
+| #slab-entry | `[[Card Name\|SET\|number]]`, for example `[[Forest\|EOE\|371]]` | Anyone | Same, but jumps straight to that exact printing. |
+| #slab-entry | Buttons on the bot reply: **Add Nonfoil**, **Add Foil** (or other finishes), **Not mine** | Only the person who posted | Confirms the printing and finish you own and adds the slab to the vault under your name, or cancels. |
+
+The bot also posts in #battle-request when a winner reveals their slab, and its pinned how-to messages in each channel come from `bot/guides.json`.
+
+### A slab battle, start to finish
+
+1. Players post slabs they are willing to give in **#slab-entry** with `[[Card]]` and confirm the printing and finish. They show up on the site's **Vault** page.
+2. Someone runs **`/battle start`** in **#battle-request** with 2 to 6 players. The battle appears, locked, on the **Life Counter** page.
+3. Play the game on the Life Counter.
+4. Tluv declares the winner with **`/battle winner`** (or **Declare winner** on the site).
+5. The winner signs in with Discord and presses **Reveal**: the card back floats, spins and flips to show a random slab from the vault, with fireworks.
+
+### On the site
+
+- **Sign in** with Discord (top right). Your Discord name and avatar are used.
+- **Cash Shop:** spend your own league points. Admin can buy for a player, refund and open or close the shop.
+- **Decks / Spin Wheel / Dice:** browse the pod's decks (new Moxfield links in the Discord decks forum are picked up every hour), spin for a random commander, roll gambit and mode dice.
+
 ## Roles
 
 - **Admin** (Cognito group `admin`): shop controls, buying for players, refunds, linking Discord accounts to players, declaring battle winners, vault management. Enforced on the server, not just hidden in the page.
