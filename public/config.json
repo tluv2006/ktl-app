@@ -1,0 +1,8 @@
+﻿{
+    "clientId":  "2iipvvom4rg2vtchclvc3c9nhq",
+    "userPoolId":  "us-east-1_NrENgMdmu",
+    "region":  "us-east-1",
+    "discord":  true,
+    "hostedUi":  "https://ktl-alaska-2026.auth.us-east-1.amazoncognito.com",
+    "apiUrl":  "https://07e6qhx5ld.execute-api.us-east-1.amazonaws.com"
+}

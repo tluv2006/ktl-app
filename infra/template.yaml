@@ -1,0 +1,683 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: KTL Gaming - tournament app (S3+CloudFront, Cognito, DynamoDB, Lambda+HTTP API, $10 budget)
+
+Parameters:
+  AppName:
+    Type: String
+    Default: ktl
+  BudgetEmail:
+    Type: String
+    Description: Email that receives the spend alerts
+  BudgetLimitUsd:
+    Type: Number
+    Default: 10
+  CognitoDomainPrefix:
+    Type: String
+    Description: Globally unique prefix for the hosted sign-in domain (lowercase letters, digits, hyphens)
+  EnableDiscord:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+    Description: Turn on Discord federation (see README note before enabling)
+  DiscordClientId:
+    Type: String
+    Default: unused
+  DiscordClientSecret:
+    Type: String
+    Default: unused
+    NoEcho: true
+  BridgeClientSecret:
+    Type: String
+    Default: unused
+    NoEcho: true
+    Description: Shared secret between Cognito and the Discord bridge (the deploy script generates it)
+  BridgeCodeBucket:
+    Type: String
+    Default: unused
+  SiteDomain:
+    Type: String
+    Default: ''
+    Description: Optional custom name for the site, e.g. ktl.gridconnectllc.com. Needs SiteZoneId.
+  SiteZoneId:
+    Type: String
+    Default: ''
+    Description: Route 53 hosted zone ID that holds SiteDomain.
+  DiscordGuildId:
+    Type: String
+    Default: ''
+    Description: Discord server ID for the deck watcher.
+  DecksChannelId:
+    Type: String
+    Default: ''
+    Description: Discord channel ID of the decks forum the watcher reads.
+  WatcherCodeKey:
+    Type: String
+    Default: ''
+    Description: S3 key of the packaged deck watcher (infra/deploy-watcher.ps1). Empty leaves the watcher off.
+  DiscordPublicKey:
+    Type: String
+    Default: ''
+    Description: Discord app Public Key (General Information). Used to check every interaction is really from Discord.
+  BattleChannelId:
+    Type: String
+    Default: ''
+    Description: Discord channel ID of battle-request, where /battle start is used and results are announced.
+  SlabChannelId:
+    Type: String
+    Default: ''
+    Description: Discord channel ID where people post [[Card Name]] to enter slabs.
+  AdminDiscordIds:
+    Type: String
+    Default: '1174175901014032457'
+    Description: Comma-separated Discord user IDs allowed to use /battle winner.
+  BotCodeKey:
+    Type: String
+    Default: ''
+    Description: S3 key of the packaged Discord bot (infra/setup-discord-bot.ps1). Empty leaves the bot off.
+  ApiCodeKey:
+    Type: String
+    Default: ''
+    Description: S3 key of the packaged API Lambda (infra/deploy-api.ps1). Empty keeps the small inline API.
+  BridgeCodeKey:
+    Type: String
+    Default: unused
+
+Conditions:
+  HasApiCode: !Not [!Equals [!Ref ApiCodeKey, '']]
+  HasDomain: !Not [!Equals [!Ref SiteDomain, '']]
+  HasBot: !And
+    - !Not [!Equals [!Ref BotCodeKey, '']]
+    - !Not [!Equals [!Ref DiscordPublicKey, '']]
+    - !Not [!Equals [!Ref DiscordGuildId, '']]
+  HasSlabPoll: !And
+    - !Condition HasBot
+    - !Not [!Equals [!Ref SlabChannelId, '']]
+  HasWatcher: !And
+    - !Not [!Equals [!Ref WatcherCodeKey, '']]
+    - !Not [!Equals [!Ref DiscordGuildId, '']]
+    - !Not [!Equals [!Ref DecksChannelId, '']]
+  UseDiscord: !Equals [!Ref EnableDiscord, 'true']
+
+Resources:
+  # ---------- Hosting ----------
+  SiteBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  SiteOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${AppName}-oac-${AWS::StackName}'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  SiteWebAcl:
+    Type: AWS::WAFv2::WebACL
+    Properties:
+      Name: !Sub '${AppName}-site-acl'
+      Scope: CLOUDFRONT
+      DefaultAction: { Allow: {} }
+      VisibilityConfig: { SampledRequestsEnabled: true, CloudWatchMetricsEnabled: true, MetricName: !Sub '${AppName}-site-acl' }
+      Rules:
+        - Name: rate-limit-per-ip
+          Priority: 1
+          Action: { Block: {} }
+          Statement: { RateBasedStatement: { Limit: 1000, AggregateKeyType: IP } }
+          VisibilityConfig: { SampledRequestsEnabled: true, CloudWatchMetricsEnabled: true, MetricName: rate-limit-per-ip }
+        - Name: aws-common-rules
+          Priority: 2
+          OverrideAction: { None: {} }
+          Statement: { ManagedRuleGroupStatement: { VendorName: AWS, Name: AWSManagedRulesCommonRuleSet } }
+          VisibilityConfig: { SampledRequestsEnabled: true, CloudWatchMetricsEnabled: true, MetricName: aws-common-rules }
+
+  SiteCert:
+    Type: AWS::CertificateManager::Certificate
+    Condition: HasDomain
+    Properties:
+      DomainName: !Ref SiteDomain
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - { DomainName: !Ref SiteDomain, HostedZoneId: !Ref SiteZoneId }
+
+  SiteDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        WebACLId: !GetAtt SiteWebAcl.Arn
+        Aliases: !If [HasDomain, [!Ref SiteDomain], !Ref AWS::NoValue]
+        ViewerCertificate: !If
+          - HasDomain
+          - { AcmCertificateArn: !Ref SiteCert, SslSupportMethod: sni-only, MinimumProtocolVersion: TLSv1.2_2021 }
+          - !Ref AWS::NoValue
+        DefaultRootObject: index.html
+        PriceClass: PriceClass_100
+        HttpVersion: http2
+        Origins:
+          - Id: site
+            DomainName: !GetAtt SiteBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt SiteOAC.Id
+            S3OriginConfig: { OriginAccessIdentity: '' }
+        DefaultCacheBehavior:
+          TargetOriginId: site
+          ViewerProtocolPolicy: redirect-to-https
+          Compress: true
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6  # Managed-CachingOptimized
+        CustomErrorResponses:
+          - { ErrorCode: 403, ResponseCode: 200, ResponsePagePath: /index.html }
+          - { ErrorCode: 404, ResponseCode: 200, ResponsePagePath: /index.html }
+
+  SiteDnsA:
+    Type: AWS::Route53::RecordSet
+    Condition: HasDomain
+    Properties:
+      HostedZoneId: !Ref SiteZoneId
+      Name: !Ref SiteDomain
+      Type: A
+      AliasTarget: { DNSName: !GetAtt SiteDistribution.DomainName, HostedZoneId: Z2FDTNDATAQYW2 }
+  SiteDnsAAAA:
+    Type: AWS::Route53::RecordSet
+    Condition: HasDomain
+    Properties:
+      HostedZoneId: !Ref SiteZoneId
+      Name: !Ref SiteDomain
+      Type: AAAA
+      AliasTarget: { DNSName: !GetAtt SiteDistribution.DomainName, HostedZoneId: Z2FDTNDATAQYW2 }
+
+  SiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref SiteBucket
+      PolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal: { Service: cloudfront.amazonaws.com }
+            Action: s3:GetObject
+            Resource: !Sub '${SiteBucket.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${SiteDistribution}'
+
+  # ---------- Auth ----------
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub '${AppName}-users'
+      AutoVerifiedAttributes: [email]
+      UsernameAttributes: [email]
+      AdminCreateUserConfig: { AllowAdminCreateUserOnly: false }
+      Policies:
+        PasswordPolicy: { MinimumLength: 10, RequireLowercase: true, RequireNumbers: true, RequireUppercase: false, RequireSymbols: false }
+
+  AdminGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { GroupName: admin, UserPoolId: !Ref UserPool, Description: Tournament organizers }
+
+  PlayerGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { GroupName: player, UserPoolId: !Ref UserPool, Description: Players }
+
+  UserPoolDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties: { Domain: !Ref CognitoDomainPrefix, UserPoolId: !Ref UserPool }
+
+  # ---------- Discord bridge ----------
+  # Discord is OAuth2 only (no OIDC sub claim), so this small Lambda presents it to Cognito as a standard OIDC provider.
+  BridgeRole:
+    Type: AWS::IAM::Role
+    Condition: UseDiscord
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement:
+          - { Effect: Allow, Principal: { Service: lambda.amazonaws.com }, Action: sts:AssumeRole }
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: key
+          PolicyDocument:
+            Statement:
+              - Effect: Allow
+                Action: [ssm:GetParameter, ssm:PutParameter]
+                Resource: !Sub 'arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${AppName}/${AWS::StackName}/bridge-key'
+
+  BridgeFunction:
+    Type: AWS::Lambda::Function
+    Condition: UseDiscord
+    Properties:
+      Runtime: nodejs24.x
+      Handler: index.handler
+      Role: !GetAtt BridgeRole.Arn
+      Timeout: 15
+      MemorySize: 256
+      Code: { S3Bucket: !Ref BridgeCodeBucket, S3Key: !Ref BridgeCodeKey }
+      Environment:
+        Variables:
+          KEY_PARAM: !Sub '/${AppName}/${AWS::StackName}/bridge-key'
+          BRIDGE_CLIENT_ID: cognito-bridge
+          BRIDGE_CLIENT_SECRET: !Ref BridgeClientSecret
+          DISCORD_CLIENT_ID: !Ref DiscordClientId
+          DISCORD_CLIENT_SECRET: !Ref DiscordClientSecret
+          COGNITO_DOMAIN: !Sub 'https://${CognitoDomainPrefix}.auth.${AWS::Region}.amazoncognito.com'
+
+  BridgeUrl:
+    Type: AWS::Lambda::Url
+    Condition: UseDiscord
+    Properties: { TargetFunctionArn: !Ref BridgeFunction, AuthType: NONE }
+
+  BridgeUrlPermission:
+    Type: AWS::Lambda::Permission
+    Condition: UseDiscord
+    Properties: { Action: lambda:InvokeFunctionUrl, FunctionName: !Ref BridgeFunction, Principal: '*', FunctionUrlAuthType: NONE }
+
+  BridgeInvokePermission:
+    Type: AWS::Lambda::Permission
+    Condition: UseDiscord
+    Properties: { Action: lambda:InvokeFunction, FunctionName: !Ref BridgeFunction, Principal: '*', InvokedViaFunctionUrl: true }
+
+  DiscordProvider:
+    Type: AWS::Cognito::UserPoolIdentityProvider
+    Condition: UseDiscord
+    DependsOn: [BridgeUrlPermission, BridgeInvokePermission]
+    Properties:
+      UserPoolId: !Ref UserPool
+      ProviderName: Discord
+      ProviderType: OIDC
+      ProviderDetails:
+        client_id: cognito-bridge
+        client_secret: !Ref BridgeClientSecret
+        attributes_request_method: GET
+        oidc_issuer: !Join ['', ['https://', !Select [2, !Split ['/', !GetAtt BridgeUrl.FunctionUrl]]]]
+        authorize_scopes: openid email profile
+      AttributeMapping:
+        email: email
+        name: name
+        picture: picture
+        username: sub
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref UserPool
+      ClientName: !Sub '${AppName}-web'
+      GenerateSecret: false
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [code]
+      AllowedOAuthScopes: [openid, email, profile]
+      CallbackURLs:
+        - !Sub 'https://${SiteDistribution.DomainName}/'
+        - !If [HasDomain, !Sub 'https://${SiteDomain}/', !Ref AWS::NoValue]
+        - http://127.0.0.1:5173/
+      LogoutURLs:
+        - !Sub 'https://${SiteDistribution.DomainName}/'
+        - !If [HasDomain, !Sub 'https://${SiteDomain}/', !Ref AWS::NoValue]
+        - http://127.0.0.1:5173/
+      SupportedIdentityProviders: !If [UseDiscord, [COGNITO, !Ref DiscordProvider], [COGNITO]]
+      ExplicitAuthFlows: [ALLOW_USER_SRP_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+
+  # ---------- Data ----------
+  Table:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: pk, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: false }
+
+  # ---------- API ----------
+  ApiRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement:
+          - { Effect: Allow, Principal: { Service: lambda.amazonaws.com }, Action: sts:AssumeRole }
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: table
+          PolicyDocument:
+            Statement:
+              - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:Query, dynamodb:UpdateItem, dynamodb:DeleteItem]
+                Resource: !GetAtt Table.Arn
+              - !If
+                - HasWatcher
+                - { Effect: Allow, Action: lambda:InvokeFunction, Resource: !Sub 'arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:${AWS::StackName}-deck-watcher' }
+                - !Ref AWS::NoValue
+              - !If
+                - HasBot
+                - { Effect: Allow, Action: lambda:InvokeFunction, Resource: !Sub 'arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:${AWS::StackName}-discord-bot' }
+                - !Ref AWS::NoValue
+
+  ApiFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: nodejs24.x
+      Handler: index.handler
+      Role: !GetAtt ApiRole.Arn
+      Timeout: 10
+      MemorySize: 128
+      Environment:
+        Variables:
+          TABLE: !Ref Table
+          WATCHER_FN: !If [HasWatcher, !Sub '${AWS::StackName}-deck-watcher', '']
+          BOT_FN: !If [HasBot, !Sub '${AWS::StackName}-discord-bot', '']
+      Code: !If
+        - HasApiCode
+        - { S3Bucket: !Ref BridgeCodeBucket, S3Key: !Ref ApiCodeKey }
+        - ZipFile: |
+            const { DynamoDBClient } = require('@aws-sdk/client-dynamodb');
+            const { DynamoDBDocumentClient, PutCommand, QueryCommand } = require('@aws-sdk/lib-dynamodb');
+            const db = DynamoDBDocumentClient.from(new DynamoDBClient({}));
+            const T = process.env.TABLE;
+            const res = (code, body) => ({ statusCode: code, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+            // Routes: pod is always part of the key so pods stay isolated.
+            //   GET  /pods/{pod}/matches            list matches (any signed-in user)
+            //   POST /pods/{pod}/matches            log a match  (any signed-in user)
+            //   GET  /pods/{pod}/brackets           list scored decks
+            //   PUT  /pods/{pod}/brackets/{deck}    set a deck bracket (admin only)
+            exports.handler = async (e) => {
+              const claims = (e.requestContext.authorizer && e.requestContext.authorizer.jwt.claims) || {};
+              const isAdmin = String(claims['cognito:groups'] || '').includes('admin');
+              const pod = e.pathParameters.pod;
+              const route = e.routeKey;
+              const body = e.body ? JSON.parse(e.body) : {};
+              if (route === 'GET /pods/{pod}/matches') {
+                const r = await db.send(new QueryCommand({ TableName: T, KeyConditionExpression: 'pk = :p AND begins_with(sk, :s)', ExpressionAttributeValues: { ':p': 'POD#' + pod, ':s': 'MATCH#' } }));
+                return res(200, r.Items);
+              }
+              if (route === 'POST /pods/{pod}/matches') {
+                const { deck, winner, winTurn, players } = body;
+                if (!deck || !winner || !Number.isInteger(winTurn)) return res(400, { error: 'deck, winner, winTurn required' });
+                const item = { pk: 'POD#' + pod, sk: 'MATCH#' + new Date().toISOString(), deck, winner, winTurn, players: players || [], by: claims.sub };
+                await db.send(new PutCommand({ TableName: T, Item: item }));
+                return res(201, item);
+              }
+              if (route === 'GET /pods/{pod}/brackets') {
+                const r = await db.send(new QueryCommand({ TableName: T, KeyConditionExpression: 'pk = :p AND begins_with(sk, :s)', ExpressionAttributeValues: { ':p': 'POD#' + pod, ':s': 'BRACKET#' } }));
+                return res(200, r.Items);
+              }
+              if (route === 'PUT /pods/{pod}/brackets/{deck}') {
+                if (!isAdmin) return res(403, { error: 'admin only' });
+                const item = { pk: 'POD#' + pod, sk: 'BRACKET#' + decodeURIComponent(e.pathParameters.deck), bracket: body.bracket, notes: body.notes || '' };
+                await db.send(new PutCommand({ TableName: T, Item: item }));
+                return res(200, item);
+              }
+              return res(404, { error: 'not found' });
+            };
+
+  HttpApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Sub '${AppName}-api'
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins:
+          - !Sub 'https://${SiteDistribution.DomainName}'
+          - !If [HasDomain, !Sub 'https://${SiteDomain}', !Ref AWS::NoValue]
+          - 'http://127.0.0.1:5173'
+        AllowMethods: [GET, POST, PUT, OPTIONS]
+        AllowHeaders: [authorization, content-type]
+
+  # ---------- Deck watcher: reads the Discord decks forum every hour ----------
+  WatcherRole:
+    Type: AWS::IAM::Role
+    Condition: HasWatcher
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement:
+          - { Effect: Allow, Principal: { Service: lambda.amazonaws.com }, Action: sts:AssumeRole }
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: watcher
+          PolicyDocument:
+            Statement:
+              - { Effect: Allow, Action: [dynamodb:GetItem, dynamodb:PutItem], Resource: !GetAtt Table.Arn }
+              - { Effect: Allow, Action: ssm:GetParameter, Resource: !Sub 'arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${AppName}/${AWS::StackName}/discord-bot-token' }
+
+  WatcherFunction:
+    Type: AWS::Lambda::Function
+    Condition: HasWatcher
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-deck-watcher'
+      Runtime: nodejs24.x
+      Handler: index.handler
+      Role: !GetAtt WatcherRole.Arn
+      Timeout: 300
+      MemorySize: 256
+      ReservedConcurrentExecutions: 1
+      Environment:
+        Variables:
+          TABLE: !Ref Table
+          POD: ktl-2026
+          GUILD_ID: !Ref DiscordGuildId
+          CHANNEL_ID: !Ref DecksChannelId
+          TOKEN_PARAM: !Sub '/${AppName}/${AWS::StackName}/discord-bot-token'
+      Code: { S3Bucket: !Ref BridgeCodeBucket, S3Key: !Ref WatcherCodeKey }
+
+  WatcherSchedule:
+    Type: AWS::Events::Rule
+    Condition: HasWatcher
+    Properties:
+      Description: Check the Discord decks forum for new or edited decks
+      ScheduleExpression: rate(1 hour)
+      State: ENABLED
+      Targets: [{ Id: deck-watcher, Arn: !GetAtt WatcherFunction.Arn }]
+
+  WatcherSchedulePermission:
+    Type: AWS::Lambda::Permission
+    Condition: HasWatcher
+    Properties: { Action: lambda:InvokeFunction, FunctionName: !Ref WatcherFunction, Principal: events.amazonaws.com, SourceArn: !GetAtt WatcherSchedule.Arn }
+
+  # ---------- Discord bot: /battle commands, [[card]] slab entries, announcements ----------
+  BotRole:
+    Type: AWS::IAM::Role
+    Condition: HasBot
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement:
+          - { Effect: Allow, Principal: { Service: lambda.amazonaws.com }, Action: sts:AssumeRole }
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: bot
+          PolicyDocument:
+            Statement:
+              - { Effect: Allow, Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:Query, dynamodb:UpdateItem, dynamodb:DeleteItem], Resource: !GetAtt Table.Arn }
+              - { Effect: Allow, Action: ssm:GetParameter, Resource: !Sub 'arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${AppName}/${AWS::StackName}/discord-bot-token' }
+
+  BotFunction:
+    Type: AWS::Lambda::Function
+    Condition: HasBot
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-discord-bot'
+      Runtime: nodejs24.x
+      Handler: index.handler
+      Role: !GetAtt BotRole.Arn
+      Timeout: 20
+      MemorySize: 256
+      ReservedConcurrentExecutions: 5
+      Environment:
+        Variables:
+          TABLE: !Ref Table
+          POD: ktl-2026
+          PUBLIC_KEY: !Ref DiscordPublicKey
+          GUILD_ID: !Ref DiscordGuildId
+          BATTLE_CHANNEL_ID: !Ref BattleChannelId
+          SLAB_CHANNEL_ID: !Ref SlabChannelId
+          ADMIN_DISCORD_IDS: !Ref AdminDiscordIds
+          TOKEN_PARAM: !Sub '/${AppName}/${AWS::StackName}/discord-bot-token'
+          SITE_URL: !If [HasDomain, !Sub 'https://${SiteDomain}', !Sub 'https://${SiteDistribution.DomainName}']
+      Code: { S3Bucket: !Ref BridgeCodeBucket, S3Key: !Ref BotCodeKey }
+
+  BotUrl:
+    Type: AWS::Lambda::Url
+    Condition: HasBot
+    Properties: { TargetFunctionArn: !GetAtt BotFunction.Arn, AuthType: NONE }
+
+  BotUrlPermission:
+    Type: AWS::Lambda::Permission
+    Condition: HasBot
+    Properties: { Action: lambda:InvokeFunctionUrl, FunctionName: !Ref BotFunction, Principal: '*', FunctionUrlAuthType: NONE }
+
+  BotUrlInvokePermission:
+    Type: AWS::Lambda::Permission
+    Condition: HasBot
+    Properties: { Action: lambda:InvokeFunction, FunctionName: !Ref BotFunction, Principal: '*', InvokedViaFunctionUrl: true }
+
+  BotSlabPoll:
+    Type: AWS::Events::Rule
+    Condition: HasSlabPoll
+    Properties:
+      Description: Check the slab-entry channel for new [[card]] posts
+      ScheduleExpression: rate(1 minute)
+      State: ENABLED
+      Targets: [{ Id: slab-poll, Arn: !GetAtt BotFunction.Arn, Input: '{"task":"slab-poll"}' }]
+
+  BotSlabPollPermission:
+    Type: AWS::Lambda::Permission
+    Condition: HasSlabPoll
+    Properties: { Action: lambda:InvokeFunction, FunctionName: !Ref BotFunction, Principal: events.amazonaws.com, SourceArn: !GetAtt BotSlabPoll.Arn }
+
+  ApiAuthorizer:
+    Type: AWS::ApiGatewayV2::Authorizer
+    Properties:
+      ApiId: !Ref HttpApi
+      AuthorizerType: JWT
+      Name: cognito
+      IdentitySource: ['$request.header.Authorization']
+      JwtConfiguration:
+        Audience: [!Ref UserPoolClient]
+        Issuer: !Sub 'https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}'
+
+  ApiIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref HttpApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt ApiFunction.Arn
+      PayloadFormatVersion: '2.0'
+
+  RouteListMatches:
+    Type: AWS::ApiGatewayV2::Route
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'GET /pods/{pod}/matches', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+  RouteAddMatch:
+    Type: AWS::ApiGatewayV2::Route
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'POST /pods/{pod}/matches', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+  RouteListBrackets:
+    Type: AWS::ApiGatewayV2::Route
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'GET /pods/{pod}/brackets', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+  RouteSetBracket:
+    Type: AWS::ApiGatewayV2::Route
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'PUT /pods/{pod}/brackets/{deck}', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+
+  RouteShopGet:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: HasApiCode
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'GET /pods/{pod}/shop', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+  RouteShopBuy:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: HasApiCode
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'POST /pods/{pod}/shop/buy', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+  RouteShopRefund:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: HasApiCode
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'POST /pods/{pod}/shop/refund', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+  RouteShopState:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: HasApiCode
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'PUT /pods/{pod}/shop/state', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+  RouteLink:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: HasApiCode
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'PUT /pods/{pod}/links/{sub}', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+
+  RouteDecksGet:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: HasApiCode
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'GET /pods/{pod}/decks', AuthorizationType: NONE, Target: !Sub 'integrations/${ApiIntegration}' }
+  RouteDeckPut:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: HasApiCode
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'PUT /pods/{pod}/decks/{id}', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+  RouteDecksSync:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: HasApiCode
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'POST /pods/{pod}/decks/sync', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+
+  RouteBattlesGet:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: HasApiCode
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'GET /pods/{pod}/battles', AuthorizationType: NONE, Target: !Sub 'integrations/${ApiIntegration}' }
+  RouteBattlesPost:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: HasApiCode
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'POST /pods/{pod}/battles', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+  RouteVaultPost:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: HasApiCode
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'POST /pods/{pod}/vault', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+
+  ApiStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref HttpApi
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings: { ThrottlingBurstLimit: 20, ThrottlingRateLimit: 10 }
+
+  ApiPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref ApiFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub 'arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*'
+
+  # ---------- Budget guard (alerts only; AWS Budgets cannot stop resources) ----------
+  SpendBudget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetName: !Sub '${AppName}-monthly-cap'
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit: { Amount: !Ref BudgetLimitUsd, Unit: USD }
+      NotificationsWithSubscribers:
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 50, ThresholdType: PERCENTAGE }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref BudgetEmail }]
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 80, ThresholdType: PERCENTAGE }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref BudgetEmail }]
+        - Notification: { NotificationType: FORECASTED, ComparisonOperator: GREATER_THAN, Threshold: 100, ThresholdType: PERCENTAGE }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref BudgetEmail }]
+
+Outputs:
+  BotInteractionsUrl:
+    Condition: HasBot
+    Description: Paste into Discord Developer Portal > General Information > Interactions Endpoint URL
+    Value: !GetAtt BotUrl.FunctionUrl
+  DiscordRedirectUri:
+    Condition: UseDiscord
+    Value: !Join ['', ['https://', !Select [2, !Split ['/', !GetAtt BridgeUrl.FunctionUrl]], '/callback']]
+  SiteUrl: { Value: !If [HasDomain, !Sub 'https://${SiteDomain}', !Sub 'https://${SiteDistribution.DomainName}'] }
+  SiteBucketName: { Value: !Ref SiteBucket }
+  DistributionId: { Value: !Ref SiteDistribution }
+  ApiUrl: { Value: !GetAtt HttpApi.ApiEndpoint }
+  UserPoolId: { Value: !Ref UserPool }
+  UserPoolClientId: { Value: !Ref UserPoolClient }
+  HostedUiDomain: { Value: !Sub 'https://${CognitoDomainPrefix}.auth.${AWS::Region}.amazoncognito.com' }
+  TableName: { Value: !Ref Table }
