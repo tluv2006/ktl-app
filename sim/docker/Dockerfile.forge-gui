@@ -1,0 +1,7 @@
+# Forge desktop, shown in the browser through noVNC (jlesage/baseimage-gui). Forge itself comes from the shared forge-app volume.
+FROM jlesage/baseimage-gui:debian-12-v4
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends openjdk-17-jre fonts-dejavu-core \
+ && rm -rf /var/lib/apt/lists/*
+COPY startapp.sh /startapp.sh
+RUN chmod +x /startapp.sh && set-cont-env APP_NAME "Forge"

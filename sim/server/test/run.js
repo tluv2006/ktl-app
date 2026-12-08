@@ -1,0 +1,119 @@
+const assert = require('assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ktlsim-'));
+process.env.DATA_DIR = tmp;
+process.env.SCRYFALL_BASE = 'http://127.0.0.1:7911';
+process.env.FORGE_CMD = path.join(__dirname, 'fake-forge.sh');
+process.env.FORGE_USER_DIR = path.join(tmp, 'home', '.forge');
+const { parseText, moxId, toForgeDck } = require('../decks');
+const { makeParser, summarize } = require('../forge');
+
+let pass = 0;
+const t = (name, fn) => Promise.resolve().then(fn).then(() => { pass++; console.log('ok   ', name); }, e => { console.log('FAIL ', name, '\n', e); process.exitCode = 1; });
+
+(async () => {
+  await t('MTGA style with Commander section', () => {
+    const d = parseText('Commander\n1 Zurgo, Thunder\'s Decree (TDM) 237\n\nDeck\n1 Sol Ring (C21) 263\n30 Forest\n1 Brazen Borrower // Petty Theft (ELD) 39 *F*\n');
+    assert.deepStrictEqual(d.commanders.map(c => c.name), ["Zurgo, Thunder's Decree"]);
+    assert.strictEqual(d.main.length, 3);
+    assert.strictEqual(d.main[1].qty, 30);
+    assert.strictEqual(d.main[2].name, 'Brazen Borrower // Petty Theft');
+    assert.strictEqual(d.main[0].set, 'c21');
+  });
+  await t('Moxfield plain text, commander as tail block', () => {
+    const d = parseText('1 Sol Ring\n1x Arcane Signet\n98 Forest\n\n1 Sonic the Hedgehog\n');
+    assert.deepStrictEqual(d.commanders.map(c => c.name), ['Sonic the Hedgehog']);
+    assert.strictEqual(d.main.length, 3);
+  });
+  await t('"Commander:" header and sideboard skipped', () => {
+    const d = parseText('Commander:\n1 Derevi, Empyrial Tactician\nMainboard:\n1 Sol Ring\nSideboard:\n1 Lightning Bolt\n');
+    assert.strictEqual(d.commanders[0].name, 'Derevi, Empyrial Tactician');
+    assert.deepStrictEqual(d.main.map(c => c.name), ['Sol Ring']);
+  });
+  await t('ManaBox CSV export', () => {
+    const csv = 'Name,Set code,Set name,Collector number,Foil,Rarity,Quantity,ManaBox ID,Scryfall ID\n"Norman Osborn // Green Goblin",SPM,Marvel\'s Spider-Man,39,normal,mythic,1,1,x\nForest,EOE,Edge of Eternities,371,foil,common,35,2,y\n';
+    const d = parseText(csv);
+    assert.strictEqual(d.main.length, 2);
+    assert.strictEqual(d.main[1].qty, 35);
+    assert.strictEqual(d.main[0].name, 'Norman Osborn // Green Goblin');
+  });
+  await t('Moxfield id from link or bare id', () => {
+    assert.strictEqual(moxId('https://moxfield.com/decks/n5fraS2l7EWHpnsAPdKjfg'), 'n5fraS2l7EWHpnsAPdKjfg');
+    assert.strictEqual(moxId('n5fraS2l7EWHpnsAPdKjfg'), 'n5fraS2l7EWHpnsAPdKjfg');
+    assert.strictEqual(moxId('hello'), null);
+  });
+  await t('Forge .dck: front face for DFC/adventure, full name for split', () => {
+    const dck = toForgeDck({ name: 'Test', commanders: [{ qty: 1, name: 'Sonic the Hedgehog' }], main: [{ qty: 1, name: 'Brazen Borrower // Petty Theft' }, { qty: 1, name: 'Fire // Ice' }] },
+      { 'brazen borrower // petty theft': { layout: 'adventure' }, 'fire // ice': { layout: 'split' } });
+    assert.match(dck, /\[Commander\]\n1 Sonic the Hedgehog\n\[Main\]\n1 Brazen Borrower\n1 Fire \/\/ Ice/);
+    assert.match(dck, /^\[metadata\]\nName=Test/);
+  });
+  await t('Forge output parser: wins, draws, rounds per player count', () => {
+    const job = { decks: [{ name: 'A' }, { name: 'B' }, { name: 'C' }], results: [] };
+    const p = makeParser(job, () => {});
+    ['Turn: Turn 1 (Ai(1)-A)', 'Turn: Turn 30 (Ai(3)-C)', 'Game Result: Game 1 ended in 4100 ms. Ai(3)-C has won!',
+     'Game Outcome: Turn 9', 'Game Result: Game 2 ended in a Draw! Took 120000 ms.'].forEach(p);
+    assert.deepStrictEqual(job.results.map(r => [r.winner, r.draw, r.rounds]), [[2, false, 10], [-1, true, 6]]);
+    const s = summarize(job);
+    assert.strictEqual(s.decks[2].wins, 1);
+    assert.strictEqual(s.draws, 1);
+  });
+
+  const mock = await require('./mock-scryfall')(7911);
+  const { app, forge } = require('../index');
+  const server = app.listen(7912);
+  const api = async (m, u, b) => { const r = await fetch('http://127.0.0.1:7912' + u, { method: m, headers: { 'content-type': 'application/json' }, body: b ? JSON.stringify(b) : undefined }); return { status: r.status, body: await r.json() }; };
+
+  let deckA;
+  await t('Import pasted deck, looks cards up, warns on size and missing', async () => {
+    const r = await api('POST', '/api/decks/import', { name: 'Elf Ball', text: 'Commander\n1 Lathril\nDeck\n1 Sol Ring\n97 Forest\n1 Notacard Thing\n' });
+    assert.strictEqual(r.status, 200);
+    deckA = r.body.deck;
+    assert.strictEqual(deckA.id, 'elf-ball');
+    assert.ok(r.body.cards['sol ring'].img.normal);
+    assert.deepStrictEqual(r.body.missing, ['notacard thing']);
+    assert.ok(r.body.warnings.some(w => /Notacard/i.test(w)));
+  });
+  await t('Change commander and rename', async () => {
+    const r = await api('PUT', '/api/decks/elf-ball', { commanders: ['Sol Ring'], name: 'Ring Ball' });
+    assert.strictEqual(r.body.deck.id, 'ring-ball');
+    assert.deepStrictEqual(r.body.deck.commanders.map(c => c.name), ['Sol Ring']);
+    assert.ok(r.body.deck.main.some(c => c.name === 'Lathril'));
+    const l = await api('GET', '/api/decks');
+    assert.deepStrictEqual(l.body.map(d => d.id), ['ring-ball']);
+  });
+  await t('Bad import is a 400', async () => {
+    const r = await api('POST', '/api/decks/import', { url: 'https://example.com/x' });
+    assert.strictEqual(r.status, 400);
+  });
+  await t('Export to Forge writes a .dck where Forge looks', async () => {
+    const r = await api('POST', '/api/forge/export/ring-ball');
+    assert.ok(fs.readFileSync(r.body.file, 'utf8').includes('[Commander]\n1 Sol Ring'));
+    assert.ok(r.body.file.includes(path.join('.forge', 'decks', 'commander')));
+  });
+  await t('Forge sim job runs and summarises', async () => {
+    await api('POST', '/api/decks/import', { name: 'Deck Two', text: 'Commander\n1 Sonic the Hedgehog\nDeck\n99 Forest' });
+    const r = await api('POST', '/api/forge/sims', { decks: ['ring-ball', 'deck-two'], games: 4 });
+    assert.strictEqual(r.status, 200);
+    let job;
+    for (let i = 0; i < 50; i++) { job = (await api('GET', '/api/forge/sims/' + r.body.id)).body; if (job.status === 'done') break; await new Promise(x => setTimeout(x, 100)); }
+    assert.strictEqual(job.status, 'done');
+    assert.strictEqual(job.summary.played, 4);
+    assert.strictEqual(job.summary.draws, 1);
+    assert.strictEqual(job.summary.decks[0].wins + job.summary.decks[1].wins, 3);
+    assert.strictEqual(job.results[0].rounds, 12);
+  });
+  await t('Sim needs 2 to 6 decks', async () => {
+    const r = await api('POST', '/api/forge/sims', { decks: ['ring-ball'] });
+    assert.strictEqual(r.status, 400);
+  });
+  await t('Token search', async () => {
+    const r = await api('GET', '/api/tokens?q=saproling');
+    assert.strictEqual(r.body[0].name, 'Saproling');
+    assert.ok(r.body[0].token);
+  });
+  server.close(); mock.close();
+  console.log(`\n${pass} passed`);
+})();

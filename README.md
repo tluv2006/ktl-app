@@ -16,6 +16,7 @@ Screenshots were taken from this code with sample battles; card images come from
 | Discord bot | `bot/` | Lambda behind a Function URL (Ed25519-verified). `/battle start` and `/battle winner`, `[[card]]` slab entries in #slab-entry (checked every minute), result announcements in #battle-request. |
 | Deck watcher | `watcher/` | Hourly Lambda that reads the Discord decks forum and adds new Moxfield decks to the site. |
 | Discord sign-in bridge | `bridge/` | Small OIDC shim so Cognito can sign people in with Discord. |
+| Deck Lab (local) | `sim/` | Homelab playtester and simulator: Moxfield, ManaBox and KTL deck import, a goldfish playtester, Forge AI in the browser, and AI-vs-AI win-rate runs. See `sim/README.md`. |
 | Infrastructure | `infra/template.yaml` | CloudFormation for everything: S3 + CloudFront (+ WAF), Cognito, DynamoDB, the Lambdas, schedules, custom domain, budget alert. |
 
 All data lives in one DynamoDB table with pod-scoped keys (`pk = POD#<pod>`), so more pods can be added later without mixing data.

@@ -1,0 +1,9 @@
+{
+  "name": "ktl-sim-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": { "start": "node index.js", "test": "node test/run.js" },
+  "dependencies": { "express": "^4.21.2" }
+}

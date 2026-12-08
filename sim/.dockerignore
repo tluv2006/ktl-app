@@ -1,0 +1,6 @@
+**/node_modules
+web/dist
+server/data
+server/test
+server/smoke.test
+docker/data
