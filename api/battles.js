@@ -2,7 +2,9 @@
 //
 //   GET  /pods/{pod}/battles   public: every battle (newest first) and the vault
 //   POST /pods/{pod}/battles   { action, ... } see ACTIONS below
-//   POST /pods/{pod}/vault     admin: { action: 'add' | 'update' | 'remove', ... }
+//   POST /pods/{pod}/vault     admin: { action: 'add' | 'update' | 'remove' | 'hold' | 'release', ... }
+//
+// Vault slabs are 'available' (in the random draw), 'held' (kept out of the draw by the host) or 'won'.
 //
 // A battle runs open (sign-ups) -> voting -> done. A battle started from Discord with /battle start is
 // 'locked': its players are fixed and the host picks the winner (no sign-ups or votes).
@@ -53,8 +55,10 @@ module.exports = function battles({ db, T, q, res, pk, claims, isAdmin, sub, bod
   }
   async function returnSlab(battle) {
     if (!battle.prize) return;
+    const was = (await db.send(new GetCommand({ TableName: T, Key: { pk, sk: 'VAULT#' + battle.prize.slabId } }))).Item;
     await db.send(new UpdateCommand({ TableName: T, Key: { pk, sk: 'VAULT#' + battle.prize.slabId },
-      UpdateExpression: 'SET #s = :a REMOVE awardedTo, battleId, awardedAt', ExpressionAttributeNames: { '#s': 'status' }, ExpressionAttributeValues: { ':a': 'available' } })).catch(() => {});
+      UpdateExpression: 'SET #s = :a REMOVE awardedTo, battleId, awardedAt, heldBefore', ExpressionAttributeNames: { '#s': 'status' }, ExpressionAttributeValues: { ':a': 'available' } })).catch(() => {});
+    if (was && was.heldBefore) await db.send(new UpdateCommand({ TableName: T, Key: { pk, sk: 'VAULT#' + battle.prize.slabId }, UpdateExpression: 'SET #s = :h', ExpressionAttributeNames: { '#s': 'status' }, ExpressionAttributeValues: { ':h': 'held' } })).catch(() => {});
   }
   async function finish(battle, winner, decidedBy) {
     const prize = battle.prize || await awardSlab(battle, winner);
@@ -158,6 +162,21 @@ module.exports = function battles({ db, T, q, res, pk, claims, isAdmin, sub, bod
       }
       return res(200, { revealed: true });
     },
+    // Host swaps the drawn slab for a chosen one (available or held) before the winner reveals it.
+    async 'swap-prize'(b) {
+      if (!isAdmin) return res(403, { error: 'admin only' });
+      if (b.status !== 'done') return res(409, { error: 'Pick a winner first' });
+      if (b.revealedAt) return res(409, { error: 'Already revealed; the slab can no longer be swapped' });
+      const v = (await db.send(new GetCommand({ TableName: T, Key: { pk, sk: 'VAULT#' + String(body.slabId || '') } }))).Item;
+      if (!v || (v.status !== 'available' && v.status !== 'held')) return res(409, { error: 'That slab is not in the vault' });
+      if (b.prize && b.prize.slabId === v.id) return res(200, { prize: b.prize });
+      await returnSlab(b);
+      await db.send(new UpdateCommand({ TableName: T, Key: { pk, sk: v.sk }, UpdateExpression: 'SET #s = :w, awardedTo = :p, battleId = :b, awardedAt = :t, heldBefore = :h',
+        ExpressionAttributeNames: { '#s': 'status' }, ExpressionAttributeValues: { ':w': 'won', ':p': b.winner, ':b': b.id, ':t': new Date().toISOString(), ':h': v.status === 'held' } }));
+      const prize = { slabId: v.id, name: v.name, set: v.set, setName: v.setName, number: v.number, finish: v.finish || '', image: v.image, imageBack: v.imageBack || '' };
+      await db.send(new UpdateCommand({ TableName: T, Key: { pk, sk: b.sk }, UpdateExpression: 'SET prize = :p, prizeSwapped = :y', ExpressionAttributeValues: { ':p': prize, ':y': true } }));
+      return res(200, { prize });
+    },
     async award(b) {
       if (!isAdmin) return res(403, { error: 'admin only' });
       if (b.status !== 'done' || b.prize) return res(409, { error: 'Nothing to award' });
@@ -214,8 +233,14 @@ module.exports = function battles({ db, T, q, res, pk, claims, isAdmin, sub, bod
       const key = { pk, sk: 'VAULT#' + String(body.id || '') };
       const v = (await db.send(new GetCommand({ TableName: T, Key: key }))).Item;
       if (!v) return res(404, { error: 'unknown slab' });
+      if (body.action === 'hold' || body.action === 'release') {
+        if (v.status === 'won') return res(409, { error: 'That slab was already won' });
+        const st = body.action === 'hold' ? 'held' : 'available';
+        await db.send(new UpdateCommand({ TableName: T, Key: key, UpdateExpression: 'SET #s = :s', ExpressionAttributeNames: { '#s': 'status' }, ExpressionAttributeValues: { ':s': st } }));
+        return res(200, { id: v.id, status: st });
+      }
       if (body.action === 'remove') {
-        if (v.status !== 'available') return res(409, { error: 'That slab was already won' });
+        if (v.status === 'won') return res(409, { error: 'That slab was already won' });
         await db.send(new DeleteCommand({ TableName: T, Key: key }));
         return res(200, { removed: v.id });
       }

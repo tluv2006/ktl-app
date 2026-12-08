@@ -35,12 +35,14 @@ export function AddSlab({ busy, onAdd }) {
   );
 }
 
-function Battle({ b, me, myDiscordId, admin, busy, act, onReveal, suggest }) {
+function Battle({ b, me, myDiscordId, admin, busy, act, onReveal, suggest, vault = [] }) {
   const [label, cls] = STATUS[b.status] || STATUS.open;
   const ids = b.entrantIds || {};
   const inIt = (!!me && b.entrants.includes(me)) || (!!myDiscordId && Object.values(ids).includes(myDiscordId));
   const locked = b.status === 'locked';
   const [declare, setDeclare] = useState('');
+  const [swap, setSwap] = useState('');
+  const swappable = vault.filter(v => v.status === 'available' || v.status === 'held');
   const full = b.entrants.length >= b.maxPlayers;
   const [pickWinner, setPickWinner] = useState('');
   const [addWho, setAddWho] = useState('');
@@ -121,6 +123,14 @@ function Battle({ b, me, myDiscordId, admin, busy, act, onReveal, suggest }) {
               <option value="">Set winner...</option>{(b.entrants.length ? b.entrants : players).map(p => <option key={p}>{p}</option>)}
             </select>
             <button className="btn btn-xs btn-warning" disabled={busy || !pickWinner} onClick={() => { if (window.confirm(`Make ${pickWinner} the winner of ${b.title}?`)) act('set-winner', b, { player: pickWinner }); }}>Override winner</button></>}
+            {b.status === 'done' && !b.revealed && swappable.length > 0 && <span className="basis-full flex flex-wrap items-center gap-2 border-t border-base-300 pt-2 mt-1">
+              <span className="opacity-70">{b.prize ? <>Sealed prize: <b>{b.prize.name.split(' // ')[0]}</b>.</> : 'No prize yet.'}</span>
+              <select className="select select-bordered select-xs" value={swap} onChange={e => setSwap(e.target.value)} aria-label="Swap the prize">
+                <option value="">Swap prize for...</option>
+                {swappable.map(v => <option key={v.id} value={v.id}>{v.name.split(' // ')[0]} ({v.set} #{v.number}){v.status === 'held' ? ' · held' : ''}</option>)}
+              </select>
+              <button className="btn btn-xs btn-warning" disabled={busy || !swap} onClick={() => { const v = swappable.find(x => x.id === swap); if (window.confirm(`Give ${b.winner} ${v.name} instead${b.prize ? ` of ${b.prize.name}` : ''}?${b.prize ? ' The current slab goes back to the vault.' : ''}`)) { act('swap-prize', b, { slabId: swap }); setSwap(''); } }}>Swap prize</button>
+            </span>}
             {b.status === 'done' && b.prize && !b.revealed && <button className="btn btn-xs btn-outline" disabled={busy} onClick={() => { if (window.confirm(`Reveal for ${b.winner}? Only use this if they can't sign in.`)) onReveal(b, true); }}>Reveal for {b.winner}</button>}
             {b.status === 'done' && !b.prize && <button className="btn btn-xs btn-outline" disabled={busy} onClick={() => act('award', b)}>Award a slab now</button>}
             {b.status !== 'open' && !locked && <button className="btn btn-xs btn-outline" disabled={busy} onClick={() => { if (window.confirm(b.source === 'discord' ? 'Undo the result? The winner is cleared and the slab goes back to the vault.' : 'Reopen sign-ups? Votes are cleared and any slab goes back to the vault.')) act('reopen', b); }}>{b.source === 'discord' ? 'Undo result' : 'Reopen'}</button>}
@@ -211,13 +221,13 @@ export default function SlabBattles({ suggest, gameRunning }) {
 
       {live.length === 0 && admin && <div className="opacity-60 text-sm">No slab battle running.</div>}
       <div className="grid gap-4 lg:grid-cols-2">
-        {live.map(b => <Battle key={b.id} b={b} me={me} myDiscordId={myDiscordId} admin={admin} busy={busy} act={act} suggest={suggest} onReveal={(x, crack) => setReveal({ b: x, crack })} />)}
+        {live.map(b => <Battle key={b.id} b={b} vault={data.vault} me={me} myDiscordId={myDiscordId} admin={admin} busy={busy} act={act} suggest={suggest} onReveal={(x, crack) => setReveal({ b: x, crack })} />)}
       </div>
       {past.length > 0 && (
         <details className="collapse collapse-arrow bg-base-100/40 rounded-box">
           <summary className="collapse-title font-bold min-h-0 py-3">Past battles ({past.length})</summary>
           <div className="collapse-content grid gap-4 lg:grid-cols-2">
-            {past.map(b => <Battle key={b.id} b={b} me={me} myDiscordId={myDiscordId} admin={admin} busy={busy} act={act} onReveal={(x, crack) => setReveal({ b: x, crack })} />)}
+            {past.map(b => <Battle key={b.id} b={b} vault={data.vault} me={me} myDiscordId={myDiscordId} admin={admin} busy={busy} act={act} onReveal={(x, crack) => setReveal({ b: x, crack })} />)}
           </div>
         </details>
       )}

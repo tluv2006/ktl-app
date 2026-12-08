@@ -41,7 +41,8 @@ export default function Vault() {
   }
   const all = data ? data.vault : [];
   const avail = all.filter(v => v.status === 'available').sort((a, b) => (a.addedAt < b.addedAt ? 1 : -1));
-  const won = all.filter(v => v.status !== 'available');
+  const held = all.filter(v => v.status === 'held');
+  const won = all.filter(v => v.status === 'won');
   const flip = (id) => setFaces(f => ({ ...f, [id]: f[id] ? 0 : 1 }));
   return (
     <>
@@ -68,11 +69,35 @@ export default function Vault() {
             {avail.map(v => (
               <div key={v.id} className="flex flex-col gap-1">
                 <Slab v={v} face={faces[v.id] || 0} onFlip={() => flip(v.id)} />
-                {admin && <button className="btn btn-xs btn-ghost self-start" disabled={busy} onClick={() => { if (window.confirm(`Remove ${v.name} from the vault?`)) vault({ action: 'remove', id: v.id }); }}>Remove</button>}
+                {admin && <div className="flex gap-1">
+                  <button className="btn btn-xs btn-outline" disabled={busy} onClick={() => vault({ action: 'hold', id: v.id })} title="Keep this slab out of the random draw">Hold back</button>
+                  <button className="btn btn-xs btn-ghost" disabled={busy} onClick={() => { if (window.confirm(`Remove ${v.name} from the vault?`)) vault({ action: 'remove', id: v.id }); }}>Remove</button>
+                </div>}
               </div>))}
           </div>)}
         {admin && <div className="border-t border-base-300 pt-4"><div className="text-sm font-bold mb-2">Add one by hand</div><AddSlab busy={busy} onAdd={(f) => vault({ action: 'add', ...f })} /></div>}
       </section>
+
+      {admin && held.length > 0 && (
+        <section className="frame glow-ember p-5 sm:p-6 flex flex-col gap-4">
+          <div className="flex items-center gap-3">
+            <span className="badge badge-warning">Admin</span>
+            <h2 className="text-2xl font-bold">Held back</h2>
+            <span className="badge border-accent/50 text-accent bg-accent/10">{held.length}</span>
+          </div>
+          <p className="text-sm opacity-75 -mt-2">Players don't see these, and they're never drawn at random. You can still hand one to a winner with <b>Swap prize</b> on a battle, or release it back into the draw.</p>
+          <div className="grid gap-5 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            {held.map(v => (
+              <div key={v.id} className="flex flex-col gap-1 opacity-90">
+                <Slab v={v} face={faces[v.id] || 0} onFlip={() => flip(v.id)} />
+                <div className="flex gap-1">
+                  <button className="btn btn-xs btn-warning" disabled={busy} onClick={() => vault({ action: 'release', id: v.id })}>Release</button>
+                  <button className="btn btn-xs btn-ghost" disabled={busy} onClick={() => { if (window.confirm(`Remove ${v.name} from the vault?`)) vault({ action: 'remove', id: v.id }); }}>Remove</button>
+                </div>
+              </div>))}
+          </div>
+        </section>
+      )}
 
       {won.length > 0 && (
         <section className="frame p-5 flex flex-col gap-3">
