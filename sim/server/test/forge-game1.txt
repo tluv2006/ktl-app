@@ -1,0 +1,549 @@
+Simulation mode
+Ai(1)-Big Beautiful Casting vs Ai(2)-Vivi bulk build deck - six games of Commander
+Mulligan: Ai(2)-Vivi bulk build deck has kept a hand of 7 cards
+Mulligan: Ai(1)-Big Beautiful Casting has kept a hand of 7 cards
+Turn: Turn 1 (Ai(2)-Vivi bulk build deck)
+Phase: Ai(2)-Vivi bulk build deck's Untap step
+Phase: Ai(2)-Vivi bulk build deck's Upkeep step
+Phase: Ai(2)-Vivi bulk build deck's Draw step
+Phase: Ai(2)-Vivi bulk build deck's Main phase, precombat
+Land: Ai(2)-Vivi bulk build deck played Mountain (149)
+Phase: Ai(2)-Vivi bulk build deck's Beginning of Combat Step
+Phase: Ai(2)-Vivi bulk build deck's Declare Attackers Step
+Phase: Ai(2)-Vivi bulk build deck's Declare Blockers Step
+Phase: Ai(2)-Vivi bulk build deck's First Strike Damage Step
+Phase: Ai(2)-Vivi bulk build deck's Combat Damage Step
+Phase: Ai(2)-Vivi bulk build deck's End of Combat Step
+Phase: Ai(2)-Vivi bulk build deck's Main phase, postcombat
+Phase: Ai(2)-Vivi bulk build deck's End step
+Phase: Ai(2)-Vivi bulk build deck's Cleanup step
+Turn: Turn 2 (Ai(1)-Big Beautiful Casting)
+Phase: Ai(1)-Big Beautiful Casting's Untap step
+Phase: Ai(1)-Big Beautiful Casting's Upkeep step
+Phase: Ai(1)-Big Beautiful Casting's Draw step
+Phase: Ai(1)-Big Beautiful Casting's Main phase, precombat
+Replacement Effect: This land enters tapped.
+Land: Ai(1)-Big Beautiful Casting played Coastal Peak (64)
+Phase: Ai(1)-Big Beautiful Casting's Beginning of Combat Step
+Phase: Ai(1)-Big Beautiful Casting's Declare Attackers Step
+Phase: Ai(1)-Big Beautiful Casting's Declare Blockers Step
+Phase: Ai(1)-Big Beautiful Casting's First Strike Damage Step
+Phase: Ai(1)-Big Beautiful Casting's Combat Damage Step
+Phase: Ai(1)-Big Beautiful Casting's End of Combat Step
+Phase: Ai(1)-Big Beautiful Casting's Main phase, postcombat
+Phase: Ai(1)-Big Beautiful Casting's End step
+Phase: Ai(1)-Big Beautiful Casting's Cleanup step
+Turn: Turn 3 (Ai(2)-Vivi bulk build deck)
+Phase: Ai(2)-Vivi bulk build deck's Untap step
+Phase: Ai(2)-Vivi bulk build deck's Upkeep step
+Phase: Ai(2)-Vivi bulk build deck's Draw step
+Phase: Ai(2)-Vivi bulk build deck's Main phase, precombat
+Land: Ai(2)-Vivi bulk build deck played Temple of the False God (136)
+Phase: Ai(2)-Vivi bulk build deck's Beginning of Combat Step
+Phase: Ai(2)-Vivi bulk build deck's Declare Attackers Step
+Phase: Ai(2)-Vivi bulk build deck's Declare Blockers Step
+Phase: Ai(2)-Vivi bulk build deck's First Strike Damage Step
+Phase: Ai(2)-Vivi bulk build deck's Combat Damage Step
+Phase: Ai(2)-Vivi bulk build deck's End of Combat Step
+Phase: Ai(2)-Vivi bulk build deck's Main phase, postcombat
+Phase: Ai(2)-Vivi bulk build deck's End step
+Phase: Ai(2)-Vivi bulk build deck's Cleanup step
+Turn: Turn 4 (Ai(1)-Big Beautiful Casting)
+Phase: Ai(1)-Big Beautiful Casting's Untap step
+Phase: Ai(1)-Big Beautiful Casting's Upkeep step
+Phase: Ai(1)-Big Beautiful Casting's Draw step
+Phase: Ai(1)-Big Beautiful Casting's Main phase, precombat
+Land: Ai(1)-Big Beautiful Casting played Island (56)
+Phase: Ai(1)-Big Beautiful Casting's Beginning of Combat Step
+Phase: Ai(1)-Big Beautiful Casting's Declare Attackers Step
+Phase: Ai(1)-Big Beautiful Casting's Declare Blockers Step
+Phase: Ai(1)-Big Beautiful Casting's First Strike Damage Step
+Phase: Ai(1)-Big Beautiful Casting's Combat Damage Step
+Phase: Ai(1)-Big Beautiful Casting's End of Combat Step
+Phase: Ai(1)-Big Beautiful Casting's Main phase, postcombat
+Phase: Ai(1)-Big Beautiful Casting's End step
+Phase: Ai(1)-Big Beautiful Casting's Cleanup step
+Turn: Turn 5 (Ai(2)-Vivi bulk build deck)
+Phase: Ai(2)-Vivi bulk build deck's Untap step
+Phase: Ai(2)-Vivi bulk build deck's Upkeep step
+Phase: Ai(2)-Vivi bulk build deck's Draw step
+Phase: Ai(2)-Vivi bulk build deck's Main phase, precombat
+Land: Ai(2)-Vivi bulk build deck played Island (165)
+Phase: Ai(2)-Vivi bulk build deck's Beginning of Combat Step
+Phase: Ai(2)-Vivi bulk build deck's Declare Attackers Step
+Phase: Ai(2)-Vivi bulk build deck's Declare Blockers Step
+Phase: Ai(2)-Vivi bulk build deck's First Strike Damage Step
+Phase: Ai(2)-Vivi bulk build deck's Combat Damage Step
+Phase: Ai(2)-Vivi bulk build deck's End of Combat Step
+Phase: Ai(2)-Vivi bulk build deck's Main phase, postcombat
+Mana: Mountain (149) - {T}: Add {R}.
+Mana: Island (165) - {T}: Add {U}.
+Add To Stack: Ai(2)-Vivi bulk build deck cast Thunderdrum Soloist
+Resolve Stack: Thunderdrum Soloist - Creature 1 / 3
+Phase: Ai(2)-Vivi bulk build deck's End step
+Phase: Ai(2)-Vivi bulk build deck's Cleanup step
+Turn: Turn 6 (Ai(1)-Big Beautiful Casting)
+Phase: Ai(1)-Big Beautiful Casting's Untap step
+Phase: Ai(1)-Big Beautiful Casting's Upkeep step
+Phase: Ai(1)-Big Beautiful Casting's Draw step
+Phase: Ai(1)-Big Beautiful Casting's Main phase, precombat
+Land: Ai(1)-Big Beautiful Casting played Mountain (48)
+Phase: Ai(1)-Big Beautiful Casting's Beginning of Combat Step
+Phase: Ai(1)-Big Beautiful Casting's Declare Attackers Step
+Phase: Ai(1)-Big Beautiful Casting's Declare Blockers Step
+Phase: Ai(1)-Big Beautiful Casting's First Strike Damage Step
+Phase: Ai(1)-Big Beautiful Casting's Combat Damage Step
+Phase: Ai(1)-Big Beautiful Casting's End of Combat Step
+Phase: Ai(1)-Big Beautiful Casting's Main phase, postcombat
+Phase: Ai(1)-Big Beautiful Casting's End step
+Phase: Ai(1)-Big Beautiful Casting's Cleanup step
+Turn: Turn 7 (Ai(2)-Vivi bulk build deck)
+Phase: Ai(2)-Vivi bulk build deck's Untap step
+Phase: Ai(2)-Vivi bulk build deck's Upkeep step
+Phase: Ai(2)-Vivi bulk build deck's Draw step
+Phase: Ai(2)-Vivi bulk build deck's Main phase, precombat
+Land: Ai(2)-Vivi bulk build deck played Island (168)
+Phase: Ai(2)-Vivi bulk build deck's Beginning of Combat Step
+Phase: Ai(2)-Vivi bulk build deck's Declare Attackers Step
+Combat: Ai(2)-Vivi bulk build deck assigned Thunderdrum Soloist (112) to attack Ai(1)-Big Beautiful Casting.
+Phase: Ai(2)-Vivi bulk build deck's Declare Blockers Step
+Combat: Ai(1)-Big Beautiful Casting didn't block Thunderdrum Soloist (112).
+Phase: Ai(2)-Vivi bulk build deck's First Strike Damage Step
+Phase: Ai(2)-Vivi bulk build deck's Combat Damage Step
+Damage: Thunderdrum Soloist (112) deals 1 combat damage to Ai(1)-Big Beautiful Casting.
+Life: Life: Ai(1)-Big Beautiful Casting 40 > 39
+Phase: Ai(2)-Vivi bulk build deck's End of Combat Step
+Phase: Ai(2)-Vivi bulk build deck's Main phase, postcombat
+Mana: Mountain (149) - {T}: Add {R}.
+Mana: Island (165) - {T}: Add {U}.
+Mana: Island (168) - {T}: Add {U}.
+Add To Stack: Ai(2)-Vivi bulk build deck cast Vivi Ornitier
+Resolve Stack: Vivi Ornitier - Creature 0 / 3
+Phase: Ai(2)-Vivi bulk build deck's End step
+Phase: Ai(2)-Vivi bulk build deck's Cleanup step
+Turn: Turn 8 (Ai(1)-Big Beautiful Casting)
+Phase: Ai(1)-Big Beautiful Casting's Untap step
+Phase: Ai(1)-Big Beautiful Casting's Upkeep step
+Phase: Ai(1)-Big Beautiful Casting's Draw step
+Phase: Ai(1)-Big Beautiful Casting's Main phase, precombat
+Land: Ai(1)-Big Beautiful Casting played Island (55)
+Phase: Ai(1)-Big Beautiful Casting's Beginning of Combat Step
+Phase: Ai(1)-Big Beautiful Casting's Declare Attackers Step
+Phase: Ai(1)-Big Beautiful Casting's Declare Blockers Step
+Phase: Ai(1)-Big Beautiful Casting's First Strike Damage Step
+Phase: Ai(1)-Big Beautiful Casting's Combat Damage Step
+Phase: Ai(1)-Big Beautiful Casting's End of Combat Step
+Phase: Ai(1)-Big Beautiful Casting's Main phase, postcombat
+Mana: Mountain (48) - {T}: Add {R}.
+Mana: Coastal Peak (64) - {T}: Add {R}.
+Mana: Island (56) - {T}: Add {U}.
+Mana: Island (55) - {T}: Add {U}.
+Add To Stack: Ai(1)-Big Beautiful Casting cast Manaform Hellkite
+Resolve Stack: Manaform Hellkite - Creature 4 / 4
+Phase: Ai(1)-Big Beautiful Casting's End step
+Phase: Ai(1)-Big Beautiful Casting's Cleanup step
+Turn: Turn 9 (Ai(2)-Vivi bulk build deck)
+Phase: Ai(2)-Vivi bulk build deck's Untap step
+Phase: Ai(2)-Vivi bulk build deck's Upkeep step
+Phase: Ai(2)-Vivi bulk build deck's Draw step
+Phase: Ai(2)-Vivi bulk build deck's Main phase, precombat
+Land: Ai(2)-Vivi bulk build deck played Cascade Bluffs (134)
+Phase: Ai(2)-Vivi bulk build deck's Beginning of Combat Step
+Phase: Ai(2)-Vivi bulk build deck's Declare Attackers Step
+Phase: Ai(2)-Vivi bulk build deck's Declare Blockers Step
+Phase: Ai(2)-Vivi bulk build deck's First Strike Damage Step
+Phase: Ai(2)-Vivi bulk build deck's Combat Damage Step
+Phase: Ai(2)-Vivi bulk build deck's End of Combat Step
+Phase: Ai(2)-Vivi bulk build deck's Main phase, postcombat
+Mana: Island (165) - {T}: Add {U}.
+Mana: Temple of the False God (136) - {T}: Add {C}{C}. Activate only if you control five or more lands.
+Mana: Mountain (149) - {T}: Add {R}.
+Mana: Island (168) - {T}: Add {U}.
+Add To Stack: Ai(2)-Vivi bulk build deck cast Focus the Mind
+Add To Stack: Ai(2)-Vivi bulk build deck triggered Vivi Ornitier
+Add To Stack: Ai(2)-Vivi bulk build deck triggered Thunderdrum Soloist
+Damage: Thunderdrum Soloist (112) deals 3 non-combat damage to Ai(1)-Big Beautiful Casting.
+Life: Life: Ai(1)-Big Beautiful Casting 39 > 36
+Resolve Stack: Opus — Whenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent. If five or more mana was spent to cast that spell, this creature deals 3 damage to each opponent instead. [Card: Focus the Mind (141), Activator: Ai(2)-Vivi bulk build deck, SpellAbility: Draw three cards, then discard a card. ]
+Damage: Vivi Ornitier (201) deals 1 non-combat damage to Ai(1)-Big Beautiful Casting.
+Life: Life: Ai(1)-Big Beautiful Casting 36 > 35
+Resolve Stack: Whenever you cast a noncreature spell, put a +1/+1 counter on Vivi Ornitier and it deals 1 damage to each opponent. [Card: Focus the Mind (141), Activator: Ai(2)-Vivi bulk build deck, SpellAbility: Draw three cards, then discard a card. ]
+Discard: Ai(2)-Vivi bulk build deck discards Island (161).
+Resolve Stack: Focus the Mind (141) - Ai(2)-Vivi bulk build deck draws three cards. Ai(2)-Vivi bulk build deck discards a card.
+Phase: Ai(2)-Vivi bulk build deck's End step
+Phase: Ai(2)-Vivi bulk build deck's Cleanup step
+Turn: Turn 10 (Ai(1)-Big Beautiful Casting)
+Phase: Ai(1)-Big Beautiful Casting's Untap step
+Phase: Ai(1)-Big Beautiful Casting's Upkeep step
+Phase: Ai(1)-Big Beautiful Casting's Draw step
+Phase: Ai(1)-Big Beautiful Casting's Main phase, precombat
+Land: Ai(1)-Big Beautiful Casting played Mountain (43)
+Mana: Island (56) - {T}: Add {U}.
+Mana: Mountain (48) - {T}: Add {R}.
+Mana: Mountain (43) - {T}: Add {R}.
+Mana: Island (55) - {T}: Add {U}.
+Add To Stack: Ai(1)-Big Beautiful Casting cast Rootha, Mastering the Moment
+Resolve Stack: Rootha, Mastering the Moment - Creature 3 / 4
+Phase: Ai(1)-Big Beautiful Casting's Beginning of Combat Step
+Phase: Ai(1)-Big Beautiful Casting's Declare Attackers Step
+Combat: Ai(1)-Big Beautiful Casting assigned Manaform Hellkite (96) to attack Ai(2)-Vivi bulk build deck.
+Phase: Ai(1)-Big Beautiful Casting's Declare Blockers Step
+Combat: Ai(2)-Vivi bulk build deck didn't block Manaform Hellkite (96).
+Phase: Ai(1)-Big Beautiful Casting's First Strike Damage Step
+Phase: Ai(1)-Big Beautiful Casting's Combat Damage Step
+Damage: Manaform Hellkite (96) deals 4 combat damage to Ai(2)-Vivi bulk build deck.
+Life: Life: Ai(2)-Vivi bulk build deck 40 > 36
+Phase: Ai(1)-Big Beautiful Casting's End of Combat Step
+Phase: Ai(1)-Big Beautiful Casting's Main phase, postcombat
+Phase: Ai(1)-Big Beautiful Casting's End step
+Phase: Ai(1)-Big Beautiful Casting's Cleanup step
+Turn: Turn 11 (Ai(2)-Vivi bulk build deck)
+Phase: Ai(2)-Vivi bulk build deck's Untap step
+Phase: Ai(2)-Vivi bulk build deck's Upkeep step
+Phase: Ai(2)-Vivi bulk build deck's Draw step
+Phase: Ai(2)-Vivi bulk build deck's Main phase, precombat
+Land: Ai(2)-Vivi bulk build deck played Baxter Building (108)
+Phase: Ai(2)-Vivi bulk build deck's Beginning of Combat Step
+Phase: Ai(2)-Vivi bulk build deck's Declare Attackers Step
+Phase: Ai(2)-Vivi bulk build deck's Declare Blockers Step
+Phase: Ai(2)-Vivi bulk build deck's First Strike Damage Step
+Phase: Ai(2)-Vivi bulk build deck's Combat Damage Step
+Phase: Ai(2)-Vivi bulk build deck's End of Combat Step
+Phase: Ai(2)-Vivi bulk build deck's Main phase, postcombat
+Mana: Temple of the False God (136) - {T}: Add {C}{C}. Activate only if you control five or more lands.
+Mana: Mountain (149) - {T}: Add {R}.
+Mana: Island (165) - {T}: Add {U}.
+Add To Stack: Ai(2)-Vivi bulk build deck activated Baxter Building
+Resolve Stack: Baxter Building (108) - Ai(2)-Vivi bulk build deck draws a card.
+Phase: Ai(2)-Vivi bulk build deck's End step
+Phase: Ai(2)-Vivi bulk build deck's Cleanup step
+Turn: Turn 12 (Ai(1)-Big Beautiful Casting)
+Phase: Ai(1)-Big Beautiful Casting's Untap step
+Phase: Ai(1)-Big Beautiful Casting's Upkeep step
+Phase: Ai(1)-Big Beautiful Casting's Draw step
+Phase: Ai(1)-Big Beautiful Casting's Main phase, precombat
+Replacement Effect: Thriving Isle enters tapped.
+Replacement Effect: As Thriving Isle enters, choose a color other than blue.
+Land: Ai(1)-Big Beautiful Casting played Thriving Isle (65)
+Phase: Ai(1)-Big Beautiful Casting's Beginning of Combat Step
+Phase: Ai(1)-Big Beautiful Casting's Declare Attackers Step
+Combat: Ai(1)-Big Beautiful Casting assigned Manaform Hellkite (96) to attack Ai(2)-Vivi bulk build deck.
+Phase: Ai(1)-Big Beautiful Casting's Declare Blockers Step
+Combat: Ai(2)-Vivi bulk build deck didn't block Manaform Hellkite (96).
+Phase: Ai(1)-Big Beautiful Casting's First Strike Damage Step
+Phase: Ai(1)-Big Beautiful Casting's Combat Damage Step
+Damage: Manaform Hellkite (96) deals 4 combat damage to Ai(2)-Vivi bulk build deck.
+Life: Life: Ai(2)-Vivi bulk build deck 36 > 32
+Phase: Ai(1)-Big Beautiful Casting's End of Combat Step
+Phase: Ai(1)-Big Beautiful Casting's Main phase, postcombat
+Mana: Island (56) - {T}: Add {U}.
+Mana: Island (55) - {T}: Add {U}.
+Mana: Mountain (48) - {T}: Add {R}.
+Mana: Mountain (43) - {T}: Add {R}.
+Mana: Coastal Peak (64) - {T}: Add {R}.
+Add To Stack: Ai(1)-Big Beautiful Casting cast Body of Knowledge
+Resolve Stack: Body of Knowledge - Creature * / *
+Phase: Ai(1)-Big Beautiful Casting's End step
+Phase: Ai(1)-Big Beautiful Casting's Cleanup step
+Turn: Turn 13 (Ai(2)-Vivi bulk build deck)
+Phase: Ai(2)-Vivi bulk build deck's Untap step
+Phase: Ai(2)-Vivi bulk build deck's Upkeep step
+Phase: Ai(2)-Vivi bulk build deck's Draw step
+Phase: Ai(2)-Vivi bulk build deck's Main phase, precombat
+Land: Ai(2)-Vivi bulk build deck played Mountain (147)
+Phase: Ai(2)-Vivi bulk build deck's Beginning of Combat Step
+Phase: Ai(2)-Vivi bulk build deck's Declare Attackers Step
+Phase: Ai(2)-Vivi bulk build deck's Declare Blockers Step
+Phase: Ai(2)-Vivi bulk build deck's First Strike Damage Step
+Phase: Ai(2)-Vivi bulk build deck's Combat Damage Step
+Phase: Ai(2)-Vivi bulk build deck's End of Combat Step
+Phase: Ai(2)-Vivi bulk build deck's Main phase, postcombat
+Mana: Mountain (149) - {T}: Add {R}.
+Mana: Mountain (147) - {T}: Add {R}.
+Mana: Temple of the False God (136) - {T}: Add {C}{C}. Activate only if you control five or more lands.
+Add To Stack: Ai(2)-Vivi bulk build deck cast Summon: G.F. Cerberus
+Replacement Effect: Summon: G.F. Cerberus enters with a lore counter on it.
+Resolve Stack: Summon: G.F. Cerberus - Creature 3 / 3
+Add To Stack: Ai(2)-Vivi bulk build deck triggered Summon: G.F. Cerberus
+Resolve Stack: Ai(2)-Vivi bulk build deck surveiled 1 card(s) to the top of the library
+Resolve Stack: I — Surveil 1. (Look at the top card of your library. You may put it into your graveyard.) [Added once: Summon: G.F. Cerberus (128)]
+Mana: Island (165) - {T}: Add {U}.
+Mana: Island (168) - {T}: Add {U}.
+Mana: Baxter Building (108) - {T}: Add {C}.
+Add To Stack: Ai(2)-Vivi bulk build deck cast Quick Study
+Add To Stack: Ai(2)-Vivi bulk build deck triggered Vivi Ornitier
+Add To Stack: Ai(2)-Vivi bulk build deck triggered Thunderdrum Soloist
+Damage: Thunderdrum Soloist (112) deals 1 non-combat damage to Ai(1)-Big Beautiful Casting.
+Life: Life: Ai(1)-Big Beautiful Casting 35 > 34
+Resolve Stack: Opus — Whenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent. If five or more mana was spent to cast that spell, this creature deals 3 damage to each opponent instead. [Card: Quick Study (192), Activator: Ai(2)-Vivi bulk build deck, SpellAbility: Draw two cards.]
+Damage: Vivi Ornitier (201) deals 1 non-combat damage to Ai(1)-Big Beautiful Casting.
+Life: Life: Ai(1)-Big Beautiful Casting 34 > 33
+Resolve Stack: Whenever you cast a noncreature spell, put a +1/+1 counter on Vivi Ornitier and it deals 1 damage to each opponent. [Card: Quick Study (192), Activator: Ai(2)-Vivi bulk build deck, SpellAbility: Draw two cards.]
+Resolve Stack: Quick Study (192) - Ai(2)-Vivi bulk build deck draws two cards.
+Phase: Ai(2)-Vivi bulk build deck's End step
+Phase: Ai(2)-Vivi bulk build deck's Cleanup step
+Turn: Turn 14 (Ai(1)-Big Beautiful Casting)
+Phase: Ai(1)-Big Beautiful Casting's Untap step
+Phase: Ai(1)-Big Beautiful Casting's Upkeep step
+Phase: Ai(1)-Big Beautiful Casting's Draw step
+Phase: Ai(1)-Big Beautiful Casting's Main phase, precombat
+Land: Ai(1)-Big Beautiful Casting played Island (60)
+Phase: Ai(1)-Big Beautiful Casting's Beginning of Combat Step
+Phase: Ai(1)-Big Beautiful Casting's Declare Attackers Step
+Combat: Ai(1)-Big Beautiful Casting assigned Body of Knowledge (77) and Manaform Hellkite (96) to attack Ai(2)-Vivi bulk build deck.
+Phase: Ai(1)-Big Beautiful Casting's Declare Blockers Step
+Combat: Ai(2)-Vivi bulk build deck didn't block Body of Knowledge (77).
+Ai(2)-Vivi bulk build deck didn't block Manaform Hellkite (96).
+Phase: Ai(1)-Big Beautiful Casting's First Strike Damage Step
+Phase: Ai(1)-Big Beautiful Casting's Combat Damage Step
+Damage: Body of Knowledge (77) deals 5 combat damage to Ai(2)-Vivi bulk build deck.
+Damage: Manaform Hellkite (96) deals 4 combat damage to Ai(2)-Vivi bulk build deck.
+Life: Life: Ai(2)-Vivi bulk build deck 32 > 23
+Phase: Ai(1)-Big Beautiful Casting's End of Combat Step
+Phase: Ai(1)-Big Beautiful Casting's Main phase, postcombat
+Mana: Mountain (48) - {T}: Add {R}.
+Mana: Island (56) - {T}: Add {U}.
+Mana: Mountain (43) - {T}: Add {R}.
+Mana: Island (55) - {T}: Add {U}.
+Add To Stack: Ai(1)-Big Beautiful Casting cast Zaffai, Thunder Conductor
+Resolve Stack: Zaffai, Thunder Conductor - Creature 1 / 4
+Mana: Island (60) - {T}: Add {U}.
+Mana: Thriving Isle (65) - {T}: Add {U} or one mana of the chosen color.
+Mana: Coastal Peak (64) - {T}: Add {R}.
+Add To Stack: Ai(1)-Big Beautiful Casting cast Dirgur Focusmage
+Resolve Stack: Dirgur Focusmage - Creature 1 / 4
+Phase: Ai(1)-Big Beautiful Casting's End step
+Phase: Ai(1)-Big Beautiful Casting's Cleanup step
+Turn: Turn 15 (Ai(2)-Vivi bulk build deck)
+Phase: Ai(2)-Vivi bulk build deck's Untap step
+Phase: Ai(2)-Vivi bulk build deck's Upkeep step
+Phase: Ai(2)-Vivi bulk build deck's Draw step
+Phase: Ai(2)-Vivi bulk build deck's Main phase, precombat
+Add To Stack: Ai(2)-Vivi bulk build deck triggered Summon: G.F. Cerberus
+Resolve Stack: II — Double — When you next cast an instant or sorcery spell this turn, copy it. You may choose new targets for the copy. [Added once: Summon: G.F. Cerberus (128)]
+Land: Ai(2)-Vivi bulk build deck played Island (160)
+Phase: Ai(2)-Vivi bulk build deck's Beginning of Combat Step
+Phase: Ai(2)-Vivi bulk build deck's Declare Attackers Step
+Phase: Ai(2)-Vivi bulk build deck's Declare Blockers Step
+Phase: Ai(2)-Vivi bulk build deck's First Strike Damage Step
+Phase: Ai(2)-Vivi bulk build deck's Combat Damage Step
+Phase: Ai(2)-Vivi bulk build deck's End of Combat Step
+Phase: Ai(2)-Vivi bulk build deck's Main phase, postcombat
+Mana: Island (165) - {T}: Add {U}.
+Mana: Cascade Bluffs (134) - {U/R}, {T}: Add {U}{U}, {U}{R}, or {R}{R}.
+Mana: Island (168) - {T}: Add {U}.
+Mana: Island (160) - {T}: Add {U}.
+Mana: Mountain (149) - {T}: Add {R}.
+Mana: Mountain (147) - {T}: Add {R}.
+Add To Stack: Ai(2)-Vivi bulk build deck cast Niv-Mizzet, Parun
+Resolve Stack: Niv-Mizzet, Parun - Creature 5 / 5
+Phase: Ai(2)-Vivi bulk build deck's End step
+Phase: Ai(2)-Vivi bulk build deck's Cleanup step
+Turn: Turn 16 (Ai(1)-Big Beautiful Casting)
+Phase: Ai(1)-Big Beautiful Casting's Untap step
+Phase: Ai(1)-Big Beautiful Casting's Upkeep step
+Mana: Mountain (48) - {T}: Add {R}.
+Mana: Island (56) - {T}: Add {U}.
+Mana: Island (55) - {T}: Add {U}.
+Mana: Island (60) - {T}: Add {U}.
+Mana: Mountain (43) - {T}: Add {R}.
+Mana: Thriving Isle (65) - {T}: Add {U} or one mana of the chosen color.
+Mana: Coastal Peak (64) - {T}: Add {R}.
+Add To Stack: Ai(1)-Big Beautiful Casting cast Magma Opus targeting [Summon: G.F. Cerberus (128), Ai(2)-Vivi bulk build deck] [Niv-Mizzet, Parun (119), Vivi Ornitier (201)]
+Add To Stack: Ai(1)-Big Beautiful Casting triggered Zaffai, Thunder Conductor
+Add To Stack: Ai(1)-Big Beautiful Casting triggered Dirgur Focusmage
+Add To Stack: Ai(1)-Big Beautiful Casting triggered Manaform Hellkite
+Add To Stack: Ai(2)-Vivi bulk build deck triggered Niv-Mizzet, Parun
+Resolve Stack: Whenever a player casts an instant or sorcery spell, you draw a card. [Card: Magma Opus (34), Activator: Ai(1)-Big Beautiful Casting, SpellAbility: Magma Opus deals 4 damage divided as you choose among any number of targets. Tap two target permanents. Create a 4/4 blue and red Elemental creature token. Draw two cards.   ]
+Add To Stack: Ai(2)-Vivi bulk build deck triggered Niv-Mizzet, Parun targeting [Ai(1)-Big Beautiful Casting]
+Damage: Niv-Mizzet, Parun (119) deals 1 non-combat damage to Ai(1)-Big Beautiful Casting.
+Life: Life: Ai(1)-Big Beautiful Casting 33 > 32
+Resolve Stack: Whenever you draw a card, Niv-Mizzet, Parun deals 1 damage to any target. (Targeting: [[Ai(1)-Big Beautiful Casting]]) [Player: Ai(2)-Vivi bulk build deck]
+Resolve Stack: Whenever you cast a noncreature spell, create an X/X red Dragon Illusion creature token with flying and haste, where X is the amount of mana spent to cast that spell. Exile that token at the beginning of the next end step. [Card: Magma Opus (34), Activator: Ai(1)-Big Beautiful Casting, SpellAbility: Magma Opus deals 4 damage divided as you choose among any number of targets. Tap two target permanents. Create a 4/4 blue and red Elemental creature token. Draw two cards.   ]
+Resolve Stack: Whenever you cast an instant or sorcery spell with mana value 5 or greater from your hand, this creature becomes prepared. [Card: Magma Opus (34), Activator: Ai(1)-Big Beautiful Casting, SpellAbility: Magma Opus deals 4 damage divided as you choose among any number of targets. Tap two target permanents. Create a 4/4 blue and red Elemental creature token. Draw two cards.   ]
+Resolve Stack: Ai(1)-Big Beautiful Casting scried 1 card(s) to the bottom of the library
+Resolve Stack: Magecraft — Whenever you cast or copy an instant or sorcery spell, scry 1. If that spell's mana value is 5 or greater, create a 4/4 blue and red Elemental creature token. If that spell's mana value is 10 or greater, Zaffai, Thunder Conductor deals 10 damage to an opponent chosen at random. [Card: Magma Opus (34), Activator: Ai(1)-Big Beautiful Casting, SpellAbility: Magma Opus deals 4 damage divided as you choose among any number of targets. Tap two target permanents. Create a 4/4 blue and red Elemental creature token. Draw two cards.   ]
+Damage: Magma Opus (34) deals 3 damage to Summon: G.F. Cerberus (128).
+Damage: Magma Opus (34) deals 1 non-combat damage to Ai(2)-Vivi bulk build deck.
+Life: Life: Ai(2)-Vivi bulk build deck 23 > 22
+Resolve Stack: Magma Opus (34) - Magma Opus (34) deals 4 damage divided to 
+Summon: G.F. Cerberus (128) (3 damage) and Ai(2)-Vivi bulk build deck (1 damage). Tap Niv-Mizzet, Parun (119) and Vivi Ornitier (201).  Ai(1)-Big Beautiful Casting draws two cards.
+Zone Change: Summon: G.F. Cerberus (128) was put into Graveyard from Battlefield.
+Phase: Ai(1)-Big Beautiful Casting's Draw step
+Phase: Ai(1)-Big Beautiful Casting's Main phase, precombat
+Land: Ai(1)-Big Beautiful Casting played Island (59)
+Phase: Ai(1)-Big Beautiful Casting's Beginning of Combat Step
+Add To Stack: Ai(1)-Big Beautiful Casting triggered Rootha, Mastering the Moment
+Resolve Stack: At the beginning of combat on your turn, if you've cast an instant or sorcery spell this turn, create an X/X blue and red Elemental creature token with flying and haste, where X is the greatest mana value among instant and sorcery spells you've cast this turn. [Phase: Ai(1)-Big Beautiful Casting]
+Phase: Ai(1)-Big Beautiful Casting's Declare Attackers Step
+Combat: Ai(1)-Big Beautiful Casting assigned Dragon Illusion Token (391), Elemental Token (400), Manaform Hellkite (96), Body of Knowledge (77) and Rootha, Mastering the Moment (100) to attack Ai(2)-Vivi bulk build deck.
+Phase: Ai(1)-Big Beautiful Casting's Declare Blockers Step
+Combat: Ai(2)-Vivi bulk build deck didn't block Dragon Illusion Token (391).
+Ai(2)-Vivi bulk build deck assigned Thunderdrum Soloist (112) to block Elemental Token (400).
+Ai(2)-Vivi bulk build deck didn't block Manaform Hellkite (96).
+Ai(2)-Vivi bulk build deck didn't block Body of Knowledge (77).
+Ai(2)-Vivi bulk build deck didn't block Rootha, Mastering the Moment (100).
+Phase: Ai(1)-Big Beautiful Casting's First Strike Damage Step
+Phase: Ai(1)-Big Beautiful Casting's Combat Damage Step
+Damage: Dragon Illusion Token (391) deals 7 combat damage to Ai(2)-Vivi bulk build deck.
+Damage: Elemental Token (400) deals 8 damage to Thunderdrum Soloist (112).
+Damage: Manaform Hellkite (96) deals 4 combat damage to Ai(2)-Vivi bulk build deck.
+Damage: Body of Knowledge (77) deals 4 combat damage to Ai(2)-Vivi bulk build deck.
+Damage: Rootha, Mastering the Moment (100) deals 3 combat damage to Ai(2)-Vivi bulk build deck.
+Damage: Thunderdrum Soloist (112) deals 1 damage to Elemental Token (400).
+Life: Life: Ai(2)-Vivi bulk build deck 22 > 4
+Zone Change: Thunderdrum Soloist (112) was put into Graveyard from Battlefield.
+Phase: Ai(1)-Big Beautiful Casting's End of Combat Step
+Phase: Ai(1)-Big Beautiful Casting's Main phase, postcombat
+Phase: Ai(1)-Big Beautiful Casting's End step
+Add To Stack: Ai(1)-Big Beautiful Casting triggered Manaform Hellkite
+Zone Change: Dragon Illusion Token (391) was put into Exile from Battlefield.
+Resolve Stack: Exile Dragon Illusion Token (391) at the beginning of the next end step. ([Dragon Illusion Token (391)]) [Phase: Ai(1)-Big Beautiful Casting]
+Phase: Ai(1)-Big Beautiful Casting's Cleanup step
+Turn: Turn 17 (Ai(2)-Vivi bulk build deck)
+Phase: Ai(2)-Vivi bulk build deck's Untap step
+Phase: Ai(2)-Vivi bulk build deck's Upkeep step
+Phase: Ai(2)-Vivi bulk build deck's Draw step
+Add To Stack: Ai(2)-Vivi bulk build deck triggered Niv-Mizzet, Parun targeting [Ai(1)-Big Beautiful Casting]
+Damage: Niv-Mizzet, Parun (119) deals 1 non-combat damage to Ai(1)-Big Beautiful Casting.
+Life: Life: Ai(1)-Big Beautiful Casting 32 > 31
+Resolve Stack: Whenever you draw a card, Niv-Mizzet, Parun deals 1 damage to any target. (Targeting: [[Ai(1)-Big Beautiful Casting]]) [Player: Ai(2)-Vivi bulk build deck]
+Phase: Ai(2)-Vivi bulk build deck's Main phase, precombat
+Land: Ai(2)-Vivi bulk build deck played Mountain (150)
+Phase: Ai(2)-Vivi bulk build deck's Beginning of Combat Step
+Add To Stack: Ai(1)-Big Beautiful Casting cast Unexpected Assistance
+Add To Stack: Ai(2)-Vivi bulk build deck triggered Niv-Mizzet, Parun
+Add To Stack: Ai(1)-Big Beautiful Casting triggered Zaffai, Thunder Conductor
+Add To Stack: Ai(1)-Big Beautiful Casting triggered Dirgur Focusmage
+Add To Stack: Ai(1)-Big Beautiful Casting triggered Manaform Hellkite
+Resolve Stack: Whenever you cast a noncreature spell, create an X/X red Dragon Illusion creature token with flying and haste, where X is the amount of mana spent to cast that spell. Exile that token at the beginning of the next end step. [Card: Unexpected Assistance (8), Activator: Ai(1)-Big Beautiful Casting, SpellAbility: Draw three cards, then discard a card. ]
+Zone Change: Dragon Illusion Token (403) was put into Graveyard from Battlefield.
+Resolve Stack: Whenever you cast an instant or sorcery spell with mana value 5 or greater from your hand, this creature becomes prepared. [Card: Unexpected Assistance (8), Activator: Ai(1)-Big Beautiful Casting, SpellAbility: Draw three cards, then discard a card. ]
+Resolve Stack: Ai(1)-Big Beautiful Casting scried 1 card(s) to the bottom of the library
+Resolve Stack: Magecraft — Whenever you cast or copy an instant or sorcery spell, scry 1. If that spell's mana value is 5 or greater, create a 4/4 blue and red Elemental creature token. If that spell's mana value is 10 or greater, Zaffai, Thunder Conductor deals 10 damage to an opponent chosen at random. [Card: Unexpected Assistance (8), Activator: Ai(1)-Big Beautiful Casting, SpellAbility: Draw three cards, then discard a card. ]
+Resolve Stack: Whenever a player casts an instant or sorcery spell, you draw a card. [Card: Unexpected Assistance (8), Activator: Ai(1)-Big Beautiful Casting, SpellAbility: Draw three cards, then discard a card. ]
+Add To Stack: Ai(2)-Vivi bulk build deck triggered Niv-Mizzet, Parun targeting [Ai(1)-Big Beautiful Casting]
+Damage: Niv-Mizzet, Parun (119) deals 1 non-combat damage to Ai(1)-Big Beautiful Casting.
+Life: Life: Ai(1)-Big Beautiful Casting 31 > 30
+Resolve Stack: Whenever you draw a card, Niv-Mizzet, Parun deals 1 damage to any target. (Targeting: [[Ai(1)-Big Beautiful Casting]]) [Player: Ai(2)-Vivi bulk build deck]
+Mana: Island (165) - {T}: Add {U}.
+Mana: Island (168) - {T}: Add {U}.
+Mana: Temple of the False God (136) - {T}: Add {C}{C}. Activate only if you control five or more lands.
+Add To Stack: Ai(2)-Vivi bulk build deck cast Saruman's Trickery targeting [Draw three cards, then discard a card. ]
+Add To Stack: Ai(2)-Vivi bulk build deck triggered Niv-Mizzet, Parun
+Add To Stack: Ai(2)-Vivi bulk build deck triggered Vivi Ornitier
+Damage: Vivi Ornitier (201) deals 1 non-combat damage to Ai(1)-Big Beautiful Casting.
+Life: Life: Ai(1)-Big Beautiful Casting 30 > 29
+Resolve Stack: Whenever you cast a noncreature spell, put a +1/+1 counter on Vivi Ornitier and it deals 1 damage to each opponent. [Card: Saruman's Trickery (118), Activator: Ai(2)-Vivi bulk build deck, SpellAbility: Counter target spell. Amass Orcs 1. (Put a +1/+1 counter on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)]
+Resolve Stack: Whenever a player casts an instant or sorcery spell, you draw a card. [Card: Saruman's Trickery (118), Activator: Ai(2)-Vivi bulk build deck, SpellAbility: Counter target spell. Amass Orcs 1. (Put a +1/+1 counter on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)]
+Add To Stack: Ai(2)-Vivi bulk build deck triggered Niv-Mizzet, Parun targeting [Ai(1)-Big Beautiful Casting]
+Damage: Niv-Mizzet, Parun (119) deals 1 non-combat damage to Ai(1)-Big Beautiful Casting.
+Life: Life: Ai(1)-Big Beautiful Casting 29 > 28
+Resolve Stack: Whenever you draw a card, Niv-Mizzet, Parun deals 1 damage to any target. (Targeting: [[Ai(1)-Big Beautiful Casting]]) [Player: Ai(2)-Vivi bulk build deck]
+Zone Change: Send countered spell to Graveyard
+Resolve Stack: Saruman's Trickery (118) - Counter Unexpected Assistance (8). Amass Orcs 1 (Put one +1/+1 counter on an Army you control. If you don't control one, create a 0/0 black Orc Army creature token first.)
+Phase: Ai(2)-Vivi bulk build deck's Declare Attackers Step
+Phase: Ai(2)-Vivi bulk build deck's Declare Blockers Step
+Phase: Ai(2)-Vivi bulk build deck's First Strike Damage Step
+Phase: Ai(2)-Vivi bulk build deck's Combat Damage Step
+Phase: Ai(2)-Vivi bulk build deck's End of Combat Step
+Phase: Ai(2)-Vivi bulk build deck's Main phase, postcombat
+Mana: Mountain (149) - {T}: Add {R}.
+Add To Stack: Ai(2)-Vivi bulk build deck cast Shock targeting [Ai(1)-Big Beautiful Casting]
+Add To Stack: Ai(2)-Vivi bulk build deck triggered Niv-Mizzet, Parun
+Add To Stack: Ai(2)-Vivi bulk build deck triggered Vivi Ornitier
+Damage: Vivi Ornitier (201) deals 1 non-combat damage to Ai(1)-Big Beautiful Casting.
+Life: Life: Ai(1)-Big Beautiful Casting 28 > 27
+Resolve Stack: Whenever you cast a noncreature spell, put a +1/+1 counter on Vivi Ornitier and it deals 1 damage to each opponent. [Card: Shock (143), Activator: Ai(2)-Vivi bulk build deck, SpellAbility: Shock deals 2 damage to any target.]
+Resolve Stack: Whenever a player casts an instant or sorcery spell, you draw a card. [Card: Shock (143), Activator: Ai(2)-Vivi bulk build deck, SpellAbility: Shock deals 2 damage to any target.]
+Add To Stack: Ai(2)-Vivi bulk build deck triggered Niv-Mizzet, Parun targeting [Ai(1)-Big Beautiful Casting]
+Damage: Niv-Mizzet, Parun (119) deals 1 non-combat damage to Ai(1)-Big Beautiful Casting.
+Life: Life: Ai(1)-Big Beautiful Casting 27 > 26
+Resolve Stack: Whenever you draw a card, Niv-Mizzet, Parun deals 1 damage to any target. (Targeting: [[Ai(1)-Big Beautiful Casting]]) [Player: Ai(2)-Vivi bulk build deck]
+Damage: Shock (143) deals 2 non-combat damage to Ai(1)-Big Beautiful Casting.
+Life: Life: Ai(1)-Big Beautiful Casting 26 > 24
+Resolve Stack: Shock (143) - Shock (143) deals 2 damage to Ai(1)-Big Beautiful Casting.
+Mana: Mountain (147) - {T}: Add {R}.
+Mana: Mountain (150) - {T}: Add {R}.
+Mana: Island (160) - {T}: Add {U}.
+Mana: Baxter Building (108) - {T}: Add {C}.
+Add To Stack: Ai(2)-Vivi bulk build deck cast Storm-Kiln Artist
+Resolve Stack: Storm-Kiln Artist - Creature 2 / 2
+Phase: Ai(2)-Vivi bulk build deck's End step
+Add To Stack: Ai(1)-Big Beautiful Casting triggered Manaform Hellkite
+Resolve Stack: Exile Dragon Illusion Token (403) at the beginning of the next end step. ([Dragon Illusion Token (403)]) [Phase: Ai(2)-Vivi bulk build deck]
+Phase: Ai(2)-Vivi bulk build deck's Cleanup step
+Turn: Turn 18 (Ai(1)-Big Beautiful Casting)
+Phase: Ai(1)-Big Beautiful Casting's Untap step
+Phase: Ai(1)-Big Beautiful Casting's Upkeep step
+Phase: Ai(1)-Big Beautiful Casting's Draw step
+Phase: Ai(1)-Big Beautiful Casting's Main phase, precombat
+Land: Ai(1)-Big Beautiful Casting played Evolving Wilds (27)
+Zone Change: Evolving Wilds (27) was put into Graveyard from Battlefield.
+Add To Stack: Ai(1)-Big Beautiful Casting activated Evolving Wilds
+Resolve Stack: Evolving Wilds (27) - Ai(1)-Big Beautiful Casting searches their library for a basic land card, puts it onto the battlefield tapped, then shuffles.
+Mana: Mountain (48) - {T}: Add {R}.
+Mana: Mountain (43) - {T}: Add {R}.
+Mana: Island (56) - {T}: Add {U}.
+Mana: Island (55) - {T}: Add {U}.
+Mana: Island (60) - {T}: Add {U}.
+Mana: Island (59) - {T}: Add {U}.
+Add To Stack: Ai(1)-Big Beautiful Casting cast Improvisation Capstone
+Add To Stack: Ai(1)-Big Beautiful Casting triggered Zaffai, Thunder Conductor
+Add To Stack: Ai(1)-Big Beautiful Casting triggered Dirgur Focusmage
+Add To Stack: Ai(1)-Big Beautiful Casting triggered Manaform Hellkite
+Add To Stack: Ai(2)-Vivi bulk build deck triggered Niv-Mizzet, Parun
+Resolve Stack: Whenever a player casts an instant or sorcery spell, you draw a card. [Card: Improvisation Capstone (53), Activator: Ai(1)-Big Beautiful Casting, SpellAbility: Exile cards from the top of your library until you exile cards with total mana value 4 or greater. You may cast any number of spells from among them without paying their mana costs.    ]
+Add To Stack: Ai(2)-Vivi bulk build deck triggered Niv-Mizzet, Parun targeting [Ai(1)-Big Beautiful Casting]
+Damage: Niv-Mizzet, Parun (119) deals 1 non-combat damage to Ai(1)-Big Beautiful Casting.
+Life: Life: Ai(1)-Big Beautiful Casting 24 > 23
+Resolve Stack: Whenever you draw a card, Niv-Mizzet, Parun deals 1 damage to any target. (Targeting: [[Ai(1)-Big Beautiful Casting]]) [Player: Ai(2)-Vivi bulk build deck]
+Resolve Stack: Whenever you cast a noncreature spell, create an X/X red Dragon Illusion creature token with flying and haste, where X is the amount of mana spent to cast that spell. Exile that token at the beginning of the next end step. [Card: Improvisation Capstone (53), Activator: Ai(1)-Big Beautiful Casting, SpellAbility: Exile cards from the top of your library until you exile cards with total mana value 4 or greater. You may cast any number of spells from among them without paying their mana costs.    ]
+Resolve Stack: Whenever you cast an instant or sorcery spell with mana value 5 or greater from your hand, this creature becomes prepared. [Card: Improvisation Capstone (53), Activator: Ai(1)-Big Beautiful Casting, SpellAbility: Exile cards from the top of your library until you exile cards with total mana value 4 or greater. You may cast any number of spells from among them without paying their mana costs.    ]
+Resolve Stack: Ai(1)-Big Beautiful Casting scried 1 card(s) to the bottom of the library
+Resolve Stack: Magecraft — Whenever you cast or copy an instant or sorcery spell, scry 1. If that spell's mana value is 5 or greater, create a 4/4 blue and red Elemental creature token. If that spell's mana value is 10 or greater, Zaffai, Thunder Conductor deals 10 damage to an opponent chosen at random. [Card: Improvisation Capstone (53), Activator: Ai(1)-Big Beautiful Casting, SpellAbility: Exile cards from the top of your library until you exile cards with total mana value 4 or greater. You may cast any number of spells from among them without paying their mana costs.    ]
+Resolve Stack: Improvisation Capstone (53) - Exile cards from the top of your library until you exile cards with total mana value 4 or greater. You may cast any number of spells from among them without paying their mana costs. Ai(1)-Big Beautiful Casting may cast cards without paying its mana cost.  Exile Improvisation Capstone (53). 
+Phase: Ai(1)-Big Beautiful Casting's Beginning of Combat Step
+Add To Stack: Ai(1)-Big Beautiful Casting triggered Rootha, Mastering the Moment
+Resolve Stack: At the beginning of combat on your turn, if you've cast an instant or sorcery spell this turn, create an X/X blue and red Elemental creature token with flying and haste, where X is the greatest mana value among instant and sorcery spells you've cast this turn. [Phase: Ai(1)-Big Beautiful Casting]
+Phase: Ai(1)-Big Beautiful Casting's Declare Attackers Step
+Combat: Ai(1)-Big Beautiful Casting assigned Dragon Illusion Token (413), Elemental Token (400), Elemental Token (420), Manaform Hellkite (96), Elemental Token (395), Elemental Token (397), Elemental Token (405), Rootha, Mastering the Moment (100), Body of Knowledge (77), Zaffai, Thunder Conductor (32) and Dirgur Focusmage (92) to attack Ai(2)-Vivi bulk build deck.
+Phase: Ai(1)-Big Beautiful Casting's Declare Blockers Step
+Combat: Ai(2)-Vivi bulk build deck didn't block Dragon Illusion Token (413).
+Ai(2)-Vivi bulk build deck assigned Niv-Mizzet, Parun (119) to block Elemental Token (400).
+Ai(2)-Vivi bulk build deck didn't block Elemental Token (420).
+Ai(2)-Vivi bulk build deck didn't block Manaform Hellkite (96).
+Ai(2)-Vivi bulk build deck assigned Orc Army Token (407) to block Elemental Token (395).
+Ai(2)-Vivi bulk build deck assigned Storm-Kiln Artist (174) to block Elemental Token (397).
+Ai(2)-Vivi bulk build deck assigned Vivi Ornitier (201) to block Elemental Token (405).
+Ai(2)-Vivi bulk build deck didn't block Rootha, Mastering the Moment (100).
+Ai(2)-Vivi bulk build deck didn't block Body of Knowledge (77).
+Ai(2)-Vivi bulk build deck didn't block Zaffai, Thunder Conductor (32).
+Ai(2)-Vivi bulk build deck didn't block Dirgur Focusmage (92).
+Phase: Ai(1)-Big Beautiful Casting's First Strike Damage Step
+Phase: Ai(1)-Big Beautiful Casting's Combat Damage Step
+Damage: Dragon Illusion Token (413) deals 6 combat damage to Ai(2)-Vivi bulk build deck.
+Damage: Elemental Token (400) deals 8 damage to Niv-Mizzet, Parun (119).
+Damage: Elemental Token (420) deals 7 combat damage to Ai(2)-Vivi bulk build deck.
+Damage: Manaform Hellkite (96) deals 4 combat damage to Ai(2)-Vivi bulk build deck.
+Damage: Elemental Token (395) deals 4 damage to Orc Army Token (407).
+Damage: Elemental Token (397) deals 4 damage to Storm-Kiln Artist (174).
+Damage: Elemental Token (405) deals 4 damage to Vivi Ornitier (201).
+Damage: Rootha, Mastering the Moment (100) deals 3 combat damage to Ai(2)-Vivi bulk build deck.
+Damage: Body of Knowledge (77) deals 2 combat damage to Ai(2)-Vivi bulk build deck.
+Damage: Zaffai, Thunder Conductor (32) deals 1 combat damage to Ai(2)-Vivi bulk build deck.
+Damage: Dirgur Focusmage (92) deals 1 combat damage to Ai(2)-Vivi bulk build deck.
+Damage: Niv-Mizzet, Parun (119) deals 5 damage to Elemental Token (400).
+Damage: Orc Army Token (407) deals 1 damage to Elemental Token (395).
+Damage: Storm-Kiln Artist (174) deals 2 damage to Elemental Token (397).
+Damage: Vivi Ornitier (201) deals 4 damage to Elemental Token (405).
+Life: Life: Ai(2)-Vivi bulk build deck 4 > -20
+Player Control: Ai(1)-Big Beautiful Casting has restored control over themself
+Player Control: Ai(2)-Vivi bulk build deck has restored control over themself
+Game Outcome: Match Duration 0m : 04s
+Game Outcome: Turn 9
+Game Outcome: Ai(1)-Big Beautiful Casting has won because all opponents have lost
+Game Outcome: Ai(2)-Vivi bulk build deck has lost because life total reached 0
+Match Result: Ai(1)-Big Beautiful Casting: 1 Ai(2)-Vivi bulk build deck: 0 
+
+Game Result: Game 1 ended in 5206 ms. Ai(1)-Big Beautiful Casting has won!

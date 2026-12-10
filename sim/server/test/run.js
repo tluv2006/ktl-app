@@ -64,7 +64,7 @@ const t = (name, fn) => Promise.resolve().then(fn).then(() => { pass++; console.
   await t('Replay parser on a real Forge game (Rootha vs Vivi)', () => {
     const { parseRun } = require('../replay');
     const decks = [{ name: 'Big Beautiful Casting', commander: 'Rootha, Mastering the Moment' }, { name: 'Vivi bulk build deck', commander: 'Vivi Ornitier' }];
-    const [g] = parseRun(fs.readFileSync(path.join(__dirname, 'forge-game1.log'), 'utf8'), decks, { isLand: n => /Island|Mountain|Peak|Isle|Temple|Bluffs|Building|Reef|Wilds/.test(n) });
+    const [g] = parseRun(fs.readFileSync(path.join(__dirname, 'forge-game1.txt'), 'utf8'), decks, { isLand: n => /Island|Mountain|Peak|Isle|Temple|Bluffs|Building|Reef|Wilds/.test(n) });
     assert.strictEqual(g.turns.length, 18);
     assert.strictEqual(g.rounds, 9);
     const [a, b] = g.players;
