@@ -135,22 +135,24 @@ class DeckStore {
   constructor(dir) { this.dir = dir; fs.mkdirSync(dir, { recursive: true }); }
   list() {
     return fs.readdirSync(this.dir).filter(f => f.endsWith('.json')).map(f => {
-      try { const d = JSON.parse(fs.readFileSync(path.join(this.dir, f), 'utf8')); return { id: d.id, name: d.name, commanders: d.commanders.map(c => c.name), count: totals(d), source: d.source, savedAt: d.savedAt }; }
+      try { const d = JSON.parse(fs.readFileSync(path.join(this.dir, f), 'utf8')); return { id: d.id, name: d.name, commanders: d.commanders.map(c => c.name), count: totals(d), source: d.source, savedAt: d.savedAt, player: d.player || '', owner: d.owner || '', status: d.status || 'ok', art: d.art || '', ci: d.ci || '' }; }
       catch { return null; }
     }).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
   }
+  file(id) { return path.join(this.dir, String(id).replace(/[^\w-]/g, '') + '.json'); }
+  all() { return fs.readdirSync(this.dir).filter(f => f.endsWith('.json')).map(f => { try { return JSON.parse(fs.readFileSync(path.join(this.dir, f), 'utf8')); } catch { return null; } }).filter(Boolean); }
   get(id) {
-    const f = path.join(this.dir, slug(id) + '.json');
+    const f = this.file(id);
     return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
   }
   save(deck) {
     const id = deck.id || slug(deck.name);
     const out = { ...deck, id, savedAt: new Date().toISOString() };
-    fs.writeFileSync(path.join(this.dir, id + '.json'), JSON.stringify(out, null, 2));
+    fs.writeFileSync(this.file(id), JSON.stringify(out, null, 2));
     return out;
   }
   remove(id) {
-    const f = path.join(this.dir, slug(id) + '.json');
+    const f = this.file(id);
     if (fs.existsSync(f)) fs.unlinkSync(f);
   }
 }

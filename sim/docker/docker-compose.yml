@@ -6,6 +6,7 @@ services:
     entrypoint: ["sh", "/fetch-forge.sh"]
     environment:
       FORGE_URL: ${FORGE_URL:-}
+      FORGE_SHOW_PRECONS: ${FORGE_SHOW_PRECONS:-0}
     volumes:
       - ./fetch-forge.sh:/fetch-forge.sh:ro
       - forge-app:/forge
@@ -21,6 +22,10 @@ services:
       - "${SIM_PORT:-8088}:8088"
     environment:
       FORGE_GUI_URL: ${FORGE_GUI_URL:-}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      COGNITO_CLIENT_ID: ${COGNITO_CLIENT_ID:-}
+      COGNITO_DOMAIN: ${COGNITO_DOMAIN:-https://ktl-alaska-2026.auth.us-east-1.amazoncognito.com}
+      COGNITO_USER_POOL_ID: ${COGNITO_USER_POOL_ID:-us-east-1_NrENgMdmu}
       KTL_API: ${KTL_API:-https://07e6qhx5ld.execute-api.us-east-1.amazonaws.com}
       JAVA_TOOL_OPTIONS: ${SIM_JAVA_OPTS:--Xmx4g}
     volumes:

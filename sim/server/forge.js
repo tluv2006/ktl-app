@@ -33,11 +33,11 @@ class Forge {
     return file;
   }
   save(job) { fs.writeFileSync(path.join(this.jobsDir, job.id + '.json'), JSON.stringify(job, null, 2)); }
-  list() { return [...this.jobs.values()].sort((a, b) => b.created.localeCompare(a.created)).map(j => ({ id: j.id, status: j.status, created: j.created, games: j.games, decks: j.decks.map(d => d.name), done: j.results.length, summary: j.summary })); }
+  list() { return [...this.jobs.values()].sort((a, b) => b.created.localeCompare(a.created)).map(j => ({ id: j.id, status: j.status, created: j.created, games: j.games, decks: j.decks.map(d => d.name), done: j.results.length, summary: j.summary, anteId: j.meta && j.meta.anteId })); }
   get(id) { return this.jobs.get(id) || null; }
   log(id) { const f = path.join(this.jobsDir, id + '.log'); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : ''; }
 
-  start({ decks, games, timeout, cardInfo }) {
+  start({ decks, games, timeout, cardInfo, meta }) {
     if (!this.status().installed) throw new Error('Forge is not installed yet. Run the forge-fetch service (see the install guide).');
     if (decks.length < 2 || decks.length > 6) throw new Error('Pick 2 to 6 decks.');
     const id = new Date().toISOString().replace(/[:.]/g, '-') + '-' + Math.random().toString(36).slice(2, 6);
@@ -50,7 +50,7 @@ class Forge {
     });
     const job = {
       id, status: 'queued', created: new Date().toISOString(), games: Math.max(1, Math.min(200, games | 0 || 10)), timeout: Math.max(60, Math.min(3600, timeout | 0 || 600)),
-      decks: decks.map((d, i) => ({ id: d.id, name: d.name, file: files[i], commander: d.commanders.map(c => c.name).join(' + ') })), results: [], summary: null, error: null
+      decks: decks.map((d, i) => ({ id: d.id, name: d.name, player: d.player || '', file: files[i], commander: d.commanders.map(c => c.name).join(' + ') })), results: [], summary: null, error: null, meta: meta || null
     };
     this.jobs.set(id, job);
     this.save(job);
@@ -100,6 +100,7 @@ class Forge {
       job.summary = summarize(job);
       this.save(job);
       this.running = null; this.proc = null;
+      try { if (this.onDone) this.onDone(job); } catch (e) { console.error('onDone', e); }
       this.next();
     });
   }

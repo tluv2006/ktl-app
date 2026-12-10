@@ -37,4 +37,17 @@ else
   echo "$TAG" > "$F/VERSION"
   echo "Forge $TAG installed."
 fi
+# Hide Forge's bundled pre-constructed decks so the deck pickers only show KTL decks.
+# They're moved, not deleted: set FORGE_SHOW_PRECONS=1 and run this again to bring them back.
+H="$F/.hidden-precons"
+for d in commanderprecons precons; do
+  SRC="$F/res/quest/$d"
+  [ -d "$SRC" ] || continue
+  if [ "${FORGE_SHOW_PRECONS:-0}" = "1" ]; then
+    [ -d "$H/$d" ] && { cp -a "$H/$d/." "$SRC/" && rm -rf "$H/$d"; echo "Restored Forge's $d."; }
+  else
+    mkdir -p "$H/$d"
+    if [ -n "$(ls -A "$SRC" 2>/dev/null)" ]; then cp -a "$SRC/." "$H/$d/" && find "$SRC" -mindepth 1 -delete; echo "Hid Forge's $d ($(ls "$H/$d" | wc -l) decks)."; fi
+  fi
+done
 chown -R 1000:1000 "$F" "$U" 2>/dev/null || true
