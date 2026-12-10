@@ -61,6 +61,36 @@ const t = (name, fn) => Promise.resolve().then(fn).then(() => { pass++; console.
     assert.strictEqual(s.draws, 1);
   });
 
+  await t('Replay parser on a real Forge game (Rootha vs Vivi)', () => {
+    const { parseRun } = require('../replay');
+    const decks = [{ name: 'Big Beautiful Casting', commander: 'Rootha, Mastering the Moment' }, { name: 'Vivi bulk build deck', commander: 'Vivi Ornitier' }];
+    const [g] = parseRun(fs.readFileSync(path.join(__dirname, 'forge-game1.log'), 'utf8'), decks, { isLand: n => /Island|Mountain|Peak|Isle|Temple|Bluffs|Building|Reef|Wilds/.test(n) });
+    assert.strictEqual(g.turns.length, 18);
+    assert.strictEqual(g.rounds, 9);
+    const [a, b] = g.players;
+    assert.ok(a.won && !b.won);
+    assert.strictEqual(b.lostReason, 'life total reached 0');
+    assert.strictEqual(a.landsPlayed, 9);
+    assert.strictEqual(a.commanderCasts, 1);
+    assert.strictEqual(b.casts[0].card, 'Thunderdrum Soloist');
+    assert.strictEqual(a.byTurn.life[6], 39);         // Thunderdrum Soloist hit for 1 on turn 7
+    assert.ok(a.damage.combat >= 50);
+    assert.ok(g.bigTurns.some(x => x.player === 0 && x.damage >= 20));
+    assert.ok(g.turns[17].board[0].some(c => c.name === 'Manaform Hellkite'));
+    assert.match(g.log, /── Turn 5 \(Vivi bulk build deck\) ──/);
+    assert.ok(!/^Phase:/m.test(g.log));
+  });
+  await t('Combo marking: assembled only when every piece was played', () => {
+    const { combosInGame } = require('../combos');
+    const game = { players: [{ won: true }, { won: false }], turns: [
+      { n: 1, round: 1, events: [{ type: 'cast', p: 0, card: 'Niv-Mizzet, Parun' }] },
+      { n: 3, round: 2, events: [{ type: 'cast', p: 0, card: 'Curiosity' }, { type: 'cast', p: 1, card: 'Isochron Scepter' }] }] };
+    const out = combosInGame(game, [[{ id: 'a', uses: ['Curiosity', 'Niv-Mizzet, Parun'], produces: ['Infinite damage'] }], [{ id: 'b', uses: ['Isochron Scepter', 'Dramatic Reversal'], produces: ['Infinite mana'] }]]);
+    assert.strictEqual(out.find(c => c.id === 'a').assembledTurn, 3);
+    assert.strictEqual(out.find(c => c.id === 'b').assembledTurn, null);
+    assert.strictEqual(out.find(c => c.id === 'b').have, 1);
+  });
+
   const mock = await require('./mock-scryfall')(7911);
   const { app, forge } = require('../index');
   const server = app.listen(7912);

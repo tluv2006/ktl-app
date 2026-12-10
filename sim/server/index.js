@@ -5,6 +5,8 @@ const fs = require('fs');
 const { parseText, moxId, fetchMoxfield, totals, slug, DeckStore } = require('./decks');
 const { CardCache } = require('./cards');
 const { Forge } = require('./forge');
+const { Combos } = require('./combos');
+const { Games } = require('./games');
 
 const DATA = process.env.DATA_DIR || path.join(__dirname, 'data');
 const KTL_API = process.env.KTL_API || 'https://07e6qhx5ld.execute-api.us-east-1.amazonaws.com';
@@ -14,6 +16,9 @@ const PORT = +process.env.PORT || 8088;
 const store = new DeckStore(path.join(DATA, 'decks'));
 const cards = new CardCache(path.join(DATA, 'cards.json'));
 const forge = new Forge({ forgeDir: process.env.FORGE_DIR || '/forge', userDir: process.env.FORGE_USER_DIR || path.join(DATA, 'forge-home', '.forge'), dataDir: DATA });
+
+const combos = new Combos(path.join(DATA, 'combos'));
+const games = new Games({ forge, store, cards, combos });
 
 const app = express();
 app.use(express.json({ limit: '2mb' }));
@@ -126,6 +131,24 @@ app.post('/api/forge/sims', wrap(async (req, res) => {
 app.get('/api/forge/sims', (req, res) => res.json(forge.list()));
 app.get('/api/forge/sims/:id', (req, res) => { const j = forge.get(req.params.id); j ? res.json(j) : res.status(404).json({ error: 'No such run' }); });
 app.get('/api/forge/sims/:id/log', (req, res) => res.type('text/plain').send(forge.log(req.params.id)));
+// Replays: per-game turns, cards, ramp, life, damage, combos.
+app.get('/api/forge/sims/:id/games', wrap(async (req, res) => {
+  const g = await games.build(req.params.id);
+  if (!g) return res.status(404).json({ error: 'No such run' });
+  res.json({ id: g.id, decks: g.decks, comboError: g.comboError, summary: g.summary,
+    games: g.games.map(x => ({ game: x.game, rounds: x.rounds, duration: x.duration, players: x.players.map(p => ({ name: p.name, deck: p.deck, won: p.won, life: p.life, keptHand: p.keptHand, landsPlayed: p.landsPlayed, manaSources: p.manaSources, maxMana: p.maxMana, spells: p.spells, commanderCasts: p.commanderCasts, damage: p.damage, lostReason: p.lostReason, eliminated: p.eliminated })), combos: (x.combos || []).filter(c => c.assembledTurn).length, bigTurns: x.bigTurns.length })) });
+}));
+app.get('/api/forge/sims/:id/games/:n', wrap(async (req, res) => {
+  const g = await games.build(req.params.id);
+  const one = g && g.games.find(x => x.game === +req.params.n);
+  if (!one) return res.status(404).json({ error: 'No such game' });
+  res.json({ id: g.id, decks: g.decks, images: g.images, total: g.games.length, ...one });
+}));
+app.get('/api/decks/:id/combos', wrap(async (req, res) => {
+  const deck = store.get(req.params.id);
+  if (!deck) return res.status(404).json({ error: 'No such deck' });
+  res.json(await combos.forDeck(deck));
+}));
 app.post('/api/forge/sims/:id/stop', (req, res) => { const j = forge.stop(req.params.id); j ? res.json(j) : res.status(404).json({ error: 'No such run' }); });
 
 const web = process.env.WEB_DIR || path.join(__dirname, '..', 'web', 'dist');
@@ -135,4 +158,4 @@ if (fs.existsSync(web)) {
 }
 
 if (require.main === module) app.listen(PORT, () => console.log(`KTL sim on http://0.0.0.0:${PORT}`));
-module.exports = { app, store, cards, forge };
+module.exports = { app, store, cards, forge, games, combos };

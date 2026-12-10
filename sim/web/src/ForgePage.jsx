@@ -19,12 +19,14 @@ function Run({ id }) {
       <div className="deck-head"><div><h3>{j.decks.map(d => d.name).join(' vs ')}</h3>
         <p className="muted">{j.status} · {s.played}/{j.games} games{s.draws ? ` · ${s.draws} draws` : ''}{s.avgSeconds ? ` · about ${s.avgSeconds}s a game` : ''}</p></div>
         <div className="row">{(j.status === 'running' || j.status === 'queued') && <button className="btn danger" onClick={() => api.post(`/api/forge/sims/${id}/stop`)}>Stop</button>}
-          <button className="btn" onClick={async () => setLog(log ? null : await fetch(`/api/forge/sims/${id}/log`).then(r => r.text()))}>{log ? 'Hide log' : 'Game log'}</button></div></div>
+          {j.results.length > 0 && <a className="btn gold" href={`#replay/${id}/1`}>Watch replays</a>}
+          <button className="btn" onClick={async () => setLog(log ? null : await fetch(`/api/forge/sims/${id}/log`).then(r => r.text()))}>{log ? 'Hide raw log' : 'Raw log'}</button></div></div>
       {j.status === 'running' && <div className="progress"><i style={{ width: (s.played / j.games * 100) + '%' }} /></div>}
       {j.error && <p className="err">{j.error}</p>}
       {j.missingCards && j.missingCards.length > 0 && <p className="warn">Forge did not know: {j.missingCards.join(', ')}</p>}
       <table className="tbl"><thead><tr><th>Deck</th><th>Wins</th><th>Win rate</th><th>Avg win round</th><th>Fastest</th></tr></thead>
         <tbody>{s.decks.map((d, i) => <tr key={i}><td><b>{d.name}</b><small>{d.commander}</small></td><td>{d.wins}</td><td><div className="wr"><i style={{ width: pct(d.winRate) }} />{pct(d.winRate)}</div></td><td>{d.avgWinRound ?? '–'}</td><td>{d.fastestWin ?? '–'}</td></tr>)}</tbody></table>
+      {j.results.length > 0 && <div className="chips">{j.results.map(r => <a key={r.game} className="chip-link" href={`#replay/${id}/${r.game}`}>Game {r.game}: {r.draw ? 'draw' : (j.decks[r.winner] ? j.decks[r.winner].name : '?')}{r.rounds ? ` · round ${r.rounds}` : ''} ▶</a>)}</div>}
       {log != null && <pre className="logbox">{log.slice(-20000) || 'No output yet.'}</pre>}
     </div>
   );

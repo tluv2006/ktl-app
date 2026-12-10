@@ -53,6 +53,20 @@ cd ktl-app && git pull && cd sim && ./install.sh
    - **Open Forge** to play against the AI. Choose Commander, then pick your deck.
    - **Or start an AI-vs-AI run:** pick decks, choose a number of games, and press Start.
 
+## Game replays
+
+Every finished AI-vs-AI run has a **Watch replays** button. Each game opens in a replay viewer:
+- **Play and scrub:** play the game turn by turn (Space plays and pauses, ← → step), or jump straight to a big turn.
+- **Turn feed:** card images for land drops, spells, commander casts, abilities, triggers, ramp, attacks, damage, life changes, deaths and discards.
+- **Board:** each player's battlefield at that point in the game, rebuilt from the log, with new cards glowing.
+- **Charts:** life, mana made each turn (ramp), mana sources in play, and lands played.
+- **Stats per game:** kept hand and mulligans, lands, mana sources, most mana in a turn, first spell, spells, commander casts, triggers, attackers, combat and other damage, top damage sources, and the main trigger engines.
+- **Combos:** pulled from [Commander Spellbook](https://commanderspellbook.com) for each deck. A game shows each combo whose pieces were played, and the turn all of them had been played. Big turns list who exploded and with what.
+- **Run summary:** each deck's averages across the run, the cards cast most and how often they were cast in wins, the biggest damage sources, and the deck's combos plus the ones that are one card away.
+- **Readable log:** a cleaned-up log for each game, with phases dropped and names shortened, available to download as .txt.
+
+The replay is built from Forge's game log, so the board state and the owner of a damage source are best guesses when the log doesn't say. Tokens appear in the feed but not on the board.
+
 ## Notes
 
 - Card data and images come from [Scryfall](https://scryfall.com). Lookups are cached in the `sim-data` volume.

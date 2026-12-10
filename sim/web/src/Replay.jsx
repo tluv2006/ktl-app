@@ -1,0 +1,246 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { api } from './api.js';
+
+const COLORS = ['#f4c34d', '#4ee6d0', '#ff5fa2', '#8fa8ff', '#61e48a', '#ff9b54'];
+const pct = x => Math.round(x * 100) + '%';
+
+function useImages(images) {
+  return name => (name && images && images[name]) || null;
+}
+
+function Thumb({ name, img, size = 'sm', glow, onHover, dim, label }) {
+  const c = img(name);
+  return (
+    <div className={`rthumb rthumb-${size}${glow ? ' glow' : ''}${dim ? ' dim' : ''}`} onMouseEnter={() => onHover && onHover(name)} title={name}>
+      {c && c.img ? <img src={c.img} alt={name} loading="lazy" /> : <div className="rthumb-text">{name}</div>}
+      {label && <span className="rlabel">{label}</span>}
+    </div>
+  );
+}
+
+// Small SVG line chart: one line per player across turns, a marker on the selected turn.
+function LineChart({ series, at, title, max: forceMax, bars }) {
+  const W = 520, H = 150, pad = 26;
+  const n = Math.max(...series.map(s => s.values.length), 1);
+  const all = series.flatMap(s => s.values);
+  const max = forceMax || Math.max(1, ...all), min = Math.min(0, ...all);
+  const x = i => pad + (i / Math.max(1, n - 1)) * (W - pad * 2);
+  const y = v => H - pad - ((v - min) / (max - min || 1)) * (H - pad * 2);
+  return (
+    <div className="chart">
+      <div className="chart-title">{title}</div>
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
+        <line x1={pad} x2={W - pad} y1={y(0)} y2={y(0)} className="axis" />
+        <text x={4} y={y(max) + 4} className="tick">{max}</text>
+        <text x={4} y={y(min) + 4} className="tick">{min}</text>
+        {at != null && <line x1={x(at)} x2={x(at)} y1={pad / 2} y2={H - pad / 2} className="cursor" />}
+        {series.map((s, k) => bars
+          ? s.values.map((v, i) => v ? <rect key={k + '-' + i} x={x(i) - 4 + k * 4} y={y(v)} width={4} height={Math.max(1, y(0) - y(v))} fill={s.color} opacity={i === at ? 1 : 0.55} /> : null)
+          : <g key={k}><polyline fill="none" stroke={s.color} strokeWidth="2.5" points={s.values.map((v, i) => `${x(i)},${y(v)}`).join(' ')} />
+              {at != null && s.values[at] != null && <circle cx={x(at)} cy={y(s.values[at])} r="4" fill={s.color} />}</g>)}
+      </svg>
+      <div className="legend">{series.map(s => <span key={s.name}><i style={{ background: s.color }} />{s.name}{at != null && s.values[at] != null ? `: ${s.values[at]}` : ''}</span>)}</div>
+    </div>
+  );
+}
+
+function EventRow({ e, players, img, onHover }) {
+  const who = e.p >= 0 && players[e.p] ? players[e.p] : null;
+  const col = who ? COLORS[e.p % COLORS.length] : 'var(--muted)';
+  const tag = (t, cls) => <span className={`etag ${cls || ''}`}>{t}</span>;
+  let body;
+  switch (e.type) {
+    case 'land': body = <>{tag('Land', 'land')}<Thumb name={e.card} img={img} size="xs" onHover={onHover} /> plays <b>{e.card}</b></>; break;
+    case 'cast': body = <>{tag(e.commander ? 'Commander' : 'Cast', e.commander ? 'cmd' : 'cast')}<Thumb name={e.card} img={img} size="xs" onHover={onHover} /> casts <b>{e.card}</b></>; break;
+    case 'activate': body = <>{tag('Ability', 'act')} activates <b>{e.card}</b></>; break;
+    case 'trigger': body = <>{tag('Trigger', 'trig')} <b>{e.card}</b> triggers</>; break;
+    case 'mana': body = <>{tag('Ramp', 'mana')} <b>{e.card}</b> adds {e.n} mana</>; break;
+    case 'attack': body = <>{tag('Attack', 'atk')} {e.cards.join(', ')} → <b>{e.target}</b></>; break;
+    case 'block': body = <>{tag('Block', 'atk')} {e.text}</>; break;
+    case 'damage': body = <>{tag(e.self ? 'Self' : e.combat ? 'Combat' : 'Damage', 'dmg')} <b>{e.card}</b> deals <b className="num">{e.n}</b> to {e.target}</>; break;
+    case 'life': body = <>{tag('Life', e.to < e.from ? 'down' : 'up')} {e.from} → <b className="num">{e.to}</b></>; break;
+    case 'leaves': body = <>{tag(e.to === 'Graveyard' ? 'Dies' : e.to, 'leaves')} {e.card}</>; break;
+    case 'discard': body = <>{tag('Discard', 'leaves')} {e.card}</>; break;
+    case 'note': body = <>{tag('Effect', 'note')} <span className="muted">{e.text}</span></>; break;
+    default: return null;
+  }
+  return <div className="erow" onMouseEnter={() => e.card && onHover(e.card)}><span className="who" style={{ color: col }}>{who ? who.name : ''}</span><span className="what">{body}</span></div>;
+}
+
+function RunSummary({ run, img, onHover }) {
+  const [open, setOpen] = useState(true);
+  const s = run.summary;
+  const rows = [
+    ['Wins', d => `${d.wins} / ${s.games}`],
+    ['Kept hand (avg cards)', d => d.avgKeptHand],
+    ['Lands by round 3', d => d.landsByRound3],
+    ['Lands by round 5', d => d.landsByRound5],
+    ['Mana sources by round 5', d => d.sourcesByRound5],
+    ['Most mana in one turn (avg)', d => d.avgMaxMana],
+    ['First spell (round)', d => d.firstSpellRound],
+    ['Commander casts per game', d => d.commanderCasts],
+    ['Spells per game', d => d.spells],
+    ['Damage to opponents per game', d => d.damageToPlayers],
+    ['Combos assembled', d => d.combosAssembled]
+  ];
+  return (
+    <div className="panel">
+      <div className="deck-head"><h3>Run summary · {s.games} games</h3><button className="btn" onClick={() => setOpen(!open)}>{open ? 'Hide' : 'Show'}</button></div>
+      {open && <>
+        <table className="tbl cmp"><thead><tr><th></th>{run.decks.map((d, i) => <th key={i} style={{ color: COLORS[i] }}>{d.name}<small>{d.commander}</small></th>)}</tr></thead>
+          <tbody>{rows.map(([l, f]) => <tr key={l}><td>{l}</td>{s.decks.map((d, i) => <td key={i}><b>{f(d) ?? '–'}</b></td>)}</tr>)}</tbody></table>
+        <div className="two">
+          {s.decks.map((d, i) => (
+            <div key={i} className="box">
+              <h4 style={{ color: COLORS[i] }}>{run.decks[i].name}</h4>
+              <div className="muted tiny">Cast most often (games cast in · in wins)</div>
+              <div className="cardlist">{d.mostCast.map(c => <div key={c.card} className="cl" onMouseEnter={() => onHover(c.card)}><Thumb name={c.card} img={img} size="xs" /><span>{c.card}</span><em>{c.games} · {c.inWins}W</em></div>)}</div>
+              <div className="muted tiny" style={{ marginTop: 10 }}>Biggest damage sources (all games)</div>
+              <div className="cardlist">{d.topDamage.map(c => <div key={c.card} className="cl" onMouseEnter={() => onHover(c.card)}><Thumb name={c.card} img={img} size="xs" /><span>{c.card}</span><em>{c.n} dmg</em></div>)}</div>
+              <div className="muted tiny" style={{ marginTop: 10 }}>Combos in the deck (Commander Spellbook)</div>
+              {run.decks[i].combos.length ? run.decks[i].combos.slice(0, 6).map(c => <a key={c.id} className="combo-line" href={c.url} target="_blank" rel="noreferrer">{c.uses.join(' + ')} <small>{c.produces.slice(0, 2).join(', ')}</small></a>) : <p className="muted tiny">No complete combos found in this list.</p>}
+              {run.decks[i].almost.length > 0 && <details><summary className="muted tiny">One card away ({run.decks[i].almost.length})</summary>{run.decks[i].almost.slice(0, 8).map(c => <a key={c.id} className="combo-line" href={c.url} target="_blank" rel="noreferrer">{c.uses.join(' + ')} <small>{c.produces.slice(0, 2).join(', ')}</small></a>)}</details>}
+            </div>
+          ))}
+        </div>
+        {run.comboError && <p className="warn tiny">Commander Spellbook couldn't be reached: {run.comboError}</p>}
+      </>}
+    </div>
+  );
+}
+
+export default function Replay({ runId, gameNo, go }) {
+  const [run, setRun] = useState(null);
+  const [g, setG] = useState(null);
+  const [err, setErr] = useState('');
+  const [at, setAt] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(1600);
+  const [hover, setHover] = useState(null);
+  const [showLog, setShowLog] = useState(false);
+  const timer = useRef(null);
+
+  useEffect(() => { api.get(`/api/forge/sims/${runId}/games`).then(setRun).catch(e => setErr(e.message)); }, [runId]);
+  useEffect(() => { setG(null); setAt(0); setPlaying(false); api.get(`/api/forge/sims/${runId}/games/${gameNo}`).then(setG).catch(e => setErr(e.message)); }, [runId, gameNo]);
+  useEffect(() => {
+    clearTimeout(timer.current);
+    if (playing && g) {
+      if (at >= g.turns.length - 1) { setPlaying(false); return; }
+      timer.current = setTimeout(() => setAt(a => a + 1), speed);
+    }
+    return () => clearTimeout(timer.current);
+  }, [playing, at, g, speed]);
+  useEffect(() => {
+    const k = e => { if (!g || /input|textarea/i.test(e.target.tagName)) return; if (e.key === 'ArrowRight') setAt(a => Math.min(g.turns.length - 1, a + 1)); if (e.key === 'ArrowLeft') setAt(a => Math.max(0, a - 1)); if (e.key === ' ') { e.preventDefault(); setPlaying(p => !p); } };
+    addEventListener('keydown', k); return () => removeEventListener('keydown', k);
+  }, [g]);
+
+  const runImg = useImages(g && g.images);
+  const turn = g && g.turns[at];
+  const prevBoard = useMemo(() => (g && at > 0 ? g.turns[at - 1].board : null), [g, at]);
+  if (err) return <div className="panel"><p className="err">{err}</p><button className="btn" onClick={() => go('forge')}>Back</button></div>;
+  if (!g || !run) return <div className="panel"><p className="muted">Reading the game log…</p></div>;
+
+  const players = g.players;
+  const lifeSeries = players.map((p, i) => ({ name: p.name, color: COLORS[i], values: p.byTurn.life }));
+  const manaSeries = players.map((p, i) => ({ name: p.name, color: COLORS[i], values: p.byTurn.mana }));
+  const srcSeries = players.map((p, i) => ({ name: p.name, color: COLORS[i], values: p.byTurn.sources }));
+  const landSeries = players.map((p, i) => ({ name: p.name, color: COLORS[i], values: p.byTurn.lands }));
+  const isNew = (pi, card) => !prevBoard || !prevBoard[pi].some(x => (card.id ? x.id === card.id : x.name === card.name && !x.id));
+  const big = g.bigTurns.filter(b => b.turn === turn.n).sort((a, b) => b.damage - a.damage)[0];
+  const combosNow = (g.combos || []).filter(c => c.assembledTurn === turn.n);
+  const hoverCard = hover && g.images[hover];
+  const downloadLog = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([g.log], { type: 'text/plain' })); a.download = `forge-game-${gameNo}.txt`; a.click(); };
+
+  return (
+    <div className="replay">
+      <div className="topbar">
+        <button className="btn" onClick={() => go('forge')}>← Forge AI</button>
+        <h2>{run.decks.map(d => d.name).join(' vs ')}</h2>
+        <div className="gtabs">{run.games.map(x => { const w = x.players.findIndex(p => p.won); return <button key={x.game} className={x.game === +gameNo ? 'on' : ''} style={{ borderColor: w >= 0 ? COLORS[w] : undefined }} onClick={() => go(`replay/${runId}/${x.game}`)}>Game {x.game}<small>{w >= 0 ? x.players[w].name.split(' ')[0] : 'draw'} · R{x.rounds}</small></button>; })}</div>
+      </div>
+
+      <div className="pstrip">
+        {players.map((p, i) => (
+          <div key={i} className={`pcard${p.won ? ' won' : ''}`} style={{ borderColor: COLORS[i], backgroundImage: run.decks[i] && run.decks[i].art ? `linear-gradient(90deg, rgba(11,9,21,.96) 40%, rgba(11,9,21,.55)), url(${run.decks[i].art.replace('/normal/', '/art_crop/')})` : undefined }}>
+            <div><b style={{ color: COLORS[i] }}>{p.name}</b><small>{p.commander}</small><small>{p.won ? 'Won' : `Out on round ${p.eliminated ? p.eliminated.round : '?'}${p.lostReason ? ` · ${p.lostReason}` : ''}`} · kept {p.keptHand}{p.mulligans ? ` (${p.mulligans} mulligan${p.mulligans > 1 ? 's' : ''})` : ''}</small></div>
+            <div className="plife"><span>Life</span><b>{turn.life[i]}</b></div>
+          </div>
+        ))}
+      </div>
+
+      <div className="controls panel">
+        <button className="btn" onClick={() => setAt(0)} title="First turn">⏮</button>
+        <button className="btn" onClick={() => setAt(Math.max(0, at - 1))} title="Previous turn (←)">◀</button>
+        <button className="btn gold" onClick={() => { if (at >= g.turns.length - 1) setAt(0); setPlaying(!playing); }} title="Space">{playing ? 'Pause' : at >= g.turns.length - 1 ? 'Replay' : 'Play'}</button>
+        <button className="btn" onClick={() => setAt(Math.min(g.turns.length - 1, at + 1))} title="Next turn (→)">▶</button>
+        <input type="range" min="0" max={g.turns.length - 1} value={at} onChange={e => setAt(+e.target.value)} />
+        <span className="pill">Round <b>{turn.round}</b> · Turn <b>{turn.n}</b> · <span style={{ color: COLORS[turn.player] }}>{players[turn.player] ? players[turn.player].name : ''}</span></span>
+        <select value={speed} onChange={e => setSpeed(+e.target.value)}><option value={2600}>Slow</option><option value={1600}>Normal</option><option value={800}>Fast</option></select>
+      </div>
+
+      <div className="rgrid">
+        <div className="panel feed" key={at}>
+          <h3>Turn {turn.n}{big && <span className="badge-big">Big turn{big.damage ? ` · ${big.damage} damage` : ''}{big.triggers ? ` · ${big.triggers} triggers` : ''}</span>}</h3>
+          {combosNow.map(c => <div key={c.id} className="combo-hit"><b>Combo assembled:</b> {c.uses.join(' + ')} <small>{c.produces.slice(0, 3).join(', ')}</small></div>)}
+          {turn.events.length ? turn.events.map((e, k) => <div key={k} className="fade" style={{ animationDelay: `${Math.min(k, 30) * 40}ms` }}><EventRow e={e} players={players} img={runImg} onHover={setHover} /></div>) : <p className="muted">Nothing happened this turn.</p>}
+        </div>
+        <div className="boards">
+          {players.map((p, i) => {
+            const b = turn.board[i] || [];
+            const lands = b.filter(x => x.land), other = b.filter(x => !x.land);
+            return (
+              <div key={i} className="panel board-p" style={{ borderColor: COLORS[i] }}>
+                <h4 style={{ color: COLORS[i] }}>{p.name}'s battlefield <span className="muted">· {other.length} permanents · {lands.length} lands</span></h4>
+                <div className="bfrow">{other.map((x, k) => <Thumb key={(x.id || x.name) + k} name={x.name} img={runImg} size="sm" glow={isNew(i, x)} onHover={setHover} label={/Token$/.test(x.name) ? 'token' : null} />)}{!other.length && <span className="muted tiny">No permanents yet.</span>}</div>
+                <div className="bfrow lands">{lands.map((x, k) => <Thumb key={(x.id || x.name) + k} name={x.name} img={runImg} size="xs" glow={isNew(i, x)} onHover={setHover} />)}</div>
+              </div>
+            );
+          })}
+          <p className="muted tiny">The board is rebuilt from the game log: cards that resolved and lands played, minus anything that died or was exiled. Tokens show up only in the turn feed.</p>
+        </div>
+        <div className="side-prev">
+          {hoverCard && hoverCard.img ? <img src={hoverCard.img} alt={hover} /> : <div className="preview-empty">Hover any card to see it large. Space plays and pauses, ← → step through turns.</div>}
+        </div>
+      </div>
+
+      <div className="charts">
+        <LineChart title="Life" series={lifeSeries} at={at} />
+        <LineChart title="Mana spent or made each turn (ramp)" series={manaSeries} at={at} bars />
+        <LineChart title="Mana sources in play (lands, rocks, dorks)" series={srcSeries} at={at} />
+        <LineChart title="Lands played" series={landSeries} at={at} />
+      </div>
+
+      <div className="two">
+        <div className="panel">
+          <h3>Game {gameNo} stats</h3>
+          <table className="tbl cmp"><thead><tr><th></th>{players.map((p, i) => <th key={i} style={{ color: COLORS[i] }}>{p.name}</th>)}</tr></thead><tbody>
+            {[['Result', p => p.won ? 'Won' : 'Lost'], ['Kept hand', p => `${p.keptHand}${p.mulligans ? ` (${p.mulligans} mull.)` : ''}`], ['Lands played', p => p.landsPlayed], ['Mana sources used', p => p.manaSources], ['Most mana in a turn', p => p.maxMana], ['First spell (round)', p => p.firstSpellRound ?? '–'], ['Spells cast', p => p.spells], ['Commander casts', p => p.commanderCasts], ['Abilities activated', p => p.activations], ['Triggers', p => p.triggers], ['Attackers sent', p => p.attacks], ['Combat damage', p => p.damage.combat], ['Other damage', p => p.damage.noncombat], ['Cards discarded', p => p.discards], ['Final life', p => p.life]]
+              .map(([l, f]) => <tr key={l}><td>{l}</td>{players.map((p, i) => <td key={i}><b>{f(p)}</b></td>)}</tr>)}
+          </tbody></table>
+          {players.map((p, i) => p.topDamage.length > 0 && <p key={i} className="tiny"><b style={{ color: COLORS[i] }}>{p.name}</b> damage: {p.topDamage.map(d => `${d.card} ${d.n}`).join(' · ')}</p>)}
+          {players.map((p, i) => p.topTriggers.length > 0 && <p key={'t' + i} className="tiny"><b style={{ color: COLORS[i] }}>{p.name}</b> engines: {p.topTriggers.map(d => `${d.card} ×${d.n}`).join(' · ')}</p>)}
+        </div>
+        <div className="panel">
+          <h3>Combos and big turns</h3>
+          {(g.combos || []).length ? (g.combos || []).map(c => (
+            <div key={c.player + c.id} className="combo-row">
+              <div className="row">{c.uses.map(u => <Thumb key={u} name={u} img={runImg} size="xs" onHover={setHover} />)}</div>
+              <div><b style={{ color: COLORS[c.player] }}>{players[c.player].name}</b>: {c.uses.join(' + ')}<small>{c.produces.slice(0, 3).join(', ')}</small>
+                <small>{c.assembledTurn ? <span className="ok">All pieces in play by round {c.assembledRound} (turn {c.assembledTurn}) <button className="link" onClick={() => setAt(g.turns.findIndex(t => t.n === c.assembledTurn))}>jump</button></span> : `${c.have} of ${c.of} pieces played`} · <a href={c.url} target="_blank" rel="noreferrer">How it works</a></small></div>
+            </div>
+          )) : <p className="muted tiny">No known combo pieces were played this game.</p>}
+          <h4 style={{ marginTop: 14 }}>Big turns</h4>
+          {g.bigTurns.length ? g.bigTurns.map(b => <button key={b.turn + '-' + b.player} className="bigturn" onClick={() => setAt(g.turns.findIndex(t => t.n === b.turn))}><b style={{ color: COLORS[b.player] }}>Round {b.round}, {players[b.player].name}{b.onTheirTurn ? '' : ' (on the opponent\'s turn)'}</b>: {b.casts} spells, {b.triggers} triggers, {b.damage} damage{b.hitters.length ? ` · damage from ${b.hitters.map(e => `${e.card} ${e.n}`).join(', ')}` : ''}{b.engines.length ? ` · triggers from ${b.engines.map(e => `${e.card} ×${e.n}`).join(', ')}` : ''}</button>) : <p className="muted tiny">No standout turns.</p>}
+        </div>
+      </div>
+
+      <RunSummary run={run} img={runImg} onHover={setHover} />
+
+      <div className="panel">
+        <div className="deck-head"><h3>Game {gameNo} log</h3><div className="row"><button className="btn" onClick={() => setShowLog(!showLog)}>{showLog ? 'Hide' : 'Show'} log</button><button className="btn" onClick={downloadLog}>Download .txt</button></div></div>
+        {showLog && <pre className="logbox">{g.log}</pre>}
+      </div>
+    </div>
+  );
+}
