@@ -120,7 +120,10 @@ export default function Replay({ runId, gameNo, go }) {
   const [speed, setSpeed] = useState(1600);
   const [hover, setHover] = useState(null);
   const [showLog, setShowLog] = useState(false);
+  const [exp, setExp] = useState(null); // { progress } while rendering, { error } if it failed
   const timer = useRef(null);
+  const expAbort = useRef(null);
+  useEffect(() => { setExp(null); return () => expAbort.current && expAbort.current.abort(); }, [runId, gameNo]);
 
   useEffect(() => { api.get(`/api/forge/sims/${runId}/games`).then(setRun).catch(e => setErr(e.message)); }, [runId]);
   useEffect(() => { setG(null); setAt(0); setPlaying(false); api.get(`/api/forge/sims/${runId}/games/${gameNo}`).then(setG).catch(e => setErr(e.message)); }, [runId, gameNo]);
@@ -152,6 +155,27 @@ export default function Replay({ runId, gameNo, go }) {
   const big = g.bigTurns.filter(b => b.turn === turn.n).sort((a, b) => b.damage - a.damage)[0];
   const combosNow = (g.combos || []).filter(c => c.assembledTurn === turn.n);
   const hoverCard = hover && g.images[hover];
+  // The server renders the MP4 with ffmpeg (cached after the first time); we poll, then download it.
+  const exportMp4 = async () => {
+    if (exp && exp.progress != null) return;
+    setPlaying(false);
+    const ac = new AbortController(); expAbort.current = ac;
+    const base = `/api/forge/sims/${encodeURIComponent(runId)}/games/${gameNo}/video`;
+    try {
+      let s = await api.post(base, { speed });
+      while (s.status === 'queued' || s.status === 'rendering') {
+        setExp({ progress: s.progress || 0, queued: s.status === 'queued' });
+        await new Promise(r => setTimeout(r, 1000));
+        if (ac.signal.aborted) return;
+        s = await api.get(`${base}?speed=${speed}`);
+      }
+      if (s.status !== 'done') throw new Error(s.error || 'The video could not be made.');
+      const a = document.createElement('a'); a.href = s.url; a.download = `forge-game-${gameNo}.mp4`; a.click();
+      setExp(null);
+    } catch (e) {
+      if (!ac.signal.aborted) setExp({ error: e.message });
+    }
+  };
   const downloadLog = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([g.log], { type: 'text/plain' })); a.download = `forge-game-${gameNo}.txt`; a.click(); };
 
   return (
@@ -179,6 +203,8 @@ export default function Replay({ runId, gameNo, go }) {
         <input type="range" min="0" max={g.turns.length - 1} value={at} onChange={e => setAt(+e.target.value)} />
         <span className="pill">Round <b>{turn.round}</b> · Turn <b>{turn.n}</b> · <span style={{ color: COLORS[turn.player] }}>{players[turn.player] ? players[turn.player].name : ''}</span></span>
         <select value={speed} onChange={e => setSpeed(+e.target.value)}><option value={2600}>Slow</option><option value={1600}>Normal</option><option value={800}>Fast</option></select>
+        <button className="btn" onClick={exportMp4} disabled={!!(exp && exp.progress != null)} title="Download this game as an MP4 video, at the speed picked here">{exp && exp.progress != null ? (exp.queued ? 'Starting video…' : `Making video ${Math.round(exp.progress * 100)}%`) : 'Export MP4'}</button>
+        {exp && exp.error && <span className="err tiny">{exp.error}</span>}
       </div>
 
       <div className="rgrid">

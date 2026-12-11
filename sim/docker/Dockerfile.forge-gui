@@ -1,7 +1,7 @@
 # Forge desktop, shown in the browser through noVNC (jlesage/baseimage-gui). Forge itself comes from the shared forge-app volume.
 FROM jlesage/baseimage-gui:debian-12-v4
-RUN apt-get update \
- && apt-get install -y --no-install-recommends openjdk-17-jre fonts-dejavu-core \
- && rm -rf /var/lib/apt/lists/*
+# add-pkg, not plain apt-get: this base image has no /etc/group at build time (it's generated at
+# runtime), so dpkg postinst steps like fontconfig's `chown root:staff` fail. add-pkg sets that up.
+RUN add-pkg openjdk-17-jre fonts-dejavu-core
 COPY startapp.sh /startapp.sh
 RUN chmod +x /startapp.sh && set-cont-env APP_NAME "Forge"

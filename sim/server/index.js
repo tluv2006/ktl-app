@@ -7,6 +7,7 @@ const { CardCache } = require('./cards');
 const { Forge } = require('./forge');
 const { Combos } = require('./combos');
 const { Games } = require('./games');
+const { Videos } = require('./video');
 
 const DATA = process.env.DATA_DIR || path.join(__dirname, 'data');
 const KTL_API = process.env.KTL_API || 'https://07e6qhx5ld.execute-api.us-east-1.amazonaws.com';
@@ -19,6 +20,7 @@ const forge = new Forge({ forgeDir: process.env.FORGE_DIR || '/forge', userDir: 
 
 const combos = new Combos(path.join(DATA, 'combos'));
 const games = new Games({ forge, store, cards, combos });
+const videos = new Videos({ games, dataDir: DATA });
 
 const app = express();
 app.use(express.json({ limit: '2mb' }));
@@ -144,6 +146,22 @@ app.get('/api/forge/sims/:id/games/:n', wrap(async (req, res) => {
   if (!one) return res.status(404).json({ error: 'No such game' });
   res.json({ id: g.id, decks: g.decks, images: g.images, total: g.games.length, ...one });
 }));
+// MP4 of one game, rendered on the server with ffmpeg. POST starts it (or returns the cached one), GET reports
+// progress, video.mp4 downloads it. ?speed= is ms per turn: 800, 1600 or 2600.
+const videoArgs = req => [req.params.id, +req.params.n, Videos.speed((req.body && req.body.speed) || req.query.speed)];
+const videoUrl = req => { const [id, n, s] = videoArgs(req); return `/api/forge/sims/${encodeURIComponent(id)}/games/${n}/video.mp4?speed=${s}`; };
+app.post('/api/forge/sims/:id/games/:n/video', wrap(async (req, res) => {
+  const [id, n] = videoArgs(req);
+  const g = await games.build(id);
+  if (!g || !g.games.some(x => x.game === n)) return res.status(404).json({ error: 'No such game' });
+  res.json({ ...videos.start(...videoArgs(req)), url: videoUrl(req) });
+}));
+app.get('/api/forge/sims/:id/games/:n/video', (req, res) => res.json({ ...videos.state(...videoArgs(req)), url: videoUrl(req) }));
+app.get('/api/forge/sims/:id/games/:n/video.mp4', (req, res) => {
+  const [id, n, s] = videoArgs(req);
+  if (videos.state(id, n, s).status !== 'done') return res.status(404).json({ error: 'Not rendered yet' });
+  res.download(videos.file(videos.key(id, n, s)), `forge-game-${n}.mp4`);
+});
 app.get('/api/decks/:id/combos', wrap(async (req, res) => {
   const deck = store.get(req.params.id);
   if (!deck) return res.status(404).json({ error: 'No such deck' });
