@@ -95,6 +95,37 @@ const t = (name, fn) => Promise.resolve().then(fn).then(() => { pass++; console.
     assert.ok(last.board[1].some(c => c.name === 'Vivi Ornitier' && c.commander));
     assert.ok(!/KTLSNAP|KTLDRAW/.test(g.log));
   });
+  await t('Interaction: counterspells, removal and who caused it', () => {
+    const { parseRun } = require('../replay');
+    const decks = [{ name: 'Big Beautiful Casting', commander: 'Rootha, Mastering the Moment' }, { name: 'Vivi bulk build deck', commander: 'Vivi Ornitier' }];
+    const g = parseRun(fs.readFileSync(path.join(__dirname, 'forge-tap2.txt'), 'utf8'), decks)[0];
+    const ev = g.turns.flatMap(t => t.events);
+    const ctr = ev.filter(e => e.type === 'counter');
+    assert.ok(ctr.some(e => e.card === 'Essence Scatter' && e.target === 'Rootha, Mastering the Moment' && e.p === 1 && e.victim === 0));
+    assert.strictEqual(g.players[1].countered, ctr.filter(e => e.p === 1).length);
+    assert.ok(g.players[0].gotCountered > 0);
+  });
+  await t('Poison, commander damage, blocks, evasion and AI play styles', () => {
+    const { parseRun } = require('../replay');
+    const decks = [{ name: 'All will be one', commander: "Atraxa, Praetors' Voice" }, { name: 'lethal poison', commander: 'Tekuthal, Inquiry Dominus' }];
+    const gs = parseRun(fs.readFileSync(path.join(__dirname, 'forge-tap3.txt'), 'utf8'), decks);
+    assert.strictEqual(gs.length, 2);
+    const g = gs[1];
+    const ev = g.turns.flatMap(t => t.events);
+    assert.deepStrictEqual(g.players.map(p => p.profile), ['Reckless', 'Hard']);
+    assert.strictEqual(g.players[1].lostReason, '10 poison counters');
+    assert.strictEqual(g.players[1].poison, 10);
+    assert.strictEqual(g.players[1].byTurn.poison[g.players[1].byTurn.poison.length - 1], 10);
+    assert.ok(ev.some(e => e.type === 'poison' && e.p === 0 && e.target === 1));
+    assert.deepStrictEqual(g.players[1].cmdTaken, [{ from: "Atraxa, Praetors' Voice", n: 16, by: 0 }]);
+    assert.ok(ev.some(e => e.type === 'removal' && e.card === 'Virulent Silencer' && e.how === 'exiled' && e.by === 'Path to Exile' && e.p === 0 && e.victim === 1));
+    assert.ok(ev.some(e => e.type === 'removal' && e.card === 'Etrata, the Silencer' && e.how === 'destroyed' && e.by === 'Mortify'));
+    assert.ok(ev.some(e => e.type === 'removal' && e.card === 'Necropede' && e.how === 'died in combat' && e.by === 'Vector Asp'));
+    assert.ok(ev.some(e => e.type === 'block' && e.p === 1 && e.cards[0] === 'Vector Asp' && e.target === 'Necropede'));
+    assert.ok(ev.some(e => e.type === 'attack' && e.kw && e.kw.Necropede && e.kw.Necropede.includes('Infect')));
+    assert.ok(g.turns.some(t => t.board[0].some(c => c.kw && c.kw.includes('Infect'))));
+    assert.ok(!/KTL[A-Z]+ /.test(g.log));
+  });
   await t('Combo marking: assembled only when every piece was played', () => {
     const { combosInGame } = require('../combos');
     const game = { players: [{ won: true }, { won: false }], turns: [

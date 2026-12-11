@@ -1,0 +1,1227 @@
+Picked up JAVA_TOOL_OPTIONS: -Xmx4g
+Language 'en-US' loaded successfully.
+(ThreadUtil first call): Running with priority 5
+Read cards: 34495 archived files in 0 ms (25 parts) using thread pool
+Upcoming set Marvel: Darkhold Destiny (MDD) dated in the future. All `upcoming` cards will be added to this set with unknown rarity.
+The card A-Alrund's Epiphany was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Baba Lysaga, Night Witch was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Divide by Zero was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Esika's Chariot was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Faceless Haven was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Fires of Invention was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Goldspan Dragon was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Hullbreaker Horror was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Kumano Faces Kakkazan was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Luminarch Aspirant was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Monster Manual was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Omnath, Locus of Creation was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-The Meathook Massacre was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Unholy Heat was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card Blinding Radiance was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card Goblin Bruiser was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card Ogre Painbringer was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card Titanic Pelagosaur was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card Treetop Recluse was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+Upcoming set Marvel: Darkhold Destiny (MDD) dated in the future. All `upcoming` cards will be added to this set with unknown rarity.
+Read cards: 864 files in 0 ms (8 parts) using thread pool
+Simulation mode
+KTLPROFILE {"player":"Ai(1)-All will be one","profile":"Reckless"}
+An unsupported card was requested: "FAS-BOR7 Horus" from "null". 
+
+Forge could not find this card in the Database. Any chance you might have mistyped the card name?
+An unsupported card was requested: "FAS-BOR7 Horus" from "null". 
+
+Forge could not find this card in the Database. Any chance you might have mistyped the card name?
+KTLPROFILE {"player":"Ai(2)-lethal poison","profile":"Hard"}
+Ai(1)-All will be one vs Ai(2)-lethal poison - 2 games of Commander
+KTLDRAW {"game":1,"turn":0,"player":"Ai(1)-All will be one","card":"Ajani, Sleeper Agent"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(1)-All will be one","card":"Azorius Chancery"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(1)-All will be one","card":"Unnatural Restoration"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(1)-All will be one","card":"Metastatic Evangel"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(1)-All will be one","card":"Plains"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(1)-All will be one","card":"Emergent Ultimatum"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(1)-All will be one","card":"Cultivate"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(2)-lethal poison","card":"Essence Flux"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(2)-lethal poison","card":"Island"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(2)-lethal poison","card":"Island"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(2)-lethal poison","card":"Karn\u0027s Bastion"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(2)-lethal poison","card":"Island"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(2)-lethal poison","card":"Flux Channeler"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(2)-lethal poison","card":"Sheoldred"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(1)-All will be one","card":"Path to Exile"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(1)-All will be one","card":"Tamiyo, Field Researcher"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(1)-All will be one","card":"Cultivate"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(1)-All will be one","card":"Island"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(1)-All will be one","card":"Ixhel, Scion of Atraxa"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(1)-All will be one","card":"Phyresis"}
+KTLDRAW {"game":1,"turn":0,"player":"Ai(1)-All will be one","card":"Evolving Wilds"}
+KTLSNAP {"game":1,"when":"start","turn":1,"players":[{"name":"Ai(1)-All will be one","life":40,"poison":0,"lost":false,"library":93,"hand":["Tamiyo, Field Researcher","Cultivate","Island","Ixhel, Scion of Atraxa","Phyresis","Evolving Wilds"],"graveyard":[],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":91,"hand":["Essence Flux","Island","Island","Karn\u0027s Bastion","Island","Flux Channeler","Sheoldred"],"graveyard":[],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[]}]}
+KTLATTACK {"game":1,"turn":1,"player":"Ai(1)-All will be one","attackers":[]}
+KTLSNAP {"game":1,"when":"start","turn":2,"players":[{"name":"Ai(1)-All will be one","life":40,"poison":0,"lost":false,"library":93,"hand":["Tamiyo, Field Researcher","Cultivate","Ixhel, Scion of Atraxa","Phyresis","Evolving Wilds"],"graveyard":[],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":91,"hand":["Essence Flux","Island","Island","Karn\u0027s Bastion","Island","Flux Channeler","Sheoldred"],"graveyard":[],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[]}]}
+KTLDRAW {"game":1,"turn":2,"player":"Ai(2)-lethal poison","card":"Essence Scatter"}
+KTLATTACK {"game":1,"turn":2,"player":"Ai(2)-lethal poison","attackers":[]}
+KTLSNAP {"game":1,"when":"start","turn":3,"players":[{"name":"Ai(1)-All will be one","life":40,"poison":0,"lost":false,"library":93,"hand":["Tamiyo, Field Researcher","Cultivate","Ixhel, Scion of Atraxa","Phyresis","Evolving Wilds"],"graveyard":[],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":90,"hand":["Essence Flux","Island","Karn\u0027s Bastion","Island","Flux Channeler","Sheoldred","Essence Scatter"],"graveyard":[],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false}]}]}
+KTLDRAW {"game":1,"turn":3,"player":"Ai(1)-All will be one","card":"Sol Ring"}
+KTLATTACK {"game":1,"turn":3,"player":"Ai(1)-All will be one","attackers":[]}
+KTLSNAP {"game":1,"when":"start","turn":4,"players":[{"name":"Ai(1)-All will be one","life":40,"poison":0,"lost":false,"library":91,"hand":["Tamiyo, Field Researcher","Cultivate","Ixhel, Scion of Atraxa","Phyresis"],"graveyard":["Evolving Wilds"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false,"tapped":true},{"id":60,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":87,"name":"Sol Ring","land":false,"creature":false}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":90,"hand":["Essence Flux","Island","Karn\u0027s Bastion","Island","Flux Channeler","Sheoldred","Essence Scatter"],"graveyard":[],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false}]}]}
+KTLDRAW {"game":1,"turn":4,"player":"Ai(2)-lethal poison","card":"Necrogen Communion"}
+KTLATTACK {"game":1,"turn":4,"player":"Ai(2)-lethal poison","attackers":[]}
+KTLSNAP {"game":1,"when":"start","turn":5,"players":[{"name":"Ai(1)-All will be one","life":40,"poison":0,"lost":false,"library":91,"hand":["Tamiyo, Field Researcher","Cultivate","Ixhel, Scion of Atraxa","Phyresis"],"graveyard":["Evolving Wilds"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false,"tapped":true},{"id":60,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":87,"name":"Sol Ring","land":false,"creature":false}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":89,"hand":["Essence Flux","Island","Island","Flux Channeler","Sheoldred","Essence Scatter","Necrogen Communion"],"graveyard":[],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false},{"id":116,"name":"Karn\u0027s Bastion","land":true,"creature":false}]}]}
+KTLDRAW {"game":1,"turn":5,"player":"Ai(1)-All will be one","card":"Plains"}
+KTLATTACK {"game":1,"turn":5,"player":"Ai(1)-All will be one","attackers":[]}
+KTLSNAP {"game":1,"when":"start","turn":6,"players":[{"name":"Ai(1)-All will be one","life":40,"poison":0,"lost":false,"library":90,"hand":["Tamiyo, Field Researcher","Cultivate","Ixhel, Scion of Atraxa","Phyresis"],"graveyard":["Evolving Wilds"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false},{"id":60,"name":"Plains","land":true,"creature":false},{"id":87,"name":"Sol Ring","land":false,"creature":false},{"id":59,"name":"Plains","land":true,"creature":false}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":89,"hand":["Essence Flux","Island","Island","Flux Channeler","Sheoldred","Essence Scatter","Necrogen Communion"],"graveyard":[],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false},{"id":116,"name":"Karn\u0027s Bastion","land":true,"creature":false}]}]}
+KTLDRAW {"game":1,"turn":6,"player":"Ai(2)-lethal poison","card":"Prologue to Phyresis"}
+KTLATTACK {"game":1,"turn":6,"player":"Ai(2)-lethal poison","attackers":[]}
+KTLSNAP {"game":1,"when":"start","turn":7,"players":[{"name":"Ai(1)-All will be one","life":40,"poison":0,"lost":false,"library":90,"hand":["Tamiyo, Field Researcher","Cultivate","Ixhel, Scion of Atraxa","Phyresis"],"graveyard":["Evolving Wilds"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false},{"id":60,"name":"Plains","land":true,"creature":false},{"id":87,"name":"Sol Ring","land":false,"creature":false},{"id":59,"name":"Plains","land":true,"creature":false}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":88,"hand":["Essence Flux","Island","Sheoldred","Essence Scatter","Necrogen Communion","Prologue to Phyresis"],"graveyard":[],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false,"tapped":true},{"id":116,"name":"Karn\u0027s Bastion","land":true,"creature":false,"tapped":true},{"id":110,"name":"Island","land":true,"creature":false,"tapped":true},{"id":142,"name":"Flux Channeler","land":false,"creature":true,"p":2,"t":2}]}]}
+KTLDRAW {"game":1,"turn":7,"player":"Ai(1)-All will be one","card":"Whispersilk Cloak"}
+KTLATTACK {"game":1,"turn":7,"player":"Ai(1)-All will be one","attackers":[]}
+KTLSNAP {"game":1,"when":"start","turn":8,"players":[{"name":"Ai(1)-All will be one","life":40,"poison":0,"lost":false,"library":89,"hand":["Tamiyo, Field Researcher","Cultivate","Ixhel, Scion of Atraxa","Phyresis"],"graveyard":["Evolving Wilds"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false},{"id":60,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":87,"name":"Sol Ring","land":false,"creature":false,"tapped":true},{"id":59,"name":"Plains","land":true,"creature":false},{"id":29,"name":"Whispersilk Cloak","land":false,"creature":false}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":88,"hand":["Essence Flux","Island","Sheoldred","Essence Scatter","Necrogen Communion","Prologue to Phyresis"],"graveyard":[],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false,"tapped":true},{"id":116,"name":"Karn\u0027s Bastion","land":true,"creature":false,"tapped":true},{"id":110,"name":"Island","land":true,"creature":false,"tapped":true},{"id":142,"name":"Flux Channeler","land":false,"creature":true,"p":2,"t":2}]}]}
+KTLDRAW {"game":1,"turn":8,"player":"Ai(2)-lethal poison","card":"The Monumental Facade"}
+KTLATTACK {"game":1,"turn":8,"player":"Ai(2)-lethal poison","attackers":[{"id":142,"name":"Flux Channeler","p":2,"t":2,"defender":"Ai(1)-All will be one"}]}
+KTLDRAW {"game":1,"turn":8,"player":"Ai(2)-lethal poison","card":"Phyresis"}
+KTLSNAP {"game":1,"when":"start","turn":9,"players":[{"name":"Ai(1)-All will be one","life":38,"poison":1,"lost":false,"library":89,"hand":["Tamiyo, Field Researcher","Cultivate","Ixhel, Scion of Atraxa","Phyresis"],"graveyard":["Evolving Wilds"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false},{"id":60,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":87,"name":"Sol Ring","land":false,"creature":false,"tapped":true},{"id":59,"name":"Plains","land":true,"creature":false},{"id":29,"name":"Whispersilk Cloak","land":false,"creature":false}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":86,"hand":["Essence Flux","Island","Sheoldred","Essence Scatter","Necrogen Communion","Phyresis"],"graveyard":["Prologue to Phyresis"],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false,"tapped":true},{"id":116,"name":"Karn\u0027s Bastion","land":true,"creature":false,"tapped":true},{"id":110,"name":"Island","land":true,"creature":false},{"id":142,"name":"Flux Channeler","land":false,"creature":true,"p":2,"t":2,"tapped":true},{"id":190,"name":"The Monumental Facade","land":true,"creature":false,"tapped":true}]}]}
+KTLDRAW {"game":1,"turn":9,"player":"Ai(1)-All will be one","card":"Opulent Palace"}
+KTLATTACK {"game":1,"turn":9,"player":"Ai(1)-All will be one","attackers":[]}
+KTLSNAP {"game":1,"when":"start","turn":10,"players":[{"name":"Ai(1)-All will be one","life":38,"poison":1,"lost":false,"library":88,"hand":["Tamiyo, Field Researcher","Cultivate","Ixhel, Scion of Atraxa","Phyresis"],"graveyard":["Evolving Wilds"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false},{"id":60,"name":"Plains","land":true,"creature":false},{"id":87,"name":"Sol Ring","land":false,"creature":false},{"id":59,"name":"Plains","land":true,"creature":false},{"id":29,"name":"Whispersilk Cloak","land":false,"creature":false},{"id":79,"name":"Opulent Palace","land":true,"creature":false,"tapped":true}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":86,"hand":["Essence Flux","Island","Sheoldred","Essence Scatter","Necrogen Communion","Phyresis"],"graveyard":["Prologue to Phyresis"],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false,"tapped":true},{"id":116,"name":"Karn\u0027s Bastion","land":true,"creature":false,"tapped":true},{"id":110,"name":"Island","land":true,"creature":false},{"id":142,"name":"Flux Channeler","land":false,"creature":true,"p":2,"t":2,"tapped":true},{"id":190,"name":"The Monumental Facade","land":true,"creature":false,"tapped":true}]}]}
+KTLDRAW {"game":1,"turn":10,"player":"Ai(2)-lethal poison","card":"Venser, Corpse Puppet"}
+KTLATTACK {"game":1,"turn":10,"player":"Ai(2)-lethal poison","attackers":[{"id":142,"name":"Flux Channeler","p":2,"t":2,"defender":"Ai(1)-All will be one"}]}
+KTLSNAP {"game":1,"when":"start","turn":11,"players":[{"name":"Ai(1)-All will be one","life":36,"poison":2,"lost":false,"library":88,"hand":["Tamiyo, Field Researcher","Cultivate","Ixhel, Scion of Atraxa","Phyresis"],"graveyard":["Evolving Wilds"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false},{"id":60,"name":"Plains","land":true,"creature":false},{"id":87,"name":"Sol Ring","land":false,"creature":false},{"id":59,"name":"Plains","land":true,"creature":false},{"id":29,"name":"Whispersilk Cloak","land":false,"creature":false},{"id":79,"name":"Opulent Palace","land":true,"creature":false,"tapped":true}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":85,"hand":["Essence Flux","Sheoldred","Essence Scatter","Necrogen Communion","Phyresis","Venser, Corpse Puppet"],"graveyard":["Prologue to Phyresis"],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false,"tapped":true},{"id":116,"name":"Karn\u0027s Bastion","land":true,"creature":false,"tapped":true},{"id":110,"name":"Island","land":true,"creature":false,"tapped":true},{"id":142,"name":"Flux Channeler","land":false,"creature":true,"p":2,"t":2,"tapped":true},{"id":190,"name":"The Monumental Facade","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true}]}]}
+KTLDRAW {"game":1,"turn":11,"player":"Ai(1)-All will be one","card":"Tezzeret\u0027s Gambit"}
+KTLATTACK {"game":1,"turn":11,"player":"Ai(1)-All will be one","attackers":[]}
+KTLSNAP {"game":1,"when":"start","turn":12,"players":[{"name":"Ai(1)-All will be one","life":36,"poison":2,"lost":false,"library":87,"hand":["Cultivate","Ixhel, Scion of Atraxa","Phyresis","Tezzeret\u0027s Gambit"],"graveyard":["Evolving Wilds"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false,"tapped":true},{"id":60,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":87,"name":"Sol Ring","land":false,"creature":false,"tapped":true},{"id":59,"name":"Plains","land":true,"creature":false},{"id":29,"name":"Whispersilk Cloak","land":false,"creature":false},{"id":79,"name":"Opulent Palace","land":true,"creature":false,"tapped":true},{"id":21,"name":"Tamiyo, Field Researcher","land":false,"creature":false}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":85,"hand":["Essence Flux","Sheoldred","Essence Scatter","Necrogen Communion","Phyresis","Venser, Corpse Puppet"],"graveyard":["Prologue to Phyresis"],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false,"tapped":true},{"id":116,"name":"Karn\u0027s Bastion","land":true,"creature":false,"tapped":true},{"id":110,"name":"Island","land":true,"creature":false,"tapped":true},{"id":142,"name":"Flux Channeler","land":false,"creature":true,"p":2,"t":2,"tapped":true},{"id":190,"name":"The Monumental Facade","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true}]}]}
+KTLDRAW {"game":1,"turn":12,"player":"Ai(2)-lethal poison","card":"Swamp"}
+KTLATTACK {"game":1,"turn":12,"player":"Ai(2)-lethal poison","attackers":[{"id":142,"name":"Flux Channeler","p":2,"t":2,"defender":"Ai(1)-All will be one"}]}
+KTLSNAP {"game":1,"when":"start","turn":13,"players":[{"name":"Ai(1)-All will be one","life":36,"poison":3,"lost":false,"library":87,"hand":["Cultivate","Ixhel, Scion of Atraxa","Phyresis","Tezzeret\u0027s Gambit"],"graveyard":["Evolving Wilds"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false,"tapped":true},{"id":60,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":87,"name":"Sol Ring","land":false,"creature":false,"tapped":true},{"id":59,"name":"Plains","land":true,"creature":false},{"id":29,"name":"Whispersilk Cloak","land":false,"creature":false},{"id":79,"name":"Opulent Palace","land":true,"creature":false,"tapped":true},{"id":21,"name":"Tamiyo, Field Researcher","land":false,"creature":false}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":84,"hand":["Essence Flux","Sheoldred","Essence Scatter","Necrogen Communion","Phyresis","Venser, Corpse Puppet"],"graveyard":["Prologue to Phyresis"],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false,"tapped":true},{"id":116,"name":"Karn\u0027s Bastion","land":true,"creature":false,"tapped":true},{"id":110,"name":"Island","land":true,"creature":false,"tapped":true},{"id":142,"name":"Flux Channeler","land":false,"creature":true,"p":2,"t":2,"tapped":true},{"id":190,"name":"The Monumental Facade","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":159,"name":"Swamp","land":true,"creature":false}]}]}
+KTLDRAW {"game":1,"turn":13,"player":"Ai(1)-All will be one","card":"Island"}
+KTLATTACK {"game":1,"turn":13,"player":"Ai(1)-All will be one","attackers":[]}
+KTLDRAW {"game":1,"turn":13,"player":"Ai(1)-All will be one","card":"Plains"}
+KTLSNAP {"game":1,"when":"start","turn":14,"players":[{"name":"Ai(1)-All will be one","life":36,"poison":3,"lost":false,"library":84,"hand":["Ixhel, Scion of Atraxa","Phyresis","Tezzeret\u0027s Gambit","Plains"],"graveyard":["Evolving Wilds","Cultivate"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false},{"id":60,"name":"Plains","land":true,"creature":false},{"id":87,"name":"Sol Ring","land":false,"creature":false,"tapped":true},{"id":59,"name":"Plains","land":true,"creature":false},{"id":29,"name":"Whispersilk Cloak","land":false,"creature":false},{"id":79,"name":"Opulent Palace","land":true,"creature":false,"tapped":true},{"id":21,"name":"Tamiyo, Field Researcher","land":false,"creature":false},{"id":32,"name":"Island","land":true,"creature":false},{"id":58,"name":"Plains","land":true,"creature":false,"tapped":true}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":84,"hand":["Essence Flux","Sheoldred","Essence Scatter","Necrogen Communion","Phyresis","Venser, Corpse Puppet"],"graveyard":["Prologue to Phyresis"],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false,"tapped":true},{"id":116,"name":"Karn\u0027s Bastion","land":true,"creature":false,"tapped":true},{"id":110,"name":"Island","land":true,"creature":false,"tapped":true},{"id":142,"name":"Flux Channeler","land":false,"creature":true,"p":2,"t":2,"tapped":true},{"id":190,"name":"The Monumental Facade","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":159,"name":"Swamp","land":true,"creature":false}]}]}
+KTLDRAW {"game":1,"turn":14,"player":"Ai(2)-lethal poison","card":"Virulent Silencer"}
+KTLATTACK {"game":1,"turn":14,"player":"Ai(2)-lethal poison","attackers":[{"id":142,"name":"Flux Channeler","p":2,"t":2,"defender":"Ai(1)-All will be one"}]}
+KTLSNAP {"game":1,"when":"start","turn":15,"players":[{"name":"Ai(1)-All will be one","life":36,"poison":4,"lost":false,"library":84,"hand":["Ixhel, Scion of Atraxa","Phyresis","Tezzeret\u0027s Gambit","Plains"],"graveyard":["Evolving Wilds","Cultivate","Tamiyo, Field Researcher"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false},{"id":60,"name":"Plains","land":true,"creature":false},{"id":87,"name":"Sol Ring","land":false,"creature":false,"tapped":true},{"id":59,"name":"Plains","land":true,"creature":false},{"id":29,"name":"Whispersilk Cloak","land":false,"creature":false},{"id":79,"name":"Opulent Palace","land":true,"creature":false,"tapped":true},{"id":32,"name":"Island","land":true,"creature":false},{"id":58,"name":"Plains","land":true,"creature":false,"tapped":true}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":83,"hand":["Essence Flux","Sheoldred","Essence Scatter","Necrogen Communion","Phyresis","Venser, Corpse Puppet","Virulent Silencer"],"graveyard":["Prologue to Phyresis"],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false,"tapped":true},{"id":116,"name":"Karn\u0027s Bastion","land":true,"creature":false,"tapped":true},{"id":110,"name":"Island","land":true,"creature":false,"tapped":true},{"id":142,"name":"Flux Channeler","land":false,"creature":true,"p":2,"t":2,"tapped":true},{"id":190,"name":"The Monumental Facade","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":159,"name":"Swamp","land":true,"creature":false}]}]}
+KTLDRAW {"game":1,"turn":15,"player":"Ai(1)-All will be one","card":"Thrummingbird"}
+KTLATTACK {"game":1,"turn":15,"player":"Ai(1)-All will be one","attackers":[]}
+KTLSNAP {"game":1,"when":"start","turn":16,"players":[{"name":"Ai(1)-All will be one","life":36,"poison":4,"lost":false,"library":83,"hand":["Ixhel, Scion of Atraxa","Tezzeret\u0027s Gambit"],"graveyard":["Evolving Wilds","Cultivate","Tamiyo, Field Researcher"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false,"tapped":true},{"id":60,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":87,"name":"Sol Ring","land":false,"creature":false,"tapped":true},{"id":59,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":29,"name":"Whispersilk Cloak","land":false,"creature":false},{"id":79,"name":"Opulent Palace","land":true,"creature":false,"tapped":true},{"id":32,"name":"Island","land":true,"creature":false},{"id":58,"name":"Plains","land":true,"creature":false},{"id":61,"name":"Plains","land":true,"creature":false},{"id":14,"name":"Thrummingbird","land":false,"creature":true,"p":1,"t":1,"kw":["Flying","Infect","Hard to block"]},{"id":25,"name":"Phyresis","land":false,"creature":false}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":83,"hand":["Essence Flux","Sheoldred","Essence Scatter","Necrogen Communion","Phyresis","Venser, Corpse Puppet","Virulent Silencer"],"graveyard":["Prologue to Phyresis"],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false,"tapped":true},{"id":116,"name":"Karn\u0027s Bastion","land":true,"creature":false,"tapped":true},{"id":110,"name":"Island","land":true,"creature":false,"tapped":true},{"id":142,"name":"Flux Channeler","land":false,"creature":true,"p":2,"t":2,"tapped":true},{"id":190,"name":"The Monumental Facade","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":159,"name":"Swamp","land":true,"creature":false}]}]}
+KTLDRAW {"game":1,"turn":16,"player":"Ai(2)-lethal poison","card":"Dreamtide Whale"}
+KTLATTACK {"game":1,"turn":16,"player":"Ai(2)-lethal poison","attackers":[{"id":142,"name":"Flux Channeler","p":2,"t":2,"defender":"Ai(1)-All will be one"}]}
+KTLSNAP {"game":1,"when":"start","turn":17,"players":[{"name":"Ai(1)-All will be one","life":34,"poison":5,"lost":false,"library":83,"hand":["Ixhel, Scion of Atraxa","Tezzeret\u0027s Gambit"],"graveyard":["Evolving Wilds","Cultivate","Tamiyo, Field Researcher"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false,"tapped":true},{"id":60,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":87,"name":"Sol Ring","land":false,"creature":false,"tapped":true},{"id":59,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":29,"name":"Whispersilk Cloak","land":false,"creature":false},{"id":79,"name":"Opulent Palace","land":true,"creature":false,"tapped":true},{"id":32,"name":"Island","land":true,"creature":false},{"id":58,"name":"Plains","land":true,"creature":false},{"id":61,"name":"Plains","land":true,"creature":false},{"id":14,"name":"Thrummingbird","land":false,"creature":true,"p":1,"t":1,"kw":["Flying","Infect","Hard to block"]},{"id":25,"name":"Phyresis","land":false,"creature":false}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":82,"hand":["Essence Flux","Sheoldred","Essence Scatter","Necrogen Communion","Venser, Corpse Puppet","Virulent Silencer","Dreamtide Whale"],"graveyard":["Prologue to Phyresis","Phyresis"],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false,"tapped":true},{"id":116,"name":"Karn\u0027s Bastion","land":true,"creature":false,"tapped":true},{"id":110,"name":"Island","land":true,"creature":false,"tapped":true},{"id":142,"name":"Flux Channeler","land":false,"creature":true,"p":2,"t":2,"tapped":true},{"id":190,"name":"The Monumental Facade","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":159,"name":"Swamp","land":true,"creature":false}]}]}
+KTLDRAW {"game":1,"turn":17,"player":"Ai(1)-All will be one","card":"Darkwater Catacombs"}
+KTLATTACK {"game":1,"turn":17,"player":"Ai(1)-All will be one","attackers":[{"id":14,"name":"Thrummingbird","p":1,"t":1,"defender":"Ai(2)-lethal poison","kw":["Flying","Infect","Hard to block"]}]}
+KTLSNAP {"game":1,"when":"start","turn":18,"players":[{"name":"Ai(1)-All will be one","life":34,"poison":5,"lost":false,"library":82,"hand":["Ixhel, Scion of Atraxa","Tezzeret\u0027s Gambit"],"graveyard":["Evolving Wilds","Cultivate","Tamiyo, Field Researcher"],"exile":[],"command":["Commander Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false,"tapped":true},{"id":60,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":87,"name":"Sol Ring","land":false,"creature":false,"tapped":true},{"id":59,"name":"Plains","land":true,"creature":false},{"id":29,"name":"Whispersilk Cloak","land":false,"creature":false},{"id":79,"name":"Opulent Palace","land":true,"creature":false,"tapped":true},{"id":32,"name":"Island","land":true,"creature":false},{"id":58,"name":"Plains","land":true,"creature":false},{"id":61,"name":"Plains","land":true,"creature":false},{"id":14,"name":"Thrummingbird","land":false,"creature":true,"p":1,"t":1,"kw":["Flying","Infect","Hard to block"],"tapped":true},{"id":25,"name":"Phyresis","land":false,"creature":false},{"id":99,"name":"Darkwater Catacombs","land":true,"creature":false,"tapped":true},{"id":100,"name":"Atraxa, Praetors\u0027 Voice","land":false,"creature":true,"p":4,"t":4,"kw":["Flying","Hard to block"],"commander":true}]},{"name":"Ai(2)-lethal poison","life":40,"poison":3,"lost":false,"library":82,"hand":["Essence Flux","Sheoldred","Essence Scatter","Necrogen Communion","Venser, Corpse Puppet","Virulent Silencer","Dreamtide Whale"],"graveyard":["Prologue to Phyresis","Phyresis"],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false,"tapped":true},{"id":116,"name":"Karn\u0027s Bastion","land":true,"creature":false,"tapped":true},{"id":110,"name":"Island","land":true,"creature":false,"tapped":true},{"id":142,"name":"Flux Channeler","land":false,"creature":true,"p":2,"t":2,"tapped":true},{"id":190,"name":"The Monumental Facade","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":159,"name":"Swamp","land":true,"creature":false}]}]}
+KTLDRAW {"game":1,"turn":18,"player":"Ai(2)-lethal poison","card":"Island"}
+KTLATTACK {"game":1,"turn":18,"player":"Ai(2)-lethal poison","attackers":[]}
+KTLSNAP {"game":1,"when":"start","turn":19,"players":[{"name":"Ai(1)-All will be one","life":34,"poison":7,"lost":false,"library":82,"hand":["Ixhel, Scion of Atraxa","Tezzeret\u0027s Gambit"],"graveyard":["Evolving Wilds","Cultivate","Tamiyo, Field Researcher"],"exile":[],"command":["Commander Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false,"tapped":true},{"id":60,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":87,"name":"Sol Ring","land":false,"creature":false,"tapped":true},{"id":59,"name":"Plains","land":true,"creature":false},{"id":29,"name":"Whispersilk Cloak","land":false,"creature":false},{"id":79,"name":"Opulent Palace","land":true,"creature":false,"tapped":true},{"id":32,"name":"Island","land":true,"creature":false},{"id":58,"name":"Plains","land":true,"creature":false},{"id":61,"name":"Plains","land":true,"creature":false},{"id":14,"name":"Thrummingbird","land":false,"creature":true,"p":1,"t":1,"kw":["Flying","Infect","Hard to block"],"tapped":true},{"id":25,"name":"Phyresis","land":false,"creature":false},{"id":99,"name":"Darkwater Catacombs","land":true,"creature":false,"tapped":true},{"id":100,"name":"Atraxa, Praetors\u0027 Voice","land":false,"creature":true,"p":4,"t":4,"kw":["Flying","Hard to block"],"commander":true}]},{"name":"Ai(2)-lethal poison","life":40,"poison":3,"lost":false,"library":81,"hand":["Essence Flux","Sheoldred","Essence Scatter","Venser, Corpse Puppet","Virulent Silencer","Dreamtide Whale"],"graveyard":["Prologue to Phyresis","Phyresis"],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false,"tapped":true},{"id":116,"name":"Karn\u0027s Bastion","land":true,"creature":false,"tapped":true},{"id":110,"name":"Island","land":true,"creature":false,"tapped":true},{"id":142,"name":"Flux Channeler","land":false,"creature":true,"p":2,"t":2,"kw":["Toxic 2"]},{"id":190,"name":"The Monumental Facade","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":159,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":107,"name":"Island","land":true,"creature":false,"tapped":true},{"id":188,"name":"Necrogen Communion","land":false,"creature":false}]}]}
+KTLDRAW {"game":1,"turn":19,"player":"Ai(1)-All will be one","card":"Carth the Lion"}
+KTLATTACK {"game":1,"turn":19,"player":"Ai(1)-All will be one","attackers":[{"id":14,"name":"Thrummingbird","p":1,"t":1,"defender":"Ai(2)-lethal poison","kw":["Flying","Infect","Hard to block"]},{"id":100,"name":"Atraxa, Praetors\u0027 Voice","p":4,"t":4,"defender":"Ai(2)-lethal poison","commander":true,"kw":["Flying","Hard to block"]}]}
+KTLSNAP {"game":1,"when":"start","turn":20,"players":[{"name":"Ai(1)-All will be one","life":38,"poison":7,"lost":false,"library":81,"hand":["Tezzeret\u0027s Gambit","Carth the Lion"],"graveyard":["Evolving Wilds","Cultivate","Tamiyo, Field Researcher"],"exile":[],"command":["Commander Effect","Ixhel, Scion of Atraxa (42)\u0027s Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false},{"id":60,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":87,"name":"Sol Ring","land":false,"creature":false,"tapped":true},{"id":59,"name":"Plains","land":true,"creature":false},{"id":29,"name":"Whispersilk Cloak","land":false,"creature":false},{"id":79,"name":"Opulent Palace","land":true,"creature":false,"tapped":true},{"id":32,"name":"Island","land":true,"creature":false},{"id":58,"name":"Plains","land":true,"creature":false},{"id":61,"name":"Plains","land":true,"creature":false},{"id":14,"name":"Thrummingbird","land":false,"creature":true,"p":1,"t":1,"kw":["Flying","Infect","Hard to block"],"tapped":true},{"id":25,"name":"Phyresis","land":false,"creature":false},{"id":99,"name":"Darkwater Catacombs","land":true,"creature":false,"tapped":true},{"id":100,"name":"Atraxa, Praetors\u0027 Voice","land":false,"creature":true,"p":4,"t":4,"kw":["Flying","Hard to block"],"commander":true},{"id":42,"name":"Ixhel, Scion of Atraxa","land":false,"creature":true,"p":2,"t":5,"kw":["Flying","Toxic 2","Hard to block"]}]},{"name":"Ai(2)-lethal poison","life":36,"poison":6,"lost":false,"library":80,"hand":["Essence Flux","Sheoldred","Essence Scatter","Venser, Corpse Puppet","Virulent Silencer","Dreamtide Whale"],"graveyard":["Prologue to Phyresis","Phyresis"],"exile":["(face-down)"],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[{"n":4,"owner":"Ai(1)-All will be one","from":"Atraxa, Praetors\u0027 Voice"}],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false,"tapped":true},{"id":116,"name":"Karn\u0027s Bastion","land":true,"creature":false,"tapped":true},{"id":110,"name":"Island","land":true,"creature":false,"tapped":true},{"id":142,"name":"Flux Channeler","land":false,"creature":true,"p":2,"t":2,"kw":["Toxic 2"]},{"id":190,"name":"The Monumental Facade","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":159,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":107,"name":"Island","land":true,"creature":false,"tapped":true},{"id":188,"name":"Necrogen Communion","land":false,"creature":false}]}]}
+KTLDRAW {"game":1,"turn":20,"player":"Ai(2)-lethal poison","card":"Sheoldred\u0027s Headcleaver"}
+KTLATTACK {"game":1,"turn":20,"player":"Ai(2)-lethal poison","attackers":[]}
+KTLSNAP {"game":1,"when":"start","turn":21,"players":[{"name":"Ai(1)-All will be one","life":38,"poison":8,"lost":false,"library":81,"hand":["Tezzeret\u0027s Gambit","Carth the Lion"],"graveyard":["Evolving Wilds","Cultivate","Tamiyo, Field Researcher"],"exile":[],"command":["Commander Effect","Ixhel, Scion of Atraxa (42)\u0027s Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false},{"id":60,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":87,"name":"Sol Ring","land":false,"creature":false,"tapped":true},{"id":59,"name":"Plains","land":true,"creature":false},{"id":29,"name":"Whispersilk Cloak","land":false,"creature":false},{"id":79,"name":"Opulent Palace","land":true,"creature":false,"tapped":true},{"id":32,"name":"Island","land":true,"creature":false},{"id":58,"name":"Plains","land":true,"creature":false},{"id":61,"name":"Plains","land":true,"creature":false},{"id":14,"name":"Thrummingbird","land":false,"creature":true,"p":1,"t":1,"kw":["Flying","Infect","Hard to block"],"tapped":true},{"id":25,"name":"Phyresis","land":false,"creature":false},{"id":99,"name":"Darkwater Catacombs","land":true,"creature":false,"tapped":true},{"id":100,"name":"Atraxa, Praetors\u0027 Voice","land":false,"creature":true,"p":4,"t":4,"kw":["Flying","Hard to block"],"commander":true},{"id":42,"name":"Ixhel, Scion of Atraxa","land":false,"creature":true,"p":2,"t":5,"kw":["Flying","Toxic 2","Hard to block"]}]},{"name":"Ai(2)-lethal poison","life":36,"poison":6,"lost":false,"library":79,"hand":["Essence Flux","Sheoldred","Essence Scatter","Virulent Silencer","Dreamtide Whale","Sheoldred\u0027s Headcleaver"],"graveyard":["Prologue to Phyresis","Phyresis"],"exile":["(face-down)"],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[{"n":4,"owner":"Ai(1)-All will be one","from":"Atraxa, Praetors\u0027 Voice"}],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false,"tapped":true},{"id":116,"name":"Karn\u0027s Bastion","land":true,"creature":false,"tapped":true},{"id":110,"name":"Island","land":true,"creature":false,"tapped":true},{"id":142,"name":"Flux Channeler","land":false,"creature":true,"p":2,"t":2,"kw":["Toxic 2"]},{"id":190,"name":"The Monumental Facade","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":159,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":107,"name":"Island","land":true,"creature":false,"tapped":true},{"id":188,"name":"Necrogen Communion","land":false,"creature":false},{"id":131,"name":"Venser, Corpse Puppet","land":false,"creature":true,"p":1,"t":3,"kw":["Toxic 1"]}]}]}
+KTLDRAW {"game":1,"turn":21,"player":"Ai(1)-All will be one","card":"Shalai, Voice of Plenty"}
+KTLATTACK {"game":1,"turn":21,"player":"Ai(1)-All will be one","attackers":[{"id":14,"name":"Thrummingbird","p":1,"t":1,"defender":"Ai(2)-lethal poison","kw":["Flying","Infect","Hard to block"]},{"id":100,"name":"Atraxa, Praetors\u0027 Voice","p":4,"t":4,"defender":"Ai(2)-lethal poison","commander":true,"kw":["Flying","Hard to block"]},{"id":42,"name":"Ixhel, Scion of Atraxa","p":2,"t":5,"defender":"Ai(2)-lethal poison","kw":["Flying","Toxic 2","Hard to block"]}]}
+KTLSNAP {"game":1,"when":"end","turn":21,"players":[{"name":"Ai(1)-All will be one","life":42,"poison":8,"lost":false,"library":80,"hand":["Tezzeret\u0027s Gambit","Carth the Lion","Shalai, Voice of Plenty"],"graveyard":["Evolving Wilds","Cultivate","Tamiyo, Field Researcher"],"exile":[],"command":["Commander Effect","Ixhel, Scion of Atraxa (42)\u0027s Effect"],"cmdDamage":[],"battlefield":[{"id":31,"name":"Island","land":true,"creature":false},{"id":60,"name":"Plains","land":true,"creature":false},{"id":87,"name":"Sol Ring","land":false,"creature":false},{"id":59,"name":"Plains","land":true,"creature":false},{"id":29,"name":"Whispersilk Cloak","land":false,"creature":false},{"id":79,"name":"Opulent Palace","land":true,"creature":false},{"id":32,"name":"Island","land":true,"creature":false},{"id":58,"name":"Plains","land":true,"creature":false},{"id":61,"name":"Plains","land":true,"creature":false},{"id":14,"name":"Thrummingbird","land":false,"creature":true,"p":1,"t":1,"kw":["Flying","Infect","Hard to block"],"tapped":true},{"id":25,"name":"Phyresis","land":false,"creature":false},{"id":99,"name":"Darkwater Catacombs","land":true,"creature":false},{"id":100,"name":"Atraxa, Praetors\u0027 Voice","land":false,"creature":true,"p":4,"t":4,"kw":["Flying","Hard to block"],"commander":true},{"id":42,"name":"Ixhel, Scion of Atraxa","land":false,"creature":true,"p":2,"t":5,"kw":["Flying","Toxic 2","Hard to block"]}]},{"name":"Ai(2)-lethal poison","life":30,"poison":10,"lost":true,"library":79,"hand":["Essence Flux","Sheoldred","Essence Scatter","Virulent Silencer","Dreamtide Whale","Sheoldred\u0027s Headcleaver"],"graveyard":["Prologue to Phyresis","Phyresis"],"exile":["Swamp"],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[{"n":8,"owner":"Ai(1)-All will be one","from":"Atraxa, Praetors\u0027 Voice"}],"battlefield":[{"id":111,"name":"Island","land":true,"creature":false,"tapped":true},{"id":116,"name":"Karn\u0027s Bastion","land":true,"creature":false,"tapped":true},{"id":110,"name":"Island","land":true,"creature":false,"tapped":true},{"id":142,"name":"Flux Channeler","land":false,"creature":true,"p":2,"t":2,"kw":["Toxic 2"]},{"id":190,"name":"The Monumental Facade","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":159,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":107,"name":"Island","land":true,"creature":false,"tapped":true},{"id":188,"name":"Necrogen Communion","land":false,"creature":false},{"id":131,"name":"Venser, Corpse Puppet","land":false,"creature":true,"p":1,"t":3,"kw":["Toxic 1"]}]}]}
+Mulligan: Ai(1)-All will be one has mulliganed down to 6 cards.
+Mulligan: Ai(1)-All will be one has kept a hand of 6 cards
+Mulligan: Ai(2)-lethal poison has kept a hand of 7 cards
+Turn: Turn 1 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Land: Ai(1)-All will be one played Island (31)
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Phase: Ai(1)-All will be one's End of Combat Step
+Phase: Ai(1)-All will be one's Main phase, postcombat
+Phase: Ai(1)-All will be one's End step
+Phase: Ai(1)-All will be one's Cleanup step
+Turn: Turn 2 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Land: Ai(2)-lethal poison played Island (111)
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Turn: Turn 3 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Land: Ai(1)-All will be one played Evolving Wilds (46)
+Zone Change: Evolving Wilds (46) was put into Graveyard from Battlefield.
+Add To Stack: Ai(1)-All will be one activated Evolving Wilds
+Resolve Stack: Evolving Wilds (46) - Ai(1)-All will be one searches their library for a basic land card, puts it onto the battlefield tapped, then shuffles.
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Phase: Ai(1)-All will be one's End of Combat Step
+Phase: Ai(1)-All will be one's Main phase, postcombat
+Mana: Island (31) - {T}: Add {U}.
+Add To Stack: Ai(1)-All will be one cast Sol Ring
+Resolve Stack: Sol Ring
+Phase: Ai(1)-All will be one's End step
+Phase: Ai(1)-All will be one's Cleanup step
+Turn: Turn 4 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Land: Ai(2)-lethal poison played Karn's Bastion (116)
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Turn: Turn 5 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Land: Ai(1)-All will be one played Plains (59)
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Phase: Ai(1)-All will be one's End of Combat Step
+Phase: Ai(1)-All will be one's Main phase, postcombat
+Phase: Ai(1)-All will be one's End step
+Phase: Ai(1)-All will be one's Cleanup step
+Turn: Turn 6 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Land: Ai(2)-lethal poison played Island (110)
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Mana: Island (111) - {T}: Add {U}.
+Mana: Karn's Bastion (116) - {T}: Add {C}.
+Mana: Island (110) - {T}: Add {U}.
+Add To Stack: Ai(2)-lethal poison cast Flux Channeler
+Resolve Stack: Flux Channeler - Creature 2 / 2
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Turn: Turn 7 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Phase: Ai(1)-All will be one's End of Combat Step
+Phase: Ai(1)-All will be one's Main phase, postcombat
+Mana: Sol Ring (87) - {T}: Add {C}{C}.
+Mana: Plains (60) - {T}: Add {W}.
+Add To Stack: Ai(1)-All will be one cast Whispersilk Cloak
+Resolve Stack: Whispersilk Cloak
+Phase: Ai(1)-All will be one's End step
+Phase: Ai(1)-All will be one's Cleanup step
+Turn: Turn 8 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Replacement Effect: The Monumental Facade enters with two oil counters on it.
+Land: Ai(2)-lethal poison played The Monumental Facade (190)
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Combat: Ai(2)-lethal poison assigned Flux Channeler (142) to attack Ai(1)-All will be one.
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Combat: Ai(1)-All will be one didn't block Flux Channeler (142).
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Damage: Flux Channeler (142) deals 2 combat damage to Ai(1)-All will be one.
+Life: Life: Ai(1)-All will be one 40 > 38
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Add To Stack: Ai(2)-lethal poison activated The Monumental Facade targeting [Flux Channeler (142)]
+Resolve Stack: The Monumental Facade (190) - Ai(2)-lethal poison puts an oil counter on Flux Channeler (142).
+Mana: Island (111) - {T}: Add {U}.
+Mana: Karn's Bastion (116) - {T}: Add {C}.
+Add To Stack: Ai(2)-lethal poison cast Prologue to Phyresis
+Add To Stack: Ai(2)-lethal poison triggered Flux Channeler
+Resolve Stack: Whenever you cast a noncreature spell, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.) [Card: Prologue to Phyresis (150), Activator: Ai(2)-lethal poison, SpellAbility: Each opponent gets a poison counter. Draw a card. ]
+Damage: Ai(1)-All will be one receives 1 poison counter from Ai(2)-lethal poison
+Resolve Stack: Prologue to Phyresis (150) - Ai(1)-All will be one gets a Poison counter. Ai(2)-lethal poison draws a card.
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Turn: Turn 9 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Replacement Effect: Opulent Palace enters tapped.
+Land: Ai(1)-All will be one played Opulent Palace (79)
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Phase: Ai(1)-All will be one's End of Combat Step
+Phase: Ai(1)-All will be one's Main phase, postcombat
+Phase: Ai(1)-All will be one's End step
+Phase: Ai(1)-All will be one's Cleanup step
+Turn: Turn 10 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Land: Ai(2)-lethal poison played Island (133)
+Mana: Island (111) - {T}: Add {U}.
+Mana: Island (110) - {T}: Add {U}.
+Mana: The Monumental Facade (190) - {T}: Add {C}.
+Mana: Island (133) - {T}: Add {U}.
+Add To Stack: Ai(2)-lethal poison activated Karn's Bastion
+Damage: Ai(1)-All will be one receives 1 poison counter from Ai(2)-lethal poison
+Resolve Stack: Karn's Bastion (116) - Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Combat: Ai(2)-lethal poison assigned Flux Channeler (142) to attack Ai(1)-All will be one.
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Combat: Ai(1)-All will be one didn't block Flux Channeler (142).
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Damage: Flux Channeler (142) deals 2 combat damage to Ai(1)-All will be one.
+Life: Life: Ai(1)-All will be one 38 > 36
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Turn: Turn 11 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Phase: Ai(1)-All will be one's End of Combat Step
+Phase: Ai(1)-All will be one's Main phase, postcombat
+Mana: Opulent Palace (79) - {T}: Add {B}, {G}, or {U}.
+Mana: Island (31) - {T}: Add {U}.
+Mana: Plains (60) - {T}: Add {W}.
+Mana: Sol Ring (87) - {T}: Add {C}{C}.
+Add To Stack: Ai(1)-All will be one cast Tamiyo, Field Researcher
+Replacement Effect: Tamiyo, Field Researcher enters with four loyalty counters on it.
+Resolve Stack: Tamiyo, Field Researcher
+Phase: Ai(1)-All will be one's End step
+Phase: Ai(1)-All will be one's Cleanup step
+Turn: Turn 12 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Mana: Island (111) - {T}: Add {U}.
+Mana: Island (110) - {T}: Add {U}.
+Mana: The Monumental Facade (190) - {T}: Add {C}.
+Mana: Island (133) - {T}: Add {U}.
+Add To Stack: Ai(2)-lethal poison activated Karn's Bastion
+Damage: Ai(1)-All will be one receives 1 poison counter from Ai(2)-lethal poison
+Resolve Stack: Karn's Bastion (116) - Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Land: Ai(2)-lethal poison played Swamp (159)
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Combat: Ai(2)-lethal poison assigned Flux Channeler (142) to attack Tamiyo, Field Researcher (21).
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Combat: Ai(1)-All will be one didn't block Flux Channeler (142).
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Turn: Turn 13 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Land: Ai(1)-All will be one played Island (32)
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Phase: Ai(1)-All will be one's End of Combat Step
+Phase: Ai(1)-All will be one's Main phase, postcombat
+Mana: Opulent Palace (79) - {T}: Add {B}, {G}, or {U}.
+Mana: Sol Ring (87) - {T}: Add {C}{C}.
+Add To Stack: Ai(1)-All will be one cast Cultivate
+Resolve Stack: Cultivate (84) - Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.   
+Phase: Ai(1)-All will be one's End step
+Phase: Ai(1)-All will be one's Cleanup step
+Turn: Turn 14 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Mana: Island (111) - {T}: Add {U}.
+Mana: Island (110) - {T}: Add {U}.
+Mana: The Monumental Facade (190) - {T}: Add {C}.
+Mana: Island (133) - {T}: Add {U}.
+Add To Stack: Ai(2)-lethal poison activated Karn's Bastion
+Damage: Ai(1)-All will be one receives 1 poison counter from Ai(2)-lethal poison
+Resolve Stack: Karn's Bastion (116) - Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Combat: Ai(2)-lethal poison assigned Flux Channeler (142) to attack Tamiyo, Field Researcher (21).
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Combat: Ai(1)-All will be one didn't block Flux Channeler (142).
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Zone Change: Tamiyo, Field Researcher (21) was put into Graveyard from Battlefield.
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Turn: Turn 15 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Land: Ai(1)-All will be one played Plains (61)
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Phase: Ai(1)-All will be one's End of Combat Step
+Phase: Ai(1)-All will be one's Main phase, postcombat
+Mana: Island (31) - {T}: Add {U}.
+Mana: Sol Ring (87) - {T}: Add {C}{C}.
+Add To Stack: Ai(1)-All will be one cast Thrummingbird
+Resolve Stack: Thrummingbird - Creature 1 / 1
+Mana: Opulent Palace (79) - {T}: Add {B}, {G}, or {U}.
+Add To Stack: Ai(1)-All will be one cast Phyresis targeting [Thrummingbird (14)]
+Resolve Stack: Phyresis (25) -  Attach to Thrummingbird (14)
+Mana: Plains (60) - {T}: Add {W}.
+Mana: Plains (59) - {T}: Add {W}.
+Add To Stack: Ai(1)-All will be one activated Whispersilk Cloak targeting [Thrummingbird (14)]
+Resolve Stack: Whispersilk Cloak (29) -  Attach to Thrummingbird (14)
+Phase: Ai(1)-All will be one's End step
+Phase: Ai(1)-All will be one's Cleanup step
+Turn: Turn 16 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Mana: Island (111) - {T}: Add {U}.
+Mana: Island (110) - {T}: Add {U}.
+Mana: The Monumental Facade (190) - {T}: Add {C}.
+Mana: Island (133) - {T}: Add {U}.
+Add To Stack: Ai(2)-lethal poison activated Karn's Bastion
+Damage: Ai(1)-All will be one receives 1 poison counter from Ai(2)-lethal poison
+Resolve Stack: Karn's Bastion (116) - Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Combat: Ai(2)-lethal poison assigned Flux Channeler (142) to attack Ai(1)-All will be one.
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Combat: Ai(1)-All will be one didn't block Flux Channeler (142).
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Damage: Flux Channeler (142) deals 2 combat damage to Ai(1)-All will be one.
+Life: Life: Ai(1)-All will be one 36 > 34
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Discard: Ai(2)-lethal poison discards Phyresis (138).
+Turn: Turn 17 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Land: Ai(1)-All will be one played Darkwater Catacombs (99)
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Combat: Ai(1)-All will be one assigned Thrummingbird (14) to attack Ai(2)-lethal poison.
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Combat: Ai(2)-lethal poison didn't block Thrummingbird (14).
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Damage: Thrummingbird (14) deals 1 combat damage to Ai(2)-lethal poison(as poison counters).
+Damage: Ai(2)-lethal poison receives 1 poison counter from Ai(1)-All will be one
+Add To Stack: Ai(1)-All will be one triggered Thrummingbird
+Damage: Ai(2)-lethal poison receives 1 poison counter from Ai(1)-All will be one
+Resolve Stack: Whenever Thrummingbird deals combat damage to a player, proliferate. [Damage Source: Thrummingbird (14), Damaged: Ai(2)-lethal poison, Amount: 1]
+Phase: Ai(1)-All will be one's End of Combat Step
+Phase: Ai(1)-All will be one's Main phase, postcombat
+Mana: Opulent Palace (79) - {T}: Add {B}, {G}, or {U}.
+Mana: Sol Ring (87) - {T}: Add {C}{C}.
+Mana: Darkwater Catacombs (99) - {1}, {T}: Add {U}{B}.
+Mana: Plains (60) - {T}: Add {W}.
+Add To Stack: Ai(1)-All will be one cast Atraxa, Praetors' Voice
+Resolve Stack: Atraxa, Praetors' Voice - Creature 4 / 4
+Mana: Island (31) - {T}: Add {U}.
+Add To Stack: Ai(1)-All will be one activated Whispersilk Cloak targeting [Atraxa, Praetors' Voice (100)]
+Resolve Stack: Whispersilk Cloak (29) -  Attach to Atraxa, Praetors' Voice (100)
+Phase: Ai(1)-All will be one's End step
+Add To Stack: Ai(1)-All will be one triggered Atraxa, Praetors' Voice
+Damage: Ai(2)-lethal poison receives 1 poison counter from Ai(1)-All will be one
+Resolve Stack: At the beginning of your end step, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.) [Phase: Ai(1)-All will be one]
+Phase: Ai(1)-All will be one's Cleanup step
+Turn: Turn 18 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Mana: Island (111) - {T}: Add {U}.
+Mana: Island (110) - {T}: Add {U}.
+Mana: The Monumental Facade (190) - {T}: Add {C}.
+Mana: Island (133) - {T}: Add {U}.
+Add To Stack: Ai(2)-lethal poison activated Karn's Bastion
+Damage: Ai(1)-All will be one receives 1 poison counter from Ai(2)-lethal poison
+Resolve Stack: Karn's Bastion (116) - Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Land: Ai(2)-lethal poison played Island (107)
+Mana: Swamp (159) - {T}: Add {B}.
+Mana: Island (107) - {T}: Add {U}.
+Add To Stack: Ai(2)-lethal poison cast Necrogen Communion targeting [Flux Channeler (142)]
+Add To Stack: Ai(2)-lethal poison triggered Flux Channeler
+Damage: Ai(1)-All will be one receives 1 poison counter from Ai(2)-lethal poison
+Resolve Stack: Whenever you cast a noncreature spell, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.) [Card: Necrogen Communion (188), Activator: Ai(2)-lethal poison, SpellAbility: Necrogen Communion]
+Resolve Stack: Necrogen Communion (188) -  Attach to Flux Channeler (142)
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Turn: Turn 19 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Combat: Ai(1)-All will be one assigned Thrummingbird (14) and Atraxa, Praetors' Voice (100) to attack Ai(2)-lethal poison.
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Combat: Ai(2)-lethal poison didn't block Thrummingbird (14).
+Ai(2)-lethal poison didn't block Atraxa, Praetors' Voice (100).
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Damage: Thrummingbird (14) deals 1 combat damage to Ai(2)-lethal poison(as poison counters).
+Damage: Atraxa, Praetors' Voice (100) deals 4 combat damage to Ai(2)-lethal poison.
+Life: Life: Ai(1)-All will be one 34 > 38
+Life: Life: Ai(2)-lethal poison 40 > 36
+Damage: Ai(2)-lethal poison receives 1 poison counter from Ai(1)-All will be one
+Add To Stack: Ai(1)-All will be one triggered Thrummingbird
+Damage: Ai(2)-lethal poison receives 1 poison counter from Ai(1)-All will be one
+Resolve Stack: Whenever Thrummingbird deals combat damage to a player, proliferate. [Damage Source: Thrummingbird (14), Damaged: Ai(2)-lethal poison, Amount: 1]
+Phase: Ai(1)-All will be one's End of Combat Step
+Phase: Ai(1)-All will be one's Main phase, postcombat
+Mana: Opulent Palace (79) - {T}: Add {B}, {G}, or {U}.
+Mana: Sol Ring (87) - {T}: Add {C}{C}.
+Mana: Darkwater Catacombs (99) - {1}, {T}: Add {U}{B}.
+Mana: Plains (60) - {T}: Add {W}.
+Add To Stack: Ai(1)-All will be one cast Ixhel, Scion of Atraxa
+Resolve Stack: Ixhel, Scion of Atraxa - Creature 2 / 5
+Phase: Ai(1)-All will be one's End step
+Add To Stack: Ai(1)-All will be one triggered Atraxa, Praetors' Voice
+Add To Stack: Ai(1)-All will be one triggered Ixhel, Scion of Atraxa
+Resolve Stack: Corrupted — At the beginning of your end step, each opponent who has three or more poison counters exiles the top card of their library face down. You may look at and play those cards for as long as they remain exiled, and you may spend mana as though it were mana of any color to cast those spells. [Phase: Ai(1)-All will be one]
+Damage: Ai(2)-lethal poison receives 1 poison counter from Ai(1)-All will be one
+Resolve Stack: At the beginning of your end step, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.) [Phase: Ai(1)-All will be one]
+Phase: Ai(1)-All will be one's Cleanup step
+Turn: Turn 20 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Mana: Island (111) - {T}: Add {U}.
+Mana: Island (110) - {T}: Add {U}.
+Mana: Island (133) - {T}: Add {U}.
+Mana: The Monumental Facade (190) - {T}: Add {C}.
+Add To Stack: Ai(2)-lethal poison activated Karn's Bastion
+Damage: Ai(1)-All will be one receives 1 poison counter from Ai(2)-lethal poison
+Resolve Stack: Karn's Bastion (116) - Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Mana: Island (107) - {T}: Add {U}.
+Mana: Swamp (159) - {T}: Add {B}.
+Add To Stack: Ai(2)-lethal poison cast Venser, Corpse Puppet
+Resolve Stack: Venser, Corpse Puppet - Creature 1 / 3
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Turn: Turn 21 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Combat: Ai(1)-All will be one assigned Thrummingbird (14), Atraxa, Praetors' Voice (100) and Ixhel, Scion of Atraxa (42) to attack Ai(2)-lethal poison.
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Combat: Ai(2)-lethal poison didn't block Thrummingbird (14).
+Ai(2)-lethal poison didn't block Atraxa, Praetors' Voice (100).
+Ai(2)-lethal poison didn't block Ixhel, Scion of Atraxa (42).
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Damage: Thrummingbird (14) deals 1 combat damage to Ai(2)-lethal poison(as poison counters).
+Damage: Atraxa, Praetors' Voice (100) deals 4 combat damage to Ai(2)-lethal poison.
+Life: Life: Ai(1)-All will be one 38 > 42
+Damage: Ixhel, Scion of Atraxa (42) deals 2 combat damage to Ai(2)-lethal poison.
+Life: Life: Ai(2)-lethal poison 36 > 30
+Damage: Ai(2)-lethal poison receives 3 poison counter from Ai(1)-All will be one
+Add To Stack: Ai(1)-All will be one triggered Thrummingbird
+Damage: Ai(2)-lethal poison receives 1 poison counter from Ai(1)-All will be one
+Resolve Stack: Whenever Thrummingbird deals combat damage to a player, proliferate. [Damage Source: Thrummingbird (14), Damaged: Ai(2)-lethal poison, Amount: 1]
+Player Control: Ai(1)-All will be one has restored control over themself
+Player Control: Ai(2)-lethal poison has restored control over themself
+Game Outcome: Match Duration 0m : 02s
+Game Outcome: Turn 11
+Game Outcome: Ai(1)-All will be one has won because all opponents have lost
+Game Outcome: Ai(2)-lethal poison has lost because of obtaining 10 poison counters
+Match Result: Ai(1)-All will be one: 1 Ai(2)-lethal poison: 0 
+
+Game Result: Game 1 ended in 3306 ms. Ai(1)-All will be one has won!
+
+KTLDRAW {"game":2,"turn":0,"player":"Ai(1)-All will be one","card":"Mortify"}
+KTLDRAW {"game":2,"turn":0,"player":"Ai(1)-All will be one","card":"Swamp"}
+KTLDRAW {"game":2,"turn":0,"player":"Ai(1)-All will be one","card":"Path to Exile"}
+KTLDRAW {"game":2,"turn":0,"player":"Ai(1)-All will be one","card":"Plains"}
+KTLDRAW {"game":2,"turn":0,"player":"Ai(1)-All will be one","card":"Island"}
+KTLDRAW {"game":2,"turn":0,"player":"Ai(1)-All will be one","card":"Murmuring Bosk"}
+KTLDRAW {"game":2,"turn":0,"player":"Ai(1)-All will be one","card":"Ash Barrens"}
+KTLDRAW {"game":2,"turn":0,"player":"Ai(2)-lethal poison","card":"Virulent Silencer"}
+KTLDRAW {"game":2,"turn":0,"player":"Ai(2)-lethal poison","card":"Island"}
+KTLDRAW {"game":2,"turn":0,"player":"Ai(2)-lethal poison","card":"Swamp"}
+KTLDRAW {"game":2,"turn":0,"player":"Ai(2)-lethal poison","card":"Tainted Isle"}
+KTLDRAW {"game":2,"turn":0,"player":"Ai(2)-lethal poison","card":"Swamp"}
+KTLDRAW {"game":2,"turn":0,"player":"Ai(2)-lethal poison","card":"Triskaidekaphile"}
+KTLDRAW {"game":2,"turn":0,"player":"Ai(2)-lethal poison","card":"Propaganda"}
+KTLSNAP {"game":2,"when":"start","turn":1,"players":[{"name":"Ai(1)-All will be one","life":40,"poison":0,"lost":false,"library":92,"hand":["Mortify","Swamp","Path to Exile","Plains","Island","Murmuring Bosk","Ash Barrens"],"graveyard":[],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":91,"hand":["Virulent Silencer","Island","Swamp","Tainted Isle","Swamp","Triskaidekaphile","Propaganda"],"graveyard":[],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[]}]}
+KTLATTACK {"game":2,"turn":1,"player":"Ai(2)-lethal poison","attackers":[]}
+KTLSNAP {"game":2,"when":"start","turn":2,"players":[{"name":"Ai(1)-All will be one","life":40,"poison":0,"lost":false,"library":92,"hand":["Mortify","Swamp","Path to Exile","Plains","Island","Murmuring Bosk","Ash Barrens"],"graveyard":[],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":91,"hand":["Virulent Silencer","Island","Swamp","Swamp","Triskaidekaphile","Propaganda"],"graveyard":[],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false}]}]}
+KTLDRAW {"game":2,"turn":2,"player":"Ai(1)-All will be one","card":"Forest"}
+KTLATTACK {"game":2,"turn":2,"player":"Ai(1)-All will be one","attackers":[]}
+KTLSNAP {"game":2,"when":"start","turn":3,"players":[{"name":"Ai(1)-All will be one","life":40,"poison":0,"lost":false,"library":91,"hand":["Mortify","Swamp","Path to Exile","Island","Murmuring Bosk","Ash Barrens","Forest"],"graveyard":[],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":58,"name":"Plains","land":true,"creature":false}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":91,"hand":["Virulent Silencer","Island","Swamp","Swamp","Triskaidekaphile","Propaganda"],"graveyard":[],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false}]}]}
+KTLDRAW {"game":2,"turn":3,"player":"Ai(2)-lethal poison","card":"Vat Emergence"}
+KTLATTACK {"game":2,"turn":3,"player":"Ai(2)-lethal poison","attackers":[]}
+KTLSNAP {"game":2,"when":"start","turn":4,"players":[{"name":"Ai(1)-All will be one","life":40,"poison":0,"lost":false,"library":91,"hand":["Mortify","Swamp","Path to Exile","Island","Murmuring Bosk","Ash Barrens","Forest"],"graveyard":[],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":58,"name":"Plains","land":true,"creature":false}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":90,"hand":["Virulent Silencer","Swamp","Swamp","Propaganda","Vat Emergence"],"graveyard":[],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":125,"name":"Triskaidekaphile","land":false,"creature":true,"p":1,"t":3}]}]}
+KTLDRAW {"game":2,"turn":4,"player":"Ai(1)-All will be one","card":"Necropede"}
+KTLATTACK {"game":2,"turn":4,"player":"Ai(1)-All will be one","attackers":[]}
+KTLSNAP {"game":2,"when":"start","turn":5,"players":[{"name":"Ai(1)-All will be one","life":40,"poison":0,"lost":false,"library":90,"hand":["Mortify","Path to Exile","Island","Murmuring Bosk","Ash Barrens","Forest"],"graveyard":[],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":58,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":67,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":54,"name":"Necropede","land":false,"creature":true,"p":1,"t":1,"kw":["Infect"]}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":90,"hand":["Virulent Silencer","Swamp","Swamp","Propaganda","Vat Emergence"],"graveyard":[],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":125,"name":"Triskaidekaphile","land":false,"creature":true,"p":1,"t":3}]}]}
+KTLDRAW {"game":2,"turn":5,"player":"Ai(2)-lethal poison","card":"Terramorphic Expanse"}
+KTLATTACK {"game":2,"turn":5,"player":"Ai(2)-lethal poison","attackers":[{"id":125,"name":"Triskaidekaphile","p":1,"t":3,"defender":"Ai(1)-All will be one"}]}
+KTLSNAP {"game":2,"when":"start","turn":6,"players":[{"name":"Ai(1)-All will be one","life":39,"poison":0,"lost":false,"library":90,"hand":["Mortify","Path to Exile","Island","Murmuring Bosk","Ash Barrens","Forest"],"graveyard":[],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":58,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":67,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":54,"name":"Necropede","land":false,"creature":true,"p":1,"t":1,"kw":["Infect"]}]},{"name":"Ai(2)-lethal poison","life":40,"poison":0,"lost":false,"library":89,"hand":["Swamp","Propaganda","Vat Emergence","Terramorphic Expanse"],"graveyard":[],"exile":[],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":125,"name":"Triskaidekaphile","land":false,"creature":true,"p":1,"t":3,"tapped":true},{"id":171,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":144,"name":"Virulent Silencer","land":false,"creature":true,"p":2,"t":3}]}]}
+KTLDRAW {"game":2,"turn":6,"player":"Ai(1)-All will be one","card":"Vraska the Unseen"}
+KTLATTACK {"game":2,"turn":6,"player":"Ai(1)-All will be one","attackers":[{"id":54,"name":"Necropede","p":1,"t":1,"defender":"Ai(2)-lethal poison","kw":["Infect"]}]}
+KTLSNAP {"game":2,"when":"start","turn":7,"players":[{"name":"Ai(1)-All will be one","life":39,"poison":0,"lost":false,"library":89,"hand":["Mortify","Island","Ash Barrens","Forest","Vraska the Unseen"],"graveyard":["Path to Exile"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":58,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":67,"name":"Swamp","land":true,"creature":false},{"id":54,"name":"Necropede","land":false,"creature":true,"p":1,"t":1,"kw":["Infect"],"tapped":true},{"id":19,"name":"Murmuring Bosk","land":true,"creature":false,"tapped":true}]},{"name":"Ai(2)-lethal poison","life":40,"poison":1,"lost":false,"library":88,"hand":["Swamp","Propaganda","Vat Emergence","Terramorphic Expanse"],"graveyard":[],"exile":["Virulent Silencer"],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":125,"name":"Triskaidekaphile","land":false,"creature":true,"p":1,"t":3,"tapped":true},{"id":171,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":177,"name":"Island","land":true,"creature":false,"tapped":true}]}]}
+KTLDRAW {"game":2,"turn":7,"player":"Ai(2)-lethal poison","card":"Island"}
+KTLATTACK {"game":2,"turn":7,"player":"Ai(2)-lethal poison","attackers":[{"id":125,"name":"Triskaidekaphile","p":1,"t":3,"defender":"Ai(1)-All will be one"}]}
+KTLSNAP {"game":2,"when":"start","turn":8,"players":[{"name":"Ai(1)-All will be one","life":38,"poison":0,"lost":false,"library":89,"hand":["Mortify","Island","Ash Barrens","Forest","Vraska the Unseen"],"graveyard":["Path to Exile"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":58,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":67,"name":"Swamp","land":true,"creature":false},{"id":54,"name":"Necropede","land":false,"creature":true,"p":1,"t":1,"kw":["Infect"],"tapped":true},{"id":19,"name":"Murmuring Bosk","land":true,"creature":false,"tapped":true}]},{"name":"Ai(2)-lethal poison","life":40,"poison":1,"lost":false,"library":87,"hand":["Propaganda","Vat Emergence","Terramorphic Expanse","Island"],"graveyard":[],"exile":["Virulent Silencer"],"command":["Commander Effect"],"cmdDamage":[],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":125,"name":"Triskaidekaphile","land":false,"creature":true,"p":1,"t":3,"tapped":true},{"id":171,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":177,"name":"Island","land":true,"creature":false,"tapped":true},{"id":156,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":200,"name":"Etrata, the Silencer","land":false,"creature":true,"p":3,"t":5,"kw":["Can\u0027t be blocked"],"commander":true}]}]}
+KTLDRAW {"game":2,"turn":8,"player":"Ai(1)-All will be one","card":"Phyresis Outbreak"}
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Etrata, the Silencer for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+KTLATTACK {"game":2,"turn":8,"player":"Ai(1)-All will be one","attackers":[{"id":54,"name":"Necropede","p":1,"t":1,"defender":"Ai(2)-lethal poison","kw":["Infect"]}]}
+KTLSNAP {"game":2,"when":"start","turn":9,"players":[{"name":"Ai(1)-All will be one","life":38,"poison":0,"lost":false,"library":88,"hand":["Ash Barrens","Forest","Vraska the Unseen","Phyresis Outbreak"],"graveyard":["Path to Exile","Mortify"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":58,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":67,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":54,"name":"Necropede","land":false,"creature":true,"p":1,"t":1,"kw":["Infect"],"tapped":true},{"id":19,"name":"Murmuring Bosk","land":true,"creature":false},{"id":32,"name":"Island","land":true,"creature":false,"tapped":true}]},{"name":"Ai(2)-lethal poison","life":40,"poison":2,"lost":false,"library":87,"hand":["Propaganda","Vat Emergence","Terramorphic Expanse","Island"],"graveyard":[],"exile":["Virulent Silencer"],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":125,"name":"Triskaidekaphile","land":false,"creature":true,"p":1,"t":3,"tapped":true},{"id":171,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":177,"name":"Island","land":true,"creature":false,"tapped":true},{"id":156,"name":"Swamp","land":true,"creature":false,"tapped":true}]}]}
+KTLDRAW {"game":2,"turn":9,"player":"Ai(2)-lethal poison","card":"Vector Asp"}
+KTLATTACK {"game":2,"turn":9,"player":"Ai(2)-lethal poison","attackers":[{"id":125,"name":"Triskaidekaphile","p":1,"t":3,"defender":"Ai(1)-All will be one"}]}
+KTLSNAP {"game":2,"when":"start","turn":10,"players":[{"name":"Ai(1)-All will be one","life":37,"poison":0,"lost":false,"library":88,"hand":["Ash Barrens","Forest","Vraska the Unseen","Phyresis Outbreak"],"graveyard":["Path to Exile","Mortify"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":58,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":67,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":54,"name":"Necropede","land":false,"creature":true,"p":1,"t":1,"kw":["Infect"],"tapped":true},{"id":19,"name":"Murmuring Bosk","land":true,"creature":false},{"id":32,"name":"Island","land":true,"creature":false,"tapped":true}]},{"name":"Ai(2)-lethal poison","life":40,"poison":2,"lost":false,"library":86,"hand":["Propaganda","Vat Emergence","Terramorphic Expanse","Vector Asp"],"graveyard":[],"exile":["Virulent Silencer"],"command":["Commander Effect"],"cmdDamage":[],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":125,"name":"Triskaidekaphile","land":false,"creature":true,"p":1,"t":3,"tapped":true},{"id":171,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":177,"name":"Island","land":true,"creature":false,"tapped":true},{"id":156,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":109,"name":"Island","land":true,"creature":false,"tapped":true},{"id":200,"name":"Etrata, the Silencer","land":false,"creature":true,"p":3,"t":5,"kw":["Can\u0027t be blocked"],"commander":true}]}]}
+KTLDRAW {"game":2,"turn":10,"player":"Ai(1)-All will be one","card":"Skrelv\u0027s Hive"}
+KTLATTACK {"game":2,"turn":10,"player":"Ai(1)-All will be one","attackers":[]}
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Etrata, the Silencer for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+KTLSNAP {"game":2,"when":"start","turn":11,"players":[{"name":"Ai(1)-All will be one","life":37,"poison":0,"lost":false,"library":87,"hand":["Forest","Phyresis Outbreak","Skrelv\u0027s Hive"],"graveyard":["Path to Exile","Mortify"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":58,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":67,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":54,"name":"Necropede","land":false,"creature":true,"p":1,"t":1,"kw":["Infect"]},{"id":19,"name":"Murmuring Bosk","land":true,"creature":false,"tapped":true},{"id":32,"name":"Island","land":true,"creature":false,"tapped":true},{"id":65,"name":"Ash Barrens","land":true,"creature":false,"tapped":true},{"id":92,"name":"Vraska the Unseen","land":false,"creature":false}]},{"name":"Ai(2)-lethal poison","life":40,"poison":2,"lost":false,"library":86,"hand":["Propaganda","Vat Emergence","Terramorphic Expanse","Vector Asp"],"graveyard":[],"exile":["Virulent Silencer"],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":125,"name":"Triskaidekaphile","land":false,"creature":true,"p":1,"t":3,"tapped":true},{"id":171,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":177,"name":"Island","land":true,"creature":false,"tapped":true},{"id":156,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":109,"name":"Island","land":true,"creature":false,"tapped":true}]}]}
+KTLDRAW {"game":2,"turn":11,"player":"Ai(2)-lethal poison","card":"Island"}
+KTLATTACK {"game":2,"turn":11,"player":"Ai(2)-lethal poison","attackers":[{"id":125,"name":"Triskaidekaphile","p":1,"t":3,"defender":"Ai(1)-All will be one"}]}
+KTLDRAW {"game":2,"turn":11,"player":"Ai(2)-lethal poison","card":"Contagion Clasp"}
+KTLSNAP {"game":2,"when":"start","turn":12,"players":[{"name":"Ai(1)-All will be one","life":37,"poison":0,"lost":false,"library":87,"hand":["Forest","Phyresis Outbreak","Skrelv\u0027s Hive"],"graveyard":["Path to Exile","Mortify"],"exile":[],"command":["Atraxa, Praetors\u0027 Voice","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":58,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":67,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":54,"name":"Necropede","land":false,"creature":true,"p":1,"t":1,"kw":["Infect"]},{"id":19,"name":"Murmuring Bosk","land":true,"creature":false,"tapped":true},{"id":32,"name":"Island","land":true,"creature":false,"tapped":true},{"id":65,"name":"Ash Barrens","land":true,"creature":false,"tapped":true},{"id":92,"name":"Vraska the Unseen","land":false,"creature":false}]},{"name":"Ai(2)-lethal poison","life":40,"poison":2,"lost":false,"library":84,"hand":["Vat Emergence","Terramorphic Expanse","Vector Asp","Contagion Clasp"],"graveyard":[],"exile":["Virulent Silencer"],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":125,"name":"Triskaidekaphile","land":false,"creature":true,"p":1,"t":3,"tapped":true},{"id":171,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":177,"name":"Island","land":true,"creature":false,"tapped":true},{"id":156,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":109,"name":"Island","land":true,"creature":false,"tapped":true},{"id":175,"name":"Island","land":true,"creature":false,"tapped":true},{"id":179,"name":"Propaganda","land":false,"creature":false}]}]}
+KTLDRAW {"game":2,"turn":12,"player":"Ai(1)-All will be one","card":"Bilious Skulldweller"}
+KTLATTACK {"game":2,"turn":12,"player":"Ai(1)-All will be one","attackers":[{"id":54,"name":"Necropede","p":1,"t":1,"defender":"Ai(2)-lethal poison","kw":["Infect"]}]}
+KTLSNAP {"game":2,"when":"start","turn":13,"players":[{"name":"Ai(1)-All will be one","life":37,"poison":0,"lost":false,"library":86,"hand":["Phyresis Outbreak","Skrelv\u0027s Hive","Bilious Skulldweller"],"graveyard":["Path to Exile","Mortify"],"exile":[],"command":["Commander Effect"],"cmdDamage":[],"battlefield":[{"id":58,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":67,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":54,"name":"Necropede","land":false,"creature":true,"p":1,"t":1,"kw":["Infect"],"tapped":true},{"id":19,"name":"Murmuring Bosk","land":true,"creature":false,"tapped":true},{"id":32,"name":"Island","land":true,"creature":false,"tapped":true},{"id":65,"name":"Ash Barrens","land":true,"creature":false,"tapped":true},{"id":92,"name":"Vraska the Unseen","land":false,"creature":false},{"id":37,"name":"Forest","land":true,"creature":false,"tapped":true},{"id":100,"name":"Atraxa, Praetors\u0027 Voice","land":false,"creature":true,"p":4,"t":4,"kw":["Flying","Hard to block"],"commander":true}]},{"name":"Ai(2)-lethal poison","life":40,"poison":4,"lost":false,"library":84,"hand":["Vat Emergence","Terramorphic Expanse","Vector Asp","Contagion Clasp"],"graveyard":[],"exile":["Virulent Silencer"],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":125,"name":"Triskaidekaphile","land":false,"creature":true,"p":1,"t":3,"tapped":true},{"id":171,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":177,"name":"Island","land":true,"creature":false,"tapped":true},{"id":156,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":109,"name":"Island","land":true,"creature":false,"tapped":true},{"id":175,"name":"Island","land":true,"creature":false,"tapped":true},{"id":179,"name":"Propaganda","land":false,"creature":false}]}]}
+KTLDRAW {"game":2,"turn":13,"player":"Ai(2)-lethal poison","card":"Swamp"}
+KTLATTACK {"game":2,"turn":13,"player":"Ai(2)-lethal poison","attackers":[]}
+KTLSNAP {"game":2,"when":"start","turn":14,"players":[{"name":"Ai(1)-All will be one","life":37,"poison":0,"lost":false,"library":86,"hand":["Phyresis Outbreak","Skrelv\u0027s Hive","Bilious Skulldweller"],"graveyard":["Path to Exile","Mortify"],"exile":[],"command":["Commander Effect"],"cmdDamage":[],"battlefield":[{"id":58,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":67,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":54,"name":"Necropede","land":false,"creature":true,"p":1,"t":1,"kw":["Infect"],"tapped":true},{"id":19,"name":"Murmuring Bosk","land":true,"creature":false,"tapped":true},{"id":32,"name":"Island","land":true,"creature":false,"tapped":true},{"id":65,"name":"Ash Barrens","land":true,"creature":false,"tapped":true},{"id":92,"name":"Vraska the Unseen","land":false,"creature":false},{"id":37,"name":"Forest","land":true,"creature":false,"tapped":true},{"id":100,"name":"Atraxa, Praetors\u0027 Voice","land":false,"creature":true,"p":4,"t":4,"kw":["Flying","Hard to block"],"commander":true}]},{"name":"Ai(2)-lethal poison","life":40,"poison":4,"lost":false,"library":83,"hand":["Vat Emergence","Terramorphic Expanse","Vector Asp","Contagion Clasp"],"graveyard":[],"exile":["Virulent Silencer"],"command":["Commander Effect"],"cmdDamage":[],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":125,"name":"Triskaidekaphile","land":false,"creature":true,"p":1,"t":3},{"id":171,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":177,"name":"Island","land":true,"creature":false,"tapped":true},{"id":156,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":109,"name":"Island","land":true,"creature":false,"tapped":true},{"id":175,"name":"Island","land":true,"creature":false,"tapped":true},{"id":179,"name":"Propaganda","land":false,"creature":false},{"id":159,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":200,"name":"Etrata, the Silencer","land":false,"creature":true,"p":3,"t":5,"kw":["Can\u0027t be blocked"],"commander":true}]}]}
+KTLDRAW {"game":2,"turn":14,"player":"Ai(1)-All will be one","card":"Comeuppance"}
+KTLATTACK {"game":2,"turn":14,"player":"Ai(1)-All will be one","attackers":[{"id":100,"name":"Atraxa, Praetors\u0027 Voice","p":4,"t":4,"defender":"Ai(2)-lethal poison","commander":true,"kw":["Flying","Hard to block"]}]}
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Etrata, the Silencer for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+KTLSNAP {"game":2,"when":"start","turn":15,"players":[{"name":"Ai(1)-All will be one","life":40,"poison":0,"lost":false,"library":85,"hand":["Skrelv\u0027s Hive","Comeuppance"],"graveyard":["Path to Exile","Mortify","Vraska the Unseen","Phyresis Outbreak"],"exile":[],"command":["Commander Effect"],"cmdDamage":[],"battlefield":[{"id":58,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":67,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":54,"name":"Necropede","land":false,"creature":true,"p":1,"t":1,"kw":["Infect"]},{"id":19,"name":"Murmuring Bosk","land":true,"creature":false,"tapped":true},{"id":32,"name":"Island","land":true,"creature":false,"tapped":true},{"id":65,"name":"Ash Barrens","land":true,"creature":false,"tapped":true},{"id":37,"name":"Forest","land":true,"creature":false,"tapped":true},{"id":100,"name":"Atraxa, Praetors\u0027 Voice","land":false,"creature":true,"p":4,"t":4,"kw":["Flying","Hard to block"],"commander":true},{"id":76,"name":"Bilious Skulldweller","land":false,"creature":true,"p":1,"t":1,"kw":["Toxic 1"]}]},{"name":"Ai(2)-lethal poison","life":36,"poison":6,"lost":false,"library":83,"hand":["Vat Emergence","Terramorphic Expanse","Vector Asp","Contagion Clasp"],"graveyard":["Triskaidekaphile"],"exile":["Virulent Silencer"],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[{"n":4,"owner":"Ai(1)-All will be one","from":"Atraxa, Praetors\u0027 Voice"}],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":171,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":177,"name":"Island","land":true,"creature":false,"tapped":true},{"id":156,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":109,"name":"Island","land":true,"creature":false,"tapped":true},{"id":175,"name":"Island","land":true,"creature":false,"tapped":true},{"id":179,"name":"Propaganda","land":false,"creature":false},{"id":159,"name":"Swamp","land":true,"creature":false,"tapped":true}]}]}
+KTLDRAW {"game":2,"turn":15,"player":"Ai(2)-lethal poison","card":"Swamp"}
+KTLATTACK {"game":2,"turn":15,"player":"Ai(2)-lethal poison","attackers":[]}
+KTLSNAP {"game":2,"when":"start","turn":16,"players":[{"name":"Ai(1)-All will be one","life":40,"poison":0,"lost":false,"library":85,"hand":["Skrelv\u0027s Hive","Comeuppance"],"graveyard":["Path to Exile","Mortify","Vraska the Unseen","Phyresis Outbreak","Bilious Skulldweller"],"exile":[],"command":["Commander Effect"],"cmdDamage":[],"battlefield":[{"id":58,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":67,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":54,"name":"Necropede","land":false,"creature":true,"p":1,"t":1,"kw":["Infect"]},{"id":19,"name":"Murmuring Bosk","land":true,"creature":false,"tapped":true},{"id":32,"name":"Island","land":true,"creature":false,"tapped":true},{"id":65,"name":"Ash Barrens","land":true,"creature":false,"tapped":true},{"id":37,"name":"Forest","land":true,"creature":false,"tapped":true},{"id":100,"name":"Atraxa, Praetors\u0027 Voice","land":false,"creature":true,"p":4,"t":4,"kw":["Flying","Hard to block"],"commander":true}]},{"name":"Ai(2)-lethal poison","life":36,"poison":6,"lost":false,"library":82,"hand":["Vat Emergence","Terramorphic Expanse"],"graveyard":["Triskaidekaphile"],"exile":["Virulent Silencer"],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[{"n":4,"owner":"Ai(1)-All will be one","from":"Atraxa, Praetors\u0027 Voice"}],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":171,"name":"Swamp","land":true,"creature":false},{"id":177,"name":"Island","land":true,"creature":false,"tapped":true},{"id":156,"name":"Swamp","land":true,"creature":false},{"id":109,"name":"Island","land":true,"creature":false,"tapped":true},{"id":175,"name":"Island","land":true,"creature":false},{"id":179,"name":"Propaganda","land":false,"creature":false},{"id":159,"name":"Swamp","land":true,"creature":false},{"id":168,"name":"Swamp","land":true,"creature":false},{"id":105,"name":"Vector Asp","land":false,"creature":true,"p":1,"t":1},{"id":117,"name":"Contagion Clasp","land":false,"creature":false}]}]}
+KTLDRAW {"game":2,"turn":16,"player":"Ai(1)-All will be one","card":"Ixhel, Scion of Atraxa"}
+KTLATTACK {"game":2,"turn":16,"player":"Ai(1)-All will be one","attackers":[{"id":54,"name":"Necropede","p":1,"t":1,"defender":"Ai(2)-lethal poison","kw":["Infect"]},{"id":100,"name":"Atraxa, Praetors\u0027 Voice","p":4,"t":4,"defender":"Ai(2)-lethal poison","commander":true,"kw":["Flying","Hard to block"]}]}
+KTLSNAP {"game":2,"when":"start","turn":17,"players":[{"name":"Ai(1)-All will be one","life":43,"poison":0,"lost":false,"library":84,"hand":["Comeuppance","Ixhel, Scion of Atraxa"],"graveyard":["Path to Exile","Mortify","Vraska the Unseen","Phyresis Outbreak","Bilious Skulldweller"],"exile":[],"command":["Commander Effect"],"cmdDamage":[],"battlefield":[{"id":58,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":67,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":54,"name":"Necropede","land":false,"creature":true,"p":1,"t":1,"kw":["Infect"],"tapped":true},{"id":19,"name":"Murmuring Bosk","land":true,"creature":false,"tapped":true},{"id":32,"name":"Island","land":true,"creature":false,"tapped":true},{"id":65,"name":"Ash Barrens","land":true,"creature":false,"tapped":true},{"id":37,"name":"Forest","land":true,"creature":false,"tapped":true},{"id":100,"name":"Atraxa, Praetors\u0027 Voice","land":false,"creature":true,"p":4,"t":4,"kw":["Flying","Hard to block"],"commander":true},{"id":80,"name":"Skrelv\u0027s Hive","land":false,"creature":false}]},{"name":"Ai(2)-lethal poison","life":32,"poison":8,"lost":false,"library":82,"hand":["Vat Emergence","Terramorphic Expanse"],"graveyard":["Triskaidekaphile"],"exile":["Virulent Silencer"],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[{"n":8,"owner":"Ai(1)-All will be one","from":"Atraxa, Praetors\u0027 Voice"}],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":171,"name":"Swamp","land":true,"creature":false},{"id":177,"name":"Island","land":true,"creature":false,"tapped":true},{"id":156,"name":"Swamp","land":true,"creature":false},{"id":109,"name":"Island","land":true,"creature":false,"tapped":true},{"id":175,"name":"Island","land":true,"creature":false},{"id":179,"name":"Propaganda","land":false,"creature":false},{"id":159,"name":"Swamp","land":true,"creature":false},{"id":168,"name":"Swamp","land":true,"creature":false},{"id":105,"name":"Vector Asp","land":false,"creature":true,"p":1,"t":1},{"id":117,"name":"Contagion Clasp","land":false,"creature":false}]}]}
+KTLDRAW {"game":2,"turn":17,"player":"Ai(2)-lethal poison","card":"Thrummingbird"}
+KTLATTACK {"game":2,"turn":17,"player":"Ai(2)-lethal poison","attackers":[]}
+KTLSNAP {"game":2,"when":"start","turn":18,"players":[{"name":"Ai(1)-All will be one","life":43,"poison":0,"lost":false,"library":84,"hand":["Comeuppance","Ixhel, Scion of Atraxa"],"graveyard":["Path to Exile","Mortify","Vraska the Unseen","Phyresis Outbreak","Bilious Skulldweller"],"exile":[],"command":["Commander Effect"],"cmdDamage":[],"battlefield":[{"id":58,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":67,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":54,"name":"Necropede","land":false,"creature":true,"p":1,"t":1,"kw":["Infect"],"tapped":true},{"id":19,"name":"Murmuring Bosk","land":true,"creature":false,"tapped":true},{"id":32,"name":"Island","land":true,"creature":false,"tapped":true},{"id":65,"name":"Ash Barrens","land":true,"creature":false,"tapped":true},{"id":37,"name":"Forest","land":true,"creature":false,"tapped":true},{"id":100,"name":"Atraxa, Praetors\u0027 Voice","land":false,"creature":true,"p":4,"t":4,"kw":["Flying","Hard to block"],"commander":true},{"id":80,"name":"Skrelv\u0027s Hive","land":false,"creature":false}]},{"name":"Ai(2)-lethal poison","life":32,"poison":8,"lost":false,"library":80,"hand":["Vat Emergence"],"graveyard":["Triskaidekaphile","Terramorphic Expanse"],"exile":["Virulent Silencer"],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[{"n":8,"owner":"Ai(1)-All will be one","from":"Atraxa, Praetors\u0027 Voice"}],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":171,"name":"Swamp","land":true,"creature":false},{"id":177,"name":"Island","land":true,"creature":false,"tapped":true},{"id":156,"name":"Swamp","land":true,"creature":false},{"id":109,"name":"Island","land":true,"creature":false},{"id":175,"name":"Island","land":true,"creature":false},{"id":179,"name":"Propaganda","land":false,"creature":false},{"id":159,"name":"Swamp","land":true,"creature":false},{"id":168,"name":"Swamp","land":true,"creature":false},{"id":105,"name":"Vector Asp","land":false,"creature":true,"p":1,"t":1},{"id":117,"name":"Contagion Clasp","land":false,"creature":false},{"id":110,"name":"Island","land":true,"creature":false,"tapped":true},{"id":180,"name":"Thrummingbird","land":false,"creature":true,"p":1,"t":1,"kw":["Flying","Hard to block"]}]}]}
+KTLDRAW {"game":2,"turn":18,"player":"Ai(1)-All will be one","card":"Thrummingbird"}
+KTLATTACK {"game":2,"turn":18,"player":"Ai(1)-All will be one","attackers":[{"id":54,"name":"Necropede","p":1,"t":1,"defender":"Ai(2)-lethal poison","kw":["Infect"]},{"id":100,"name":"Atraxa, Praetors\u0027 Voice","p":4,"t":4,"defender":"Ai(2)-lethal poison","commander":true,"kw":["Flying","Hard to block"]}]}
+KTLSNAP {"game":2,"when":"start","turn":19,"players":[{"name":"Ai(1)-All will be one","life":46,"poison":0,"lost":false,"library":83,"hand":["Comeuppance","Ixhel, Scion of Atraxa"],"graveyard":["Path to Exile","Mortify","Vraska the Unseen","Phyresis Outbreak","Bilious Skulldweller","Necropede"],"exile":[],"command":["Commander Effect"],"cmdDamage":[],"battlefield":[{"id":58,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":67,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":19,"name":"Murmuring Bosk","land":true,"creature":false,"tapped":true},{"id":32,"name":"Island","land":true,"creature":false,"tapped":true},{"id":65,"name":"Ash Barrens","land":true,"creature":false,"tapped":true},{"id":37,"name":"Forest","land":true,"creature":false,"tapped":true},{"id":100,"name":"Atraxa, Praetors\u0027 Voice","land":false,"creature":true,"p":4,"t":4,"kw":["Flying","Hard to block"],"commander":true},{"id":80,"name":"Skrelv\u0027s Hive","land":false,"creature":false},{"id":203,"name":"Phyrexian Mite Token","land":false,"creature":true,"p":1,"t":1,"kw":["Toxic 1"],"token":true},{"id":14,"name":"Thrummingbird","land":false,"creature":true,"p":1,"t":1,"kw":["Flying","Hard to block"]}]},{"name":"Ai(2)-lethal poison","life":28,"poison":9,"lost":false,"library":80,"hand":["Vat Emergence"],"graveyard":["Triskaidekaphile","Terramorphic Expanse","Vector Asp","Thrummingbird"],"exile":["Virulent Silencer"],"command":["Etrata, the Silencer","Commander Effect"],"cmdDamage":[{"n":12,"owner":"Ai(1)-All will be one","from":"Atraxa, Praetors\u0027 Voice"}],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":171,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":177,"name":"Island","land":true,"creature":false,"tapped":true},{"id":156,"name":"Swamp","land":true,"creature":false},{"id":109,"name":"Island","land":true,"creature":false},{"id":175,"name":"Island","land":true,"creature":false},{"id":179,"name":"Propaganda","land":false,"creature":false},{"id":159,"name":"Swamp","land":true,"creature":false},{"id":168,"name":"Swamp","land":true,"creature":false},{"id":117,"name":"Contagion Clasp","land":false,"creature":false},{"id":110,"name":"Island","land":true,"creature":false,"tapped":true}]}]}
+KTLDRAW {"game":2,"turn":19,"player":"Ai(2)-lethal poison","card":"The Dross Pits"}
+KTLATTACK {"game":2,"turn":19,"player":"Ai(2)-lethal poison","attackers":[]}
+KTLSNAP {"game":2,"when":"start","turn":20,"players":[{"name":"Ai(1)-All will be one","life":46,"poison":0,"lost":false,"library":83,"hand":["Comeuppance","Ixhel, Scion of Atraxa"],"graveyard":["Path to Exile","Mortify","Vraska the Unseen","Phyresis Outbreak","Bilious Skulldweller","Necropede"],"exile":[],"command":["Commander Effect"],"cmdDamage":[],"battlefield":[{"id":58,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":67,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":19,"name":"Murmuring Bosk","land":true,"creature":false,"tapped":true},{"id":32,"name":"Island","land":true,"creature":false,"tapped":true},{"id":65,"name":"Ash Barrens","land":true,"creature":false,"tapped":true},{"id":37,"name":"Forest","land":true,"creature":false,"tapped":true},{"id":100,"name":"Atraxa, Praetors\u0027 Voice","land":false,"creature":true,"p":4,"t":4,"kw":["Flying","Hard to block"],"commander":true},{"id":80,"name":"Skrelv\u0027s Hive","land":false,"creature":false},{"id":203,"name":"Phyrexian Mite Token","land":false,"creature":true,"p":1,"t":1,"kw":["Toxic 1"],"token":true},{"id":14,"name":"Thrummingbird","land":false,"creature":true,"p":1,"t":1,"kw":["Flying","Hard to block"]}]},{"name":"Ai(2)-lethal poison","life":28,"poison":9,"lost":false,"library":79,"hand":["Vat Emergence"],"graveyard":["Triskaidekaphile","Terramorphic Expanse","Vector Asp","Thrummingbird"],"exile":["Virulent Silencer"],"command":["Commander Effect"],"cmdDamage":[{"n":12,"owner":"Ai(1)-All will be one","from":"Atraxa, Praetors\u0027 Voice"}],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":171,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":177,"name":"Island","land":true,"creature":false,"tapped":true},{"id":156,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":109,"name":"Island","land":true,"creature":false,"tapped":true},{"id":175,"name":"Island","land":true,"creature":false,"tapped":true},{"id":179,"name":"Propaganda","land":false,"creature":false},{"id":159,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":168,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":117,"name":"Contagion Clasp","land":false,"creature":false},{"id":110,"name":"Island","land":true,"creature":false,"tapped":true},{"id":161,"name":"The Dross Pits","land":true,"creature":false,"tapped":true},{"id":200,"name":"Etrata, the Silencer","land":false,"creature":true,"p":3,"t":5,"kw":["Can\u0027t be blocked"],"commander":true}]}]}
+KTLDRAW {"game":2,"turn":20,"player":"Ai(1)-All will be one","card":"Exotic Orchard"}
+KTLATTACK {"game":2,"turn":20,"player":"Ai(1)-All will be one","attackers":[{"id":100,"name":"Atraxa, Praetors\u0027 Voice","p":4,"t":4,"defender":"Ai(2)-lethal poison","commander":true,"kw":["Flying","Hard to block"]},{"id":14,"name":"Thrummingbird","p":1,"t":1,"defender":"Ai(2)-lethal poison","kw":["Flying","Hard to block"]}]}
+KTLSNAP {"game":2,"when":"end","turn":20,"players":[{"name":"Ai(1)-All will be one","life":49,"poison":0,"lost":false,"library":82,"hand":["Comeuppance","Ixhel, Scion of Atraxa","Exotic Orchard"],"graveyard":["Path to Exile","Mortify","Vraska the Unseen","Phyresis Outbreak","Bilious Skulldweller","Necropede"],"exile":[],"command":["Commander Effect"],"cmdDamage":[],"battlefield":[{"id":58,"name":"Plains","land":true,"creature":false,"tapped":true},{"id":67,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":19,"name":"Murmuring Bosk","land":true,"creature":false},{"id":32,"name":"Island","land":true,"creature":false},{"id":65,"name":"Ash Barrens","land":true,"creature":false,"tapped":true},{"id":37,"name":"Forest","land":true,"creature":false,"tapped":true},{"id":100,"name":"Atraxa, Praetors\u0027 Voice","land":false,"creature":true,"p":4,"t":4,"kw":["Flying","Hard to block"],"commander":true},{"id":80,"name":"Skrelv\u0027s Hive","land":false,"creature":false},{"id":203,"name":"Phyrexian Mite Token","land":false,"creature":true,"p":1,"t":1,"kw":["Toxic 1"],"token":true},{"id":14,"name":"Thrummingbird","land":false,"creature":true,"p":1,"t":1,"kw":["Flying","Hard to block"],"tapped":true},{"id":205,"name":"Phyrexian Mite Token","land":false,"creature":true,"p":1,"t":1,"kw":["Toxic 1"],"token":true}]},{"name":"Ai(2)-lethal poison","life":23,"poison":10,"lost":true,"library":79,"hand":["Vat Emergence"],"graveyard":["Triskaidekaphile","Terramorphic Expanse","Vector Asp","Thrummingbird"],"exile":["Virulent Silencer"],"command":["Commander Effect"],"cmdDamage":[{"n":16,"owner":"Ai(1)-All will be one","from":"Atraxa, Praetors\u0027 Voice"}],"battlefield":[{"id":115,"name":"Tainted Isle","land":true,"creature":false,"tapped":true},{"id":133,"name":"Island","land":true,"creature":false,"tapped":true},{"id":171,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":177,"name":"Island","land":true,"creature":false,"tapped":true},{"id":156,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":109,"name":"Island","land":true,"creature":false,"tapped":true},{"id":175,"name":"Island","land":true,"creature":false,"tapped":true},{"id":179,"name":"Propaganda","land":false,"creature":false},{"id":159,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":168,"name":"Swamp","land":true,"creature":false,"tapped":true},{"id":117,"name":"Contagion Clasp","land":false,"creature":false},{"id":110,"name":"Island","land":true,"creature":false,"tapped":true},{"id":161,"name":"The Dross Pits","land":true,"creature":false,"tapped":true},{"id":200,"name":"Etrata, the Silencer","land":false,"creature":true,"p":3,"t":5,"kw":["Can\u0027t be blocked"],"commander":true}]}]}
+Mulligan: Ai(2)-lethal poison has kept a hand of 7 cards
+Mulligan: Ai(1)-All will be one has kept a hand of 7 cards
+Turn: Turn 1 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Land: Ai(2)-lethal poison played Tainted Isle (115)
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Turn: Turn 2 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Land: Ai(1)-All will be one played Plains (58)
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Phase: Ai(1)-All will be one's End of Combat Step
+Phase: Ai(1)-All will be one's Main phase, postcombat
+Phase: Ai(1)-All will be one's End step
+Phase: Ai(1)-All will be one's Cleanup step
+Turn: Turn 3 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Land: Ai(2)-lethal poison played Island (133)
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Mana: Island (133) - {T}: Add {U}.
+Mana: Tainted Isle (115) - {T}: Add {C}.
+Add To Stack: Ai(2)-lethal poison cast Triskaidekaphile
+Resolve Stack: Triskaidekaphile - Creature 1 / 3
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Turn: Turn 4 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Land: Ai(1)-All will be one played Swamp (67)
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Phase: Ai(1)-All will be one's End of Combat Step
+Phase: Ai(1)-All will be one's Main phase, postcombat
+Mana: Swamp (67) - {T}: Add {B}.
+Mana: Plains (58) - {T}: Add {W}.
+Add To Stack: Ai(1)-All will be one cast Necropede
+Resolve Stack: Necropede - Creature 1 / 1
+Phase: Ai(1)-All will be one's End step
+Phase: Ai(1)-All will be one's Cleanup step
+Turn: Turn 5 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Land: Ai(2)-lethal poison played Swamp (171)
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Combat: Ai(2)-lethal poison assigned Triskaidekaphile (125) to attack Ai(1)-All will be one.
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Combat: Ai(1)-All will be one didn't block Triskaidekaphile (125).
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Damage: Triskaidekaphile (125) deals 1 combat damage to Ai(1)-All will be one.
+Life: Life: Ai(1)-All will be one 40 > 39
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Mana: Swamp (171) - {T}: Add {B}.
+Mana: Island (133) - {T}: Add {U}.
+Mana: Tainted Isle (115) - {T}: Add {C}.
+Add To Stack: Ai(2)-lethal poison cast Virulent Silencer
+Resolve Stack: Virulent Silencer - Creature 2 / 3
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Turn: Turn 6 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Mana: Plains (58) - {T}: Add {W}.
+Add To Stack: Ai(1)-All will be one cast Path to Exile targeting [Virulent Silencer (144)]
+Zone Change: Virulent Silencer (144) was put into Exile from Battlefield.
+Resolve Stack: Path to Exile (10) - Exile Virulent Silencer (144). Ai(2)-lethal poison may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle their library. 
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Replacement Effect: As Murmuring Bosk enters, you may reveal a Treefolk card from your hand. If you don't, Murmuring Bosk enters tapped.
+Land: Ai(1)-All will be one played Murmuring Bosk (19)
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Combat: Ai(1)-All will be one assigned Necropede (54) to attack Ai(2)-lethal poison.
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Combat: Ai(2)-lethal poison didn't block Necropede (54).
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Damage: Necropede (54) deals 1 combat damage to Ai(2)-lethal poison(as poison counters).
+Damage: Ai(2)-lethal poison receives 1 poison counter from Ai(1)-All will be one
+Phase: Ai(1)-All will be one's End of Combat Step
+Phase: Ai(1)-All will be one's Main phase, postcombat
+Phase: Ai(1)-All will be one's End step
+Phase: Ai(1)-All will be one's Cleanup step
+Turn: Turn 7 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Land: Ai(2)-lethal poison played Swamp (156)
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Combat: Ai(2)-lethal poison assigned Triskaidekaphile (125) to attack Ai(1)-All will be one.
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Combat: Ai(1)-All will be one didn't block Triskaidekaphile (125).
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Damage: Triskaidekaphile (125) deals 1 combat damage to Ai(1)-All will be one.
+Life: Life: Ai(1)-All will be one 39 > 38
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Mana: Island (133) - {T}: Add {U}.
+Mana: Swamp (171) - {T}: Add {B}.
+Mana: Swamp (156) - {T}: Add {B}.
+Mana: Island (177) - {T}: Add {U}.
+Add To Stack: Ai(2)-lethal poison cast Etrata, the Silencer
+Resolve Stack: Etrata, the Silencer - Creature 3 / 5
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Turn: Turn 8 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Land: Ai(1)-All will be one played Island (32)
+Mana: Plains (58) - {T}: Add {W}.
+Mana: Swamp (67) - {T}: Add {B}.
+Mana: Island (32) - {T}: Add {U}.
+Add To Stack: Ai(1)-All will be one cast Mortify targeting [Etrata, the Silencer (200)]
+Zone Change: Etrata, the Silencer (200) was put into Graveyard from Battlefield.
+Resolve Stack: Mortify (70) - Destroy Etrata, the Silencer (200).
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Combat: Ai(1)-All will be one assigned Necropede (54) to attack Ai(2)-lethal poison.
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Combat: Ai(2)-lethal poison didn't block Necropede (54).
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Damage: Necropede (54) deals 1 combat damage to Ai(2)-lethal poison(as poison counters).
+Damage: Ai(2)-lethal poison receives 1 poison counter from Ai(1)-All will be one
+Phase: Ai(1)-All will be one's End of Combat Step
+Phase: Ai(1)-All will be one's Main phase, postcombat
+Phase: Ai(1)-All will be one's End step
+Phase: Ai(1)-All will be one's Cleanup step
+Turn: Turn 9 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Land: Ai(2)-lethal poison played Island (109)
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Combat: Ai(2)-lethal poison assigned Triskaidekaphile (125) to attack Ai(1)-All will be one.
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Combat: Ai(1)-All will be one didn't block Triskaidekaphile (125).
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Damage: Triskaidekaphile (125) deals 1 combat damage to Ai(1)-All will be one.
+Life: Life: Ai(1)-All will be one 38 > 37
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Mana: Swamp (171) - {T}: Add {B}.
+Mana: Island (133) - {T}: Add {U}.
+Mana: Swamp (156) - {T}: Add {B}.
+Mana: Island (177) - {T}: Add {U}.
+Mana: Island (109) - {T}: Add {U}.
+Mana: Tainted Isle (115) - {T}: Add {C}.
+Add To Stack: Ai(2)-lethal poison cast Etrata, the Silencer
+Resolve Stack: Etrata, the Silencer - Creature 3 / 5
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Turn: Turn 10 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Land: Ai(1)-All will be one played Ash Barrens (65)
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Phase: Ai(1)-All will be one's End of Combat Step
+Phase: Ai(1)-All will be one's Main phase, postcombat
+Mana: Murmuring Bosk (19) - {T}: Add {G}.
+Mana: Swamp (67) - {T}: Add {B}.
+Mana: Ash Barrens (65) - {T}: Add {C}.
+Mana: Island (32) - {T}: Add {U}.
+Mana: Plains (58) - {T}: Add {W}.
+Add To Stack: Ai(1)-All will be one cast Vraska the Unseen
+Replacement Effect: Vraska the Unseen enters with five loyalty counters on it.
+Resolve Stack: Vraska the Unseen
+Add To Stack: Ai(1)-All will be one activated Vraska the Unseen targeting [Etrata, the Silencer (200)]
+Zone Change: Etrata, the Silencer (200) was put into Graveyard from Battlefield.
+Resolve Stack: Vraska the Unseen (92) - Destroy Etrata, the Silencer (200).
+Phase: Ai(1)-All will be one's End step
+Phase: Ai(1)-All will be one's Cleanup step
+Turn: Turn 11 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Land: Ai(2)-lethal poison played Island (175)
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Combat: Ai(2)-lethal poison assigned Triskaidekaphile (125) to attack Vraska the Unseen (92).
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Combat: Ai(1)-All will be one didn't block Triskaidekaphile (125).
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Mana: Island (133) - {T}: Add {U}.
+Mana: Swamp (171) - {T}: Add {B}.
+Mana: Swamp (156) - {T}: Add {B}.
+Mana: Island (177) - {T}: Add {U}.
+Add To Stack: Ai(2)-lethal poison activated Triskaidekaphile
+Resolve Stack: Triskaidekaphile (125) - Ai(2)-lethal poison draws a card.
+Mana: Island (109) - {T}: Add {U}.
+Mana: Island (175) - {T}: Add {U}.
+Mana: Tainted Isle (115) - {T}: Add {C}.
+Add To Stack: Ai(2)-lethal poison cast Propaganda
+Resolve Stack: Propaganda
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Turn: Turn 12 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Land: Ai(1)-All will be one played Forest (37)
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Mana: Ash Barrens (65) - {T}: Add {C}.
+Mana: Forest (37) - {T}: Add {G}.
+Combat: Ai(1)-All will be one assigned Necropede (54) to attack Ai(2)-lethal poison.
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Combat: Ai(2)-lethal poison didn't block Necropede (54).
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Damage: Necropede (54) deals 1 combat damage to Ai(2)-lethal poison(as poison counters).
+Damage: Ai(2)-lethal poison receives 1 poison counter from Ai(1)-All will be one
+Phase: Ai(1)-All will be one's End of Combat Step
+Phase: Ai(1)-All will be one's Main phase, postcombat
+Add To Stack: Ai(1)-All will be one activated Vraska the Unseen
+Resolve Stack: Vraska the Unseen (92) - Until your next turn, whenever a creature deals combat damage to Vraska the Unseen, destroy that creature.
+Mana: Island (32) - {T}: Add {U}.
+Mana: Murmuring Bosk (19) - {T}: Add {G}.
+Mana: Plains (58) - {T}: Add {W}.
+Mana: Swamp (67) - {T}: Add {B}.
+Add To Stack: Ai(1)-All will be one cast Atraxa, Praetors' Voice
+Resolve Stack: Atraxa, Praetors' Voice - Creature 4 / 4
+Phase: Ai(1)-All will be one's End step
+Add To Stack: Ai(1)-All will be one triggered Atraxa, Praetors' Voice
+Damage: Ai(2)-lethal poison receives 1 poison counter from Ai(1)-All will be one
+Resolve Stack: At the beginning of your end step, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.) [Phase: Ai(1)-All will be one]
+Phase: Ai(1)-All will be one's Cleanup step
+Turn: Turn 13 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Land: Ai(2)-lethal poison played Swamp (159)
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Mana: Swamp (171) - {T}: Add {B}.
+Mana: Island (133) - {T}: Add {U}.
+Mana: Island (177) - {T}: Add {U}.
+Mana: Island (109) - {T}: Add {U}.
+Mana: Island (175) - {T}: Add {U}.
+Mana: Swamp (156) - {T}: Add {B}.
+Mana: Swamp (159) - {T}: Add {B}.
+Mana: Tainted Isle (115) - {T}: Add {C}.
+Add To Stack: Ai(2)-lethal poison cast Etrata, the Silencer
+Resolve Stack: Etrata, the Silencer - Creature 3 / 5
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Turn: Turn 14 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Mana: Ash Barrens (65) - {T}: Add {C}.
+Mana: Forest (37) - {T}: Add {G}.
+Combat: Ai(1)-All will be one assigned Atraxa, Praetors' Voice (100) to attack Ai(2)-lethal poison.
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Combat: Ai(2)-lethal poison didn't block Atraxa, Praetors' Voice (100).
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Damage: Atraxa, Praetors' Voice (100) deals 4 combat damage to Ai(2)-lethal poison.
+Life: Life: Ai(1)-All will be one 37 > 41
+Life: Life: Ai(2)-lethal poison 40 > 36
+Phase: Ai(1)-All will be one's End of Combat Step
+Phase: Ai(1)-All will be one's Main phase, postcombat
+Add To Stack: Ai(1)-All will be one activated Vraska the Unseen targeting [Etrata, the Silencer (200)]
+Zone Change: Vraska the Unseen (92) was put into Graveyard from Battlefield.
+Zone Change: Etrata, the Silencer (200) was put into Graveyard from Battlefield.
+Resolve Stack: Vraska the Unseen (92) - Destroy Etrata, the Silencer (200).
+Mana: Swamp (67) - {T}: Add {B}.
+Mana: Plains (58) - {T}: Add {W}.
+Mana: Island (32) - {T}: Add {U}.
+Add To Stack: Ai(1)-All will be one cast Phyresis Outbreak
+Damage: Ai(2)-lethal poison receives 1 poison counter from Ai(1)-All will be one
+Resolve Stack: Phyresis Outbreak (74) - Ai(2)-lethal poison gets a Poison counter. 
+Zone Change: Triskaidekaphile (125) was put into Graveyard from Battlefield.
+Damage: Murmuring Bosk (19) deals 1 non-combat damage to Ai(1)-All will be one.
+Life: Life: Ai(1)-All will be one 41 > 40
+Mana: Murmuring Bosk (19) - {T}: Add {W} or {B}. Murmuring Bosk deals 1 damage to you. 
+Add To Stack: Ai(1)-All will be one cast Bilious Skulldweller
+Resolve Stack: Bilious Skulldweller - Creature 1 / 1
+Phase: Ai(1)-All will be one's End step
+Add To Stack: Ai(1)-All will be one triggered Atraxa, Praetors' Voice
+Damage: Ai(2)-lethal poison receives 1 poison counter from Ai(1)-All will be one
+Resolve Stack: At the beginning of your end step, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.) [Phase: Ai(1)-All will be one]
+Phase: Ai(1)-All will be one's Cleanup step
+Turn: Turn 15 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Land: Ai(2)-lethal poison played Swamp (168)
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Mana: Island (133) - {T}: Add {U}.
+Add To Stack: Ai(2)-lethal poison cast Vector Asp
+Resolve Stack: Vector Asp - Creature 1 / 1
+Mana: Island (177) - {T}: Add {U}.
+Mana: Island (109) - {T}: Add {U}.
+Add To Stack: Ai(2)-lethal poison cast Contagion Clasp
+Resolve Stack: Contagion Clasp
+Add To Stack: Ai(2)-lethal poison triggered Contagion Clasp targeting [Bilious Skulldweller (76)]
+Resolve Stack: When Contagion Clasp enters, put a -1/-1 counter on target creature. (Targeting: [[Bilious Skulldweller (76)]]) [Zone Changer: Contagion Clasp (117)]
+Zone Change: Bilious Skulldweller (76) was put into Graveyard from Battlefield.
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Turn: Turn 16 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Mana: Ash Barrens (65) - {T}: Add {C}.
+Mana: Forest (37) - {T}: Add {G}.
+Mana: Swamp (67) - {T}: Add {B}.
+Mana: Plains (58) - {T}: Add {W}.
+Combat: Ai(1)-All will be one assigned Necropede (54) and Atraxa, Praetors' Voice (100) to attack Ai(2)-lethal poison.
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Combat: Ai(2)-lethal poison didn't block Necropede (54).
+Ai(2)-lethal poison didn't block Atraxa, Praetors' Voice (100).
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Damage: Necropede (54) deals 1 combat damage to Ai(2)-lethal poison(as poison counters).
+Damage: Atraxa, Praetors' Voice (100) deals 4 combat damage to Ai(2)-lethal poison.
+Life: Life: Ai(1)-All will be one 40 > 44
+Life: Life: Ai(2)-lethal poison 36 > 32
+Damage: Ai(2)-lethal poison receives 1 poison counter from Ai(1)-All will be one
+Phase: Ai(1)-All will be one's End of Combat Step
+Phase: Ai(1)-All will be one's Main phase, postcombat
+Damage: Murmuring Bosk (19) deals 1 non-combat damage to Ai(1)-All will be one.
+Life: Life: Ai(1)-All will be one 44 > 43
+Mana: Murmuring Bosk (19) - {T}: Add {W} or {B}. Murmuring Bosk deals 1 damage to you. 
+Mana: Island (32) - {T}: Add {U}.
+Add To Stack: Ai(1)-All will be one cast Skrelv's Hive
+Resolve Stack: Skrelv's Hive
+Phase: Ai(1)-All will be one's End step
+Add To Stack: Ai(1)-All will be one triggered Atraxa, Praetors' Voice
+Damage: Ai(2)-lethal poison receives 1 poison counter from Ai(1)-All will be one
+Resolve Stack: At the beginning of your end step, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.) [Phase: Ai(1)-All will be one]
+Phase: Ai(1)-All will be one's Cleanup step
+Turn: Turn 17 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Land: Ai(2)-lethal poison played Terramorphic Expanse (130)
+Zone Change: Terramorphic Expanse (130) was put into Graveyard from Battlefield.
+Add To Stack: Ai(2)-lethal poison activated Terramorphic Expanse
+Resolve Stack: Terramorphic Expanse (130) - Ai(2)-lethal poison searches their library for a basic land card, puts it onto the battlefield tapped, then shuffles.
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Mana: Island (133) - {T}: Add {U}.
+Mana: Island (177) - {T}: Add {U}.
+Add To Stack: Ai(2)-lethal poison cast Thrummingbird
+Resolve Stack: Thrummingbird - Creature 1 / 1
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Turn: Turn 18 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Add To Stack: Ai(1)-All will be one triggered Skrelv's Hive
+Life: Life: Ai(1)-All will be one 43 > 42
+Resolve Stack: At the beginning of your upkeep, you lose 1 life and create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and "This creature can't block." [Phase: Ai(1)-All will be one]
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Mana: Ash Barrens (65) - {T}: Add {C}.
+Mana: Forest (37) - {T}: Add {G}.
+Mana: Swamp (67) - {T}: Add {B}.
+Mana: Plains (58) - {T}: Add {W}.
+Combat: Ai(1)-All will be one assigned Necropede (54) and Atraxa, Praetors' Voice (100) to attack Ai(2)-lethal poison.
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Combat: Ai(2)-lethal poison assigned Vector Asp (105) to block Necropede (54).
+Ai(2)-lethal poison didn't block Atraxa, Praetors' Voice (100).
+Mana: Swamp (171) - {T}: Add {B}.
+Add To Stack: Ai(2)-lethal poison activated Vector Asp
+Resolve Stack: Vector Asp (105) - Vector Asp (105) gains infect until end of turn.
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Damage: Necropede (54) deals 1 damage (As -1/-1 Counters) to Vector Asp (105).
+Damage: Atraxa, Praetors' Voice (100) deals 4 combat damage to Ai(2)-lethal poison.
+Life: Life: Ai(1)-All will be one 42 > 46
+Damage: Vector Asp (105) deals 1 damage (As -1/-1 Counters) to Necropede (54).
+Life: Life: Ai(2)-lethal poison 32 > 28
+Zone Change: Necropede (54) was put into Graveyard from Battlefield.
+Zone Change: Vector Asp (105) was put into Graveyard from Battlefield.
+Add To Stack: Ai(1)-All will be one triggered Necropede targeting [Thrummingbird (180)]
+Resolve Stack: When Necropede dies, you may put a -1/-1 counter on target creature. (Targeting: [[Thrummingbird (180)]]) [Zone Changer: Necropede (54)]
+Zone Change: Thrummingbird (180) was put into Graveyard from Battlefield.
+Phase: Ai(1)-All will be one's End of Combat Step
+Phase: Ai(1)-All will be one's Main phase, postcombat
+Mana: Island (32) - {T}: Add {U}.
+Mana: Murmuring Bosk (19) - {T}: Add {G}.
+Add To Stack: Ai(1)-All will be one cast Thrummingbird
+Resolve Stack: Thrummingbird - Creature 1 / 1
+Phase: Ai(1)-All will be one's End step
+Add To Stack: Ai(1)-All will be one triggered Atraxa, Praetors' Voice
+Damage: Ai(2)-lethal poison receives 1 poison counter from Ai(1)-All will be one
+Resolve Stack: At the beginning of your end step, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.) [Phase: Ai(1)-All will be one]
+Phase: Ai(1)-All will be one's Cleanup step
+Turn: Turn 19 (Ai(2)-lethal poison)
+Phase: Ai(2)-lethal poison's Untap step
+Phase: Ai(2)-lethal poison's Upkeep step
+Phase: Ai(2)-lethal poison's Draw step
+Phase: Ai(2)-lethal poison's Main phase, precombat
+Phase: Ai(2)-lethal poison's Beginning of Combat Step
+Phase: Ai(2)-lethal poison's Declare Attackers Step
+Phase: Ai(2)-lethal poison's Declare Blockers Step
+Phase: Ai(2)-lethal poison's First Strike Damage Step
+Phase: Ai(2)-lethal poison's Combat Damage Step
+Phase: Ai(2)-lethal poison's End of Combat Step
+Phase: Ai(2)-lethal poison's Main phase, postcombat
+Replacement Effect: The Dross Pits enters tapped.
+Land: Ai(2)-lethal poison played The Dross Pits (161)
+Mana: Swamp (171) - {T}: Add {B}.
+Mana: Island (133) - {T}: Add {U}.
+Mana: Island (177) - {T}: Add {U}.
+Mana: Island (109) - {T}: Add {U}.
+Mana: Island (175) - {T}: Add {U}.
+Mana: Island (110) - {T}: Add {U}.
+Mana: Swamp (156) - {T}: Add {B}.
+Mana: Swamp (159) - {T}: Add {B}.
+Mana: Swamp (168) - {T}: Add {B}.
+Mana: Tainted Isle (115) - {T}: Add {C}.
+Add To Stack: Ai(2)-lethal poison cast Etrata, the Silencer
+Resolve Stack: Etrata, the Silencer - Creature 3 / 5
+Phase: Ai(2)-lethal poison's End step
+Phase: Ai(2)-lethal poison's Cleanup step
+Turn: Turn 20 (Ai(1)-All will be one)
+Phase: Ai(1)-All will be one's Untap step
+Phase: Ai(1)-All will be one's Upkeep step
+Add To Stack: Ai(1)-All will be one triggered Skrelv's Hive
+Life: Life: Ai(1)-All will be one 46 > 45
+Resolve Stack: At the beginning of your upkeep, you lose 1 life and create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and "This creature can't block." [Phase: Ai(1)-All will be one]
+Phase: Ai(1)-All will be one's Draw step
+Phase: Ai(1)-All will be one's Main phase, precombat
+Phase: Ai(1)-All will be one's Beginning of Combat Step
+Phase: Ai(1)-All will be one's Declare Attackers Step
+Mana: Ash Barrens (65) - {T}: Add {C}.
+Mana: Forest (37) - {T}: Add {G}.
+Mana: Swamp (67) - {T}: Add {B}.
+Mana: Plains (58) - {T}: Add {W}.
+Combat: Ai(1)-All will be one assigned Atraxa, Praetors' Voice (100) and Thrummingbird (14) to attack Ai(2)-lethal poison.
+Phase: Ai(1)-All will be one's Declare Blockers Step
+Combat: Ai(2)-lethal poison didn't block Atraxa, Praetors' Voice (100).
+Ai(2)-lethal poison didn't block Thrummingbird (14).
+Phase: Ai(1)-All will be one's First Strike Damage Step
+Phase: Ai(1)-All will be one's Combat Damage Step
+Damage: Atraxa, Praetors' Voice (100) deals 4 combat damage to Ai(2)-lethal poison.
+Life: Life: Ai(1)-All will be one 45 > 49
+Damage: Thrummingbird (14) deals 1 combat damage to Ai(2)-lethal poison.
+Life: Life: Ai(2)-lethal poison 28 > 23
+Add To Stack: Ai(1)-All will be one triggered Thrummingbird
+Damage: Ai(2)-lethal poison receives 1 poison counter from Ai(1)-All will be one
+Resolve Stack: Whenever Thrummingbird deals combat damage to a player, proliferate. [Damage Source: Thrummingbird (14), Damaged: Ai(2)-lethal poison, Amount: 1]
+Player Control: Ai(1)-All will be one has restored control over themself
+Player Control: Ai(2)-lethal poison has restored control over themself
+Game Outcome: Match Duration 0m : 02s
+Game Outcome: Turn 10
+Game Outcome: Ai(1)-All will be one has won because all opponents have lost
+Game Outcome: Ai(2)-lethal poison has lost because of obtaining 10 poison counters
+Match Result: Ai(1)-All will be one: 2 Ai(2)-lethal poison: 0 
+
+Game Result: Game 2 ended in 2492 ms. Ai(1)-All will be one has won!
+

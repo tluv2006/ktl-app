@@ -230,3 +230,30 @@ button.link { background: none; border: 0; color: var(--gold); cursor: pointer; 
 .hcards { display: flex; gap: 6px; overflow-x: auto; padding-top: 6px; }
 .hcards .rthumb-sm { width: 66px; }
 .opening { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+
+/* Interaction, poison and rulings in replays */
+.etag.ctr { background: #1d2f5c; color: #a9c4ff; } .etag.exile { background: #3d3a52; color: #e6e0ff; } .etag.kill { background: #4a1f1f; color: #ff9d9d; }
+.etag.bounce { background: #1d3f4a; color: #9fe6f0; } .etag.psn { background: #22401f; color: #9df07a; } .etag.blk { background: #3a2f1a; color: #ffd08a; }
+.erow.hot { background: linear-gradient(90deg, rgba(244,195,77,.06), transparent 60%); }
+.erow.pickable, .rthumb.pickable { cursor: pointer; }
+.erow.pickable:hover { background: rgba(244,195,77,.08); }
+.atkr { display: inline-flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+.kwb { font: 700 9px Oxanium, sans-serif; font-style: normal; text-transform: uppercase; letter-spacing: .04em; padding: 1px 5px; border-radius: 5px; background: #2f2a52; color: #c7b8ff; }
+.kwb.unb { background: #5a4a14; color: #ffe08a; } .kwb.psn { background: #22401f; color: #9df07a; } .kwb.cmd { background: #5a2140; color: #ffb3d4; }
+.rkw { position: absolute; top: 2px; right: 2px; max-width: 92%; font: 700 7px Oxanium, sans-serif; text-transform: uppercase; background: rgba(47,42,82,.92); color: #d9d0ff; padding: 0 3px; border-radius: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pnums { display: flex; gap: 14px; align-items: center; }
+.plife.psn b { color: var(--green); } .plife.psn span { color: var(--green); }
+.cmdd { color: #ffb3d4 !important; }
+.rules-drawer { position: fixed; top: 64px; right: 12px; bottom: 12px; width: min(440px, calc(100vw - 24px)); z-index: 40; overflow: auto; background: linear-gradient(180deg, var(--panel), var(--bg2)); border: 1px solid var(--gold); border-radius: 16px; padding: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.7); }
+.rules-drawer h4 { margin: 14px 0 6px; }
+.rd-img { width: 220px; display: block; margin: 4px auto 10px; border-radius: 4.5%; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+.oracle { white-space: pre-wrap; font-size: 13px; background: #0f0c1f; border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.rd-terms { margin: 8px 0; }
+.ruletext { background: #0f0c1f; border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 10px; padding: 10px; margin: 6px 0; }
+.ruletext pre { white-space: pre-wrap; font: 12px/1.45 Inter, sans-serif; margin: 6px 0; max-height: 320px; overflow: auto; }
+.ruling { font-size: 13px; padding: 8px 0; border-bottom: 1px solid rgba(58,47,99,.45); }
+.ruling small { margin-bottom: 2px; }
+.rd-foot { margin-top: 14px; }
+.style-pick { display: grid; gap: 6px; margin: 8px 0; }
+.style-pick label { display: grid; grid-template-columns: 1fr 150px; gap: 8px; align-items: center; font-size: 13px; }
+.style-pick select { padding: 6px 8px; }

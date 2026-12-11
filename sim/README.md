@@ -52,20 +52,24 @@ cd ktl-app && git pull && cd sim && ./install.sh
 4. **Forge AI tab:**
    - **Open Forge** to play against the AI. Choose Commander, then pick your deck.
    - **Or start an AI-vs-AI run:** pick decks, choose a number of games, and press Start.
+   - **AI play style** per deck, from Forge's own AI profiles: Default, Cautious (avoids bad attacks), Reckless (attacks into trades), Experimental (newer logic, removes unblockable threats early), Hard and Hardest (hold up mana for instant-speed answers). Mixing styles makes for more interactive games. Forge enforces every rule either way.
 
 ## Game replays
 
 Every finished AI-vs-AI run has a **Watch replays** button. Each game opens in a replay viewer:
 - **Play and scrub:** play the game turn by turn (Space plays and pauses, ← → step), or jump straight to a big turn.
 - **Turn feed:** card images for land drops, spells, commander casts, abilities, triggers, ramp, attacks, damage, life changes, deaths and discards.
+- **Interaction:** counterspells (what was countered, and whose it was), removal of other players' permanents with the card that did it (exiled, destroyed, bounced, killed in combat), who blocked what, and poison counters with their source. Attacks show evasion as Forge saw it at that moment (flying, menace, trample, infect, toxic and so on), and mark attackers the defender could not block at all.
+- **Poison and commander damage:** each player's poison counters (out of 10) and commander damage taken (out of 21) at every turn, a poison chart, and plain loss reasons such as "10 poison counters" or "21 commander damage".
+- **Rulings:** click any card, in the feed, on a board or in a hand, for its Oracle text, every official ruling, and the rules text for the keywords on it. **Rules in this game** lists the rules that came up (poison, commander damage, counterspells, evasion and so on), and each opens the Comprehensive Rules text. These come from the [mtg-mcp](https://github.com/nathanmartins/mtg-mcp) server, set with `MTG_MCP_URL` (by default port 8089 on the same host). If it can't be reached, rulings come straight from Scryfall.
 - **Hands and board:** both players' hands and battlefields at the end of every turn, straight from Forge. Cards drawn that turn are marked. Tapped cards are turned sideways, creatures show power and toughness, and tokens, commanders and stolen cards are labeled. Each game also shows both opening hands.
 - **Charts:** life, mana made each turn (ramp), mana sources in play, and lands played.
 - **Stats per game:** kept hand and mulligans, lands, mana sources, most mana in a turn, first spell, spells, commander casts, triggers, attackers, combat and other damage, top damage sources, and the main trigger engines.
 - **Combos:** pulled from [Commander Spellbook](https://commanderspellbook.com) for each deck. A game shows each combo whose pieces were played, and the turn all of them had been played. Big turns list who exploded and with what.
-- **Run summary:** each deck's averages across the run, the cards cast most and how often they were cast in wins, the biggest damage sources, and the deck's combos plus the ones that are one card away.
+- **Run summary:** each deck's averages across the run (including counterspells, removal, blocks and poison per game, and how its wins came: damage, poison or commander damage), the cards cast most and how often they were cast in wins, the biggest damage sources, and the deck's combos plus the ones that are one card away.
 - **Readable log:** a cleaned-up log for each game, with phases dropped and names shortened, available to download as .txt.
 
-Hands and battlefields come from `forge-tap/src/KtlSim.java`, a small wrapper around Forge's simulator. It records every player's zones at each turn, plus every card drawn. Deck Lab compiles it once per Forge version (that's why the image has a JDK). If that compile ever fails, runs fall back to Forge's plain sim mode: replays then rebuild the board from the log and leave out hands. Runs made before this update have no hands.
+Hands and battlefields come from `forge-tap/src/KtlSim.java`, a small wrapper around Forge's simulator. It records every player's zones, poison counters and commander damage at each turn, every card drawn, and every declared attack with each attacker's evasion. Deck Lab compiles it once per Forge version (that's why the image has a JDK). If that compile ever fails, runs fall back to Forge's plain sim mode: replays then rebuild the board from the log and leave out hands. Runs made before this update have no hands.
 
 ## Notes
 

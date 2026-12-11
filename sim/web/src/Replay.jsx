@@ -1,21 +1,27 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from './api.js';
 
 const COLORS = ['#f4c34d', '#4ee6d0', '#ff5fa2', '#8fa8ff', '#61e48a', '#ff9b54'];
 const pct = x => Math.round(x * 100) + '%';
+// Clicking any card opens its Oracle text and official rulings.
+const PickCard = createContext(null);
+const HOW = { exiled: ['Exiled', 'exile'], destroyed: ['Destroyed', 'kill'], bounced: ['Bounced', 'bounce'], 'died in combat': ['Killed', 'kill'], 'killed by damage': ['Killed', 'kill'], died: ['Dies', 'kill'], 'put into library': ['Tucked', 'bounce'] };
 
 function useImages(images) {
   return name => (name && images && images[name]) || null;
 }
 
-function Thumb({ name, img, size = 'sm', glow, onHover, dim, label, tapped, pt, mark }) {
+function Thumb({ name, img, size = 'sm', glow, onHover, dim, label, tapped, pt, mark, kw }) {
   const c = img(name);
+  const pick = useContext(PickCard);
   return (
-    <div className={`rthumb rthumb-${size}${glow ? ' glow' : ''}${dim ? ' dim' : ''}${tapped ? ' tapped' : ''}`} onMouseEnter={() => onHover && onHover(name)} title={name + (tapped ? ' (tapped)' : '')}>
+    <div className={`rthumb rthumb-${size}${glow ? ' glow' : ''}${dim ? ' dim' : ''}${tapped ? ' tapped' : ''}${pick ? ' pickable' : ''}`} onMouseEnter={() => onHover && onHover(name)} onClick={pick ? ev => { ev.stopPropagation(); pick(name); } : undefined}
+      title={name + (tapped ? ' (tapped)' : '') + (kw && kw.length ? ` · ${kw.join(', ')}` : '') + (pick ? ' · click for rulings' : '')}>
       {c && c.img ? <img src={c.img} alt={name} loading="lazy" /> : <div className="rthumb-text">{name}</div>}
       {label && <span className="rlabel">{label}</span>}
       {pt && <span className="rpt">{pt}</span>}
       {mark && <span className="rmark">{mark}</span>}
+      {kw && kw.length > 0 && size !== 'xs' && <span className="rkw">{kw.map(k => k.replace("Can't be blocked", 'Unblockable')).join(' · ')}</span>}
     </div>
   );
 }
@@ -47,7 +53,9 @@ function LineChart({ series, at, title, max: forceMax, bars }) {
 }
 
 function EventRow({ e, players, img, onHover }) {
+  const pick = useContext(PickCard);
   const who = e.p >= 0 && players[e.p] ? players[e.p] : null;
+  const pname = i => (i >= 0 && players[i] ? <b style={{ color: COLORS[i % COLORS.length] }}>{players[i].name}</b> : null);
   const col = who ? COLORS[e.p % COLORS.length] : 'var(--muted)';
   const tag = (t, cls) => <span className={`etag ${cls || ''}`}>{t}</span>;
   let body;
@@ -57,8 +65,11 @@ function EventRow({ e, players, img, onHover }) {
     case 'activate': body = <>{tag('Ability', 'act')} activates <b>{e.card}</b></>; break;
     case 'trigger': body = <>{tag('Trigger', 'trig')} <b>{e.card}</b> triggers</>; break;
     case 'mana': body = <>{tag('Ramp', 'mana')} <b>{e.card}</b> adds {e.n} mana</>; break;
-    case 'attack': body = <>{tag('Attack', 'atk')} {e.cards.join(', ')} → <b>{e.target}</b></>; break;
-    case 'block': body = <>{tag('Block', 'atk')} {e.text}</>; break;
+    case 'attack': body = <>{tag('Attack', 'atk')} {e.cards.map((c, k) => <span key={c + k} className="atkr">{k > 0 ? ', ' : ''}{c}{(e.commanders || []).includes(c) && <i className="kwb cmd">cmdr</i>}{(e.unblockable || []).includes(c) && <i className="kwb unb">can't be blocked</i>}{((e.kw || {})[c] || []).filter(k => k !== "Can't be blocked").map(k => <i key={k} className={`kwb${/infect|toxic|poison/i.test(k) ? ' psn' : ''}`}>{k}</i>)}</span>)} → <b>{e.target}</b></>; break;
+    case 'block': body = e.cards ? <>{tag('Block', 'blk')} <b>{e.cards.join(', ')}</b> blocks <b>{e.target}</b></> : <>{tag('Block', 'blk')} {e.text}</>; break;
+    case 'counter': body = <>{tag('Countered', 'ctr')}<Thumb name={e.card} img={img} size="xs" onHover={onHover} /> <b>{e.card}</b> counters {pname(e.victim)}{e.victim >= 0 ? "'s " : ''}<b>{e.target}</b></>; break;
+    case 'removal': { const [lbl, cls] = HOW[e.how] || ['Removed', 'kill']; body = <>{tag(lbl, cls)} {pname(e.victim)}'s <b>{e.card}</b>{e.token ? ' (token)' : ''} {e.how === 'died in combat' ? 'died fighting' : e.how === 'died' ? 'died to' : 'by'} {e.by ? <b>{e.by}</b> : 'an effect'}</>; break; }
+    case 'poison': body = <>{tag('Poison', 'psn')} {pname(e.target)} gets <b className="num">{e.n}</b> poison <span className="muted">({e.total}/10)</span>{e.card ? <> from <b>{e.card}</b></> : e.combat ? ' in combat' : ''}</>; break;
     case 'damage': body = <>{tag(e.self ? 'Self' : e.combat ? 'Combat' : 'Damage', 'dmg')} <b>{e.card}</b> deals <b className="num">{e.n}</b> to {e.target}</>; break;
     case 'life': body = <>{tag('Life', e.to < e.from ? 'down' : 'up')} {e.from} → <b className="num">{e.to}</b></>; break;
     case 'leaves': body = <>{tag(e.to === 'Graveyard' ? 'Dies' : e.to, 'leaves')} {e.card}</>; break;
@@ -66,7 +77,54 @@ function EventRow({ e, players, img, onHover }) {
     case 'note': body = <>{tag('Effect', 'note')} <span className="muted">{e.text}</span></>; break;
     default: return null;
   }
-  return <div className="erow" onMouseEnter={() => e.card && onHover(e.card)}><span className="who" style={{ color: col }}>{who ? who.name : ''}</span><span className="what">{body}</span></div>;
+  const focus = e.type === 'removal' || e.type === 'counter' ? (e.by || e.card) : e.card || (e.cards && e.cards[0]);
+  return <div className={`erow${pick && focus ? ' pickable' : ''}${['counter', 'removal', 'poison', 'block'].includes(e.type) ? ' hot' : ''}`} onMouseEnter={() => focus && onHover(focus)} onClick={() => pick && focus && pick(focus)}><span className="who" style={{ color: col }}>{who ? who.name : ''}</span><span className="what">{body}</span></div>;
+}
+
+const rulesCache = {};
+const getRules = url => (rulesCache[url] ||= api.get(url).catch(e => { delete rulesCache[url]; throw e; }));
+
+function RuleText({ term }) {
+  const [r, setR] = useState(null);
+  const [err, setErr] = useState('');
+  useEffect(() => { setR(null); setErr(''); getRules(`/api/rules/term?term=${encodeURIComponent(term)}`).then(setR).catch(e => setErr(e.message)); }, [term]);
+  if (err) return <p className="err tiny">{err}</p>;
+  if (!r) return <p className="muted tiny">Looking up the rule…</p>;
+  return <div className="ruletext">{r.glossary && <p className="tiny">{r.glossary}</p>}{r.text ? <pre>{r.text}</pre> : !r.glossary && <p className="muted tiny">No rule text found for this term.</p>}{r.rule && <small>Comprehensive Rules {r.rule}</small>}</div>;
+}
+
+// Side drawer: the card's Oracle text, the rules terms on it, and every official ruling (from the mtg-mcp server).
+function RulesDrawer({ focus, img, onClose }) {
+  const [c, setC] = useState(null);
+  const [err, setErr] = useState('');
+  const [term, setTerm] = useState(focus.term || null);
+  useEffect(() => {
+    setC(null); setErr(''); setTerm(focus.term || null);
+    if (focus.card) getRules(`/api/rules/card?name=${encodeURIComponent(focus.card)}`).then(setC).catch(e => setErr(e.message));
+  }, [focus]);
+  const pic = focus.card && img(focus.card);
+  return (
+    <aside className="rules-drawer" onClick={e => e.stopPropagation()}>
+      <div className="deck-head"><h3>{focus.card || focus.term}</h3><button className="btn" onClick={onClose} title="Close (Esc)">✕</button></div>
+      {focus.card && <>
+        {pic && pic.img && <img className="rd-img" src={pic.img} alt={focus.card} />}
+        {err && <p className="err tiny">{err}</p>}
+        {!c && !err && <p className="muted tiny">Looking up rulings…</p>}
+        {c && <>
+          {c.type && <p className="muted tiny">{c.type}</p>}
+          {c.oracle && <p className="oracle">{c.oracle}</p>}
+          {c.terms.length > 0 && <div className="chips rd-terms">{c.terms.map(t => <button key={t} className={term === t ? 'on' : ''} onClick={() => setTerm(term === t ? null : t)}>{t}</button>)}</div>}
+          {term && <RuleText term={term} />}
+          <h4>Official rulings ({c.rulings.length})</h4>
+          {c.rulings.length ? c.rulings.map((r, k) => <div key={k} className="ruling"><small>{r.date} · {r.source === 'wotc' ? 'Wizards of the Coast' : r.source}</small>{r.text}</div>) : <p className="muted tiny">No official rulings for this card.</p>}
+          {c.note && <p className="warn tiny">{c.note}</p>}
+          {c.error && <p className="err tiny">Rulings could not be loaded: {c.error}</p>}
+        </>}
+      </>}
+      {!focus.card && term && <RuleText term={term} />}
+      <p className="muted tiny rd-foot">Forge applies all of these rules during the game. Rules text and rulings come from the mtg-mcp server on the homelab.</p>
+    </aside>
+  );
 }
 
 function RunSummary({ run, img, onHover }) {
@@ -83,13 +141,18 @@ function RunSummary({ run, img, onHover }) {
     ['Commander casts per game', d => d.commanderCasts],
     ['Spells per game', d => d.spells],
     ['Damage to opponents per game', d => d.damageToPlayers],
+    ['Counterspells per game', d => d.counters],
+    ['Removal per game (opponents\' permanents)', d => d.removal],
+    ['Blocks per game', d => d.blocks],
+    ['Poison given per game', d => d.poisonGiven],
+    ['Won by', d => d.winsBy && Object.keys(d.winsBy).length ? Object.entries(d.winsBy).map(([k, n]) => `${k} ${n}`).join(', ') : null],
     ['Combos assembled', d => d.combosAssembled]
   ];
   return (
     <div className="panel">
       <div className="deck-head"><h3>Run summary · {s.games} games</h3><button className="btn" onClick={() => setOpen(!open)}>{open ? 'Hide' : 'Show'}</button></div>
       {open && <>
-        <table className="tbl cmp"><thead><tr><th></th>{run.decks.map((d, i) => <th key={i} style={{ color: COLORS[i] }}>{d.name}<small>{d.commander}</small></th>)}</tr></thead>
+        <table className="tbl cmp"><thead><tr><th></th>{run.decks.map((d, i) => <th key={i} style={{ color: COLORS[i] }}>{d.name}<small>{d.commander}</small>{d.profile && <small>AI: {d.profile}</small>}</th>)}</tr></thead>
           <tbody>{rows.map(([l, f]) => <tr key={l}><td>{l}</td>{s.decks.map((d, i) => <td key={i}><b>{f(d) ?? '–'}</b></td>)}</tr>)}</tbody></table>
         <div className="two">
           {s.decks.map((d, i) => (
@@ -106,6 +169,7 @@ function RunSummary({ run, img, onHover }) {
           ))}
         </div>
         {run.comboError && <p className="warn tiny">Commander Spellbook couldn't be reached: {run.comboError}</p>}
+        {run.profileNote && <p className="warn tiny">{run.profileNote}</p>}
       </>}
     </div>
   );
@@ -120,6 +184,7 @@ export default function Replay({ runId, gameNo, go }) {
   const [speed, setSpeed] = useState(1600);
   const [hover, setHover] = useState(null);
   const [showLog, setShowLog] = useState(false);
+  const [focus, setFocus] = useState(null); // { card } or { term } shown in the rulings drawer
   const [exp, setExp] = useState(null); // { progress } while rendering, { error } if it failed
   const timer = useRef(null);
   const expAbort = useRef(null);
@@ -136,7 +201,7 @@ export default function Replay({ runId, gameNo, go }) {
     return () => clearTimeout(timer.current);
   }, [playing, at, g, speed]);
   useEffect(() => {
-    const k = e => { if (!g || /input|textarea/i.test(e.target.tagName)) return; if (e.key === 'ArrowRight') setAt(a => Math.min(g.turns.length - 1, a + 1)); if (e.key === 'ArrowLeft') setAt(a => Math.max(0, a - 1)); if (e.key === ' ') { e.preventDefault(); setPlaying(p => !p); } };
+    const k = e => { if (e.key === 'Escape') setFocus(null); if (!g || /input|textarea/i.test(e.target.tagName)) return; if (e.key === 'ArrowRight') setAt(a => Math.min(g.turns.length - 1, a + 1)); if (e.key === 'ArrowLeft') setAt(a => Math.max(0, a - 1)); if (e.key === ' ') { e.preventDefault(); setPlaying(p => !p); } };
     addEventListener('keydown', k); return () => removeEventListener('keydown', k);
   }, [g]);
 
@@ -151,6 +216,14 @@ export default function Replay({ runId, gameNo, go }) {
   const manaSeries = players.map((p, i) => ({ name: p.name, color: COLORS[i], values: p.byTurn.mana }));
   const srcSeries = players.map((p, i) => ({ name: p.name, color: COLORS[i], values: p.byTurn.sources }));
   const landSeries = players.map((p, i) => ({ name: p.name, color: COLORS[i], values: p.byTurn.lands }));
+  const anyPoison = players.some(p => (p.byTurn.poison || []).some(Boolean));
+  const poisonSeries = players.map((p, i) => ({ name: p.name, color: COLORS[i], values: p.byTurn.poison || [] }));
+  const poisonAt = i => (turn.zones && turn.zones[i] && turn.zones[i].poison != null ? turn.zones[i].poison : (players[i].byTurn.poison || [])[at] || 0);
+  // Commander damage taken so far, biggest single commander first.
+  const cmdAt = i => { const list = (turn.cmd ? turn.cmd[i] : (players[i].byTurn.cmd || [])[at]) || []; return [...list].sort((a, b) => b.n - a.n); };
+  const pickCard = name => name && setFocus({ card: name });
+  const ev = g.turns.flatMap(t => t.events);
+  const interaction = ev.filter(e => ['counter', 'removal', 'poison', 'block'].includes(e.type)).length;
   const isNew = (pi, card) => !prevBoard || !prevBoard[pi].some(x => (card.id ? x.id === card.id : x.name === card.name && !x.id));
   const big = g.bigTurns.filter(b => b.turn === turn.n).sort((a, b) => b.damage - a.damage)[0];
   const combosNow = (g.combos || []).filter(c => c.assembledTurn === turn.n);
@@ -179,6 +252,7 @@ export default function Replay({ runId, gameNo, go }) {
   const downloadLog = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([g.log], { type: 'text/plain' })); a.download = `forge-game-${gameNo}.txt`; a.click(); };
 
   return (
+    <PickCard.Provider value={pickCard}>
     <div className="replay">
       <div className="topbar">
         <button className="btn" onClick={() => go('forge')}>← Forge AI</button>
@@ -189,8 +263,12 @@ export default function Replay({ runId, gameNo, go }) {
       <div className="pstrip">
         {players.map((p, i) => (
           <div key={i} className={`pcard${p.won ? ' won' : ''}`} style={{ borderColor: COLORS[i], backgroundImage: run.decks[i] && run.decks[i].art ? `linear-gradient(90deg, rgba(11,9,21,.96) 40%, rgba(11,9,21,.55)), url(${run.decks[i].art.replace('/normal/', '/art_crop/')})` : undefined }}>
-            <div><b style={{ color: COLORS[i] }}>{p.name}</b><small>{p.commander}</small><small>{p.won ? 'Won' : `Out on round ${p.eliminated ? p.eliminated.round : '?'}${p.lostReason ? ` · ${p.lostReason}` : ''}`} · kept {p.keptHand}{p.mulligans ? ` (${p.mulligans} mulligan${p.mulligans > 1 ? 's' : ''})` : ''}</small></div>
-            <div className="plife"><span>Life</span><b>{turn.life[i]}</b></div>
+            <div><b style={{ color: COLORS[i] }}>{p.name}</b><small>{p.commander}</small><small>{p.won ? 'Won' : `Out on round ${p.eliminated ? p.eliminated.round : '?'}${p.lostReason ? ` · ${p.lostReason}` : ''}`} · kept {p.keptHand}{p.mulligans ? ` (${p.mulligans} mulligan${p.mulligans > 1 ? 's' : ''})` : ''}{p.profile ? ` · AI: ${p.profile}` : ''}</small>
+              {cmdAt(i).length > 0 && <small className="cmdd" title="Commander damage taken. 21 from one commander loses the game.">Commander damage: {cmdAt(i).map(d => `${d.from.split(',')[0]} ${d.n}/21`).join(' · ')}</small>}</div>
+            <div className="pnums">
+              {poisonAt(i) > 0 && <div className="plife psn" title="Poison counters. 10 loses the game."><span>Poison</span><b>{poisonAt(i)}</b></div>}
+              <div className="plife"><span>Life</span><b>{turn.life[i]}</b></div>
+            </div>
           </div>
         ))}
       </div>
@@ -221,7 +299,7 @@ export default function Replay({ runId, gameNo, go }) {
             const drew = turn.draws ? turn.draws[i] || [] : [];
             const z = turn.zones && turn.zones[i];
             const thumb = (x, k, size) => <Thumb key={(x.id || x.name) + k} name={x.name} img={runImg} size={size} glow={isNew(i, x)} onHover={setHover} tapped={x.tapped}
-              label={x.token ? 'token' : x.commander ? 'cmdr' : null} pt={x.creature && x.p != null ? `${x.p}/${x.t}` : null} mark={x.stolenFrom ? 'stolen' : null} />;
+              label={x.token ? 'token' : x.commander ? 'cmdr' : null} pt={x.creature && x.p != null ? `${x.p}/${x.t}` : null} mark={x.stolenFrom ? 'stolen' : null} kw={x.kw} />;
             return (
               <div key={i} className="panel board-p" style={{ borderColor: COLORS[i] }}>
                 <h4 style={{ color: COLORS[i] }}>{p.name}'s battlefield <span className="muted">· {other.length} permanents · {lands.length} lands{z ? ` · library ${z.library} · graveyard ${z.graveyard}${z.exile ? ` · exile ${z.exile}` : ''}` : ''}</span></h4>
@@ -239,7 +317,7 @@ export default function Replay({ runId, gameNo, go }) {
             : <p className="muted tiny">This run was made before hand tracking, so the board is rebuilt from the game log and hands aren't shown. Start a new run to see both hands.</p>}
         </div>
         <div className="side-prev">
-          {hoverCard && hoverCard.img ? <img src={hoverCard.img} alt={hover} /> : <div className="preview-empty">Hover any card to see it large. Space plays and pauses, ← → step through turns.</div>}
+          {hoverCard && hoverCard.img ? <img src={hoverCard.img} alt={hover} onClick={() => pickCard(hover)} style={{ cursor: 'pointer' }} /> : <div className="preview-empty">Hover any card to see it large, click it for its rulings. Space plays and pauses, ← → step through turns.</div>}
         </div>
       </div>
 
@@ -248,7 +326,14 @@ export default function Replay({ runId, gameNo, go }) {
         <LineChart title="Mana spent or made each turn (ramp)" series={manaSeries} at={at} bars />
         <LineChart title="Mana sources in play (lands, rocks, dorks)" series={srcSeries} at={at} />
         <LineChart title="Lands played" series={landSeries} at={at} />
+        {anyPoison && <LineChart title="Poison counters (10 loses)" series={poisonSeries} at={at} max={10} />}
       </div>
+
+      {(g.terms || []).length > 0 && <div className="panel">
+        <h3>Rules in this game</h3>
+        <p className="muted tiny">Forge enforced these as the game played out. Click one to read the rule; click any card for its rulings. This game had {interaction} interactions: counterspells, removal, blocks and poison.</p>
+        <div className="chips">{g.terms.map(t => <button key={t} onClick={() => setFocus({ term: t })}>{t}</button>)}</div>
+      </div>}
 
       <div className="two">
         <div className="panel">
@@ -256,7 +341,10 @@ export default function Replay({ runId, gameNo, go }) {
           {g.openingHands && <div className="opening">{players.map((p, i) => <div key={i}><div className="tiny" style={{ color: COLORS[i] }}><b>{p.name}</b> opening hand ({p.keptHand}{p.mulligans ? `, ${p.mulligans} mulligan${p.mulligans > 1 ? 's' : ''}` : ''})</div>
             <div className="row">{(g.openingHands[i] || []).map((c, k) => <Thumb key={c + k} name={c} img={runImg} size="xs" onHover={setHover} />)}</div></div>)}</div>}
           <table className="tbl cmp"><thead><tr><th></th>{players.map((p, i) => <th key={i} style={{ color: COLORS[i] }}>{p.name}</th>)}</tr></thead><tbody>
-            {[['Result', p => p.won ? 'Won' : 'Lost'], ['Kept hand', p => `${p.keptHand}${p.mulligans ? ` (${p.mulligans} mull.)` : ''}`], ['Lands played', p => p.landsPlayed], ['Mana sources used', p => p.manaSources], ['Most mana in a turn', p => p.maxMana], ['First spell (round)', p => p.firstSpellRound ?? '–'], ['Spells cast', p => p.spells], ['Commander casts', p => p.commanderCasts], ['Abilities activated', p => p.activations], ['Triggers', p => p.triggers], ['Attackers sent', p => p.attacks], ['Combat damage', p => p.damage.combat], ['Other damage', p => p.damage.noncombat], ['Cards discarded', p => p.discards], ['Final life', p => p.life]]
+            {[['Result', p => p.won ? 'Won' : 'Lost'], ['Kept hand', p => `${p.keptHand}${p.mulligans ? ` (${p.mulligans} mull.)` : ''}`], ['Lands played', p => p.landsPlayed], ['Mana sources used', p => p.manaSources], ['Most mana in a turn', p => p.maxMana], ['First spell (round)', p => p.firstSpellRound ?? '–'], ['Spells cast', p => p.spells], ['Commander casts', p => p.commanderCasts], ['Abilities activated', p => p.activations], ['Triggers', p => p.triggers], ['Attackers sent', p => p.attacks], ['Blocks', p => p.blocks ?? '–'], ['Combat damage', p => p.damage.combat], ['Other damage', p => p.damage.noncombat],
+              ['Spells they countered', p => p.countered ?? '–'], ['Their spells countered', p => p.gotCountered ?? '–'], ["Opponents' permanents removed", p => p.removed ?? '–'], ['Permanents lost to opponents', p => p.lostPermanents ?? '–'],
+              ['Poison given', p => p.poisonGiven ?? '–'], ['Poison at the end', p => p.poison ?? '–'], ['Commander damage taken', p => (p.cmdTaken || []).length ? p.cmdTaken.map(d => `${d.from.split(',')[0]} ${d.n}`).join(', ') : '–'],
+              ['Cards discarded', p => p.discards], ['Final life', p => p.life], ['AI play style', p => p.profile || 'Default']]
               .map(([l, f]) => <tr key={l}><td>{l}</td>{players.map((p, i) => <td key={i}><b>{f(p)}</b></td>)}</tr>)}
           </tbody></table>
           {players.map((p, i) => p.topDamage.length > 0 && <p key={i} className="tiny"><b style={{ color: COLORS[i] }}>{p.name}</b> damage: {p.topDamage.map(d => `${d.card} ${d.n}`).join(' · ')}</p>)}
@@ -282,6 +370,8 @@ export default function Replay({ runId, gameNo, go }) {
         <div className="deck-head"><h3>Game {gameNo} log</h3><div className="row"><button className="btn" onClick={() => setShowLog(!showLog)}>{showLog ? 'Hide' : 'Show'} log</button><button className="btn" onClick={downloadLog}>Download .txt</button></div></div>
         {showLog && <pre className="logbox">{g.log}</pre>}
       </div>
+      {focus && <RulesDrawer focus={focus} img={runImg} onClose={() => setFocus(null)} />}
     </div>
+    </PickCard.Provider>
   );
 }

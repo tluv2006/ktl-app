@@ -23,6 +23,10 @@ services:
       FORGE_GUI_URL: ${FORGE_GUI_URL:-}
       KTL_API: ${KTL_API:-https://07e6qhx5ld.execute-api.us-east-1.amazonaws.com}
       JAVA_TOOL_OPTIONS: ${SIM_JAVA_OPTS:--Xmx4g}
+      # Card rulings and rules text for replays: the mtg-mcp server (github.com/nathanmartins/mtg-mcp), by default on this same host.
+      MTG_MCP_URL: ${MTG_MCP_URL:-http://host.docker.internal:8089/mcp}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - forge-app:/forge
       - forge-user:/home/node/.forge

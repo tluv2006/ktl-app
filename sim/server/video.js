@@ -6,7 +6,7 @@ const crypto = require('crypto');
 const { spawn } = require('child_process');
 const { createCanvas, loadImage, GlobalFonts } = require('@napi-rs/canvas');
 
-const RENDER_VERSION = 2; // bump when the look changes so cached videos are redrawn
+const RENDER_VERSION = 3; // bump when the look changes so cached videos are redrawn
 const W = 1920, H = 1080, FPS = 30;
 const SPEEDS = [800, 1600, 2600]; // ms per turn: Fast, Normal, Slow (same as the replay page)
 const COLORS = ['#f4c34d', '#4ee6d0', '#ff5fa2', '#8fa8ff', '#61e48a', '#ff9b54'];
@@ -26,15 +26,20 @@ const F = {
   body: s => font('Inter', 500, s), semi: s => font('Inter', 600, s), bold: s => font('Inter', 700, s)
 };
 
-function eventText(e) {
+const HOW = { exiled: 'Exiled', destroyed: 'Destroyed', bounced: 'Bounced', 'died in combat': 'Killed', 'killed by damage': 'Killed', died: 'Dies', 'put into library': 'Tucked' };
+function eventText(e, players) {
+  const nm = i => (players && players[i] ? players[i].name : '');
   switch (e.type) {
+    case 'counter': return ['Countered', `${e.card} counters ${e.target}`];
+    case 'removal': return [HOW[e.how] || 'Removed', `${nm(e.victim)}'s ${e.card}${e.by ? ` (${e.by})` : ''}`];
+    case 'poison': return ['Poison', `${nm(e.target)} +${e.n} poison (${e.total}/10)${e.card ? ` from ${e.card}` : e.combat ? ' in combat' : ''}`];
     case 'land': return ['Land', `plays ${e.card}`];
     case 'cast': return [e.commander ? 'Commander' : 'Cast', `casts ${e.card}`];
     case 'activate': return ['Ability', `activates ${e.card}`];
     case 'trigger': return ['Trigger', `${e.card} triggers`];
     case 'mana': return ['Ramp', `${e.card} adds ${e.n} mana`];
-    case 'attack': return ['Attack', `${e.cards.join(', ')} → ${e.target}`];
-    case 'block': return ['Block', e.text];
+    case 'attack': return ['Attack', `${e.cards.join(', ')} → ${e.target}${(e.unblockable || []).length ? " (can't be blocked)" : ''}`];
+    case 'block': return ['Block', e.cards ? `${e.cards.join(', ')} blocks ${e.target}` : e.text];
     case 'damage': return [e.self ? 'Self' : e.combat ? 'Combat' : 'Damage', `${e.card} deals ${e.n} to ${e.target}`];
     case 'life': return ['Life', `${e.from} → ${e.to}`];
     case 'leaves': return [e.to === 'Graveyard' ? 'Dies' : e.to, e.card];
@@ -107,7 +112,7 @@ const FEED = { x: 1290, y: 116, h: 600 };
 function feedLines(game, at) {
   const t = game.turns[at];
   const combos = (game.combos || []).filter(c => c.assembledTurn === t.n);
-  const lines = t.events.map(e => [e, eventText(e)]).filter(x => x[1]);
+  const lines = t.events.map(e => [e, eventText(e, game.players)]).filter(x => x[1]);
   const top = FEED.y + 78 + combos.length * 30;
   const room = Math.max(1, Math.floor((FEED.y + FEED.h - 20 - top) / 30));
   return { combos, lines, top, room, visible: Math.min(lines.length, room) };
@@ -139,6 +144,8 @@ function drawTurn(ctx, game, title, gameNo, imgs, at, shown) {
     ctx.textAlign = 'right';
     ctx.fillStyle = C.muted; ctx.font = F.label(16); ctx.fillText('LIFE', bx + bw - 110, y + 46);
     ctx.fillStyle = out ? C.red : C.text; ctx.font = F.label(52); ctx.fillText(String(t.life[i] ?? ''), bx + bw - 20, y + 58);
+    const poison = t.zones && t.zones[i] && t.zones[i].poison != null ? t.zones[i].poison : (p.byTurn.poison || [])[at];
+    if (poison) { ctx.fillStyle = C.green; ctx.font = F.label(16); ctx.fillText('POISON', bx + bw - 190, y + 30); ctx.font = F.label(32); ctx.fillText(`${poison}/10`, bx + bw - 190, y + 62); }
     ctx.textAlign = 'left';
     const lands = board.filter(x => x.land), other = board.filter(x => !x.land);
     const glowOf = c => (isNew(c) ? col : null);

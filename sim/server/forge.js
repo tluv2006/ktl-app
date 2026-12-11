@@ -22,8 +22,10 @@ class Forge {
   jar() { try { const f = fs.readdirSync(this.forgeDir).find(n => /^forge-gui-desktop-.*-jar-with-dependencies\.jar$/.test(n)); return f ? path.join(this.forgeDir, f) : ''; } catch { return ''; } }
   status() {
     const installed = fs.existsSync(this.cmd());
-    return { installed, version: this.version(), running: this.running ? this.running.id : null, queued: this.queue.length, hands: !!(this.tapState && this.tapState.ok), tapError: this.tapState && this.tapState.error || '' };
+    return { installed, version: this.version(), running: this.running ? this.running.id : null, queued: this.queue.length, hands: !!(this.tapState && this.tapState.ok), tapError: this.tapState && this.tapState.error || '', profiles: this.profiles() };
   }
+  // Forge's AI play styles (res/ai/*.ai): Default, Cautious, Reckless, Experimental, Hard, Hardest in Forge 2.0.
+  profiles() { try { return fs.readdirSync(path.join(this.forgeDir, 'res', 'ai')).filter(f => f.endsWith('.ai')).map(f => f.slice(0, -3)).sort((a, b) => (a === 'Default' ? -1 : b === 'Default' ? 1 : a.localeCompare(b))); } catch { return []; } }
   // KtlSim.java wraps Forge's simulator and records every hand and battlefield each turn.
   // It's compiled once per Forge version; if that fails, runs fall back to Forge's plain sim mode (no hands).
   ensureTap() {
@@ -53,9 +55,11 @@ class Forge {
   get(id) { return this.jobs.get(id) || null; }
   log(id) { const f = path.join(this.jobsDir, id + '.log'); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : ''; }
 
-  start({ decks, games, timeout, cardInfo }) {
+  start({ decks, games, timeout, cardInfo, profiles = [] }) {
     if (!this.status().installed) throw new Error('Forge is not installed yet. Run the forge-fetch service (see the install guide).');
     if (decks.length < 2 || decks.length > 6) throw new Error('Pick 2 to 6 decks.');
+    const known = this.profiles();
+    const styles = decks.map((d, i) => { const p = String(profiles[i] || '').trim(); if (p && known.length && !known.includes(p)) throw new Error(`Unknown AI play style "${p}".`); return p; });
     const id = new Date().toISOString().replace(/[:.]/g, '-') + '-' + Math.random().toString(36).slice(2, 6);
     const dir = path.join(this.jobsDir, id);
     fs.mkdirSync(dir, { recursive: true });
@@ -66,7 +70,7 @@ class Forge {
     });
     const job = {
       id, status: 'queued', created: new Date().toISOString(), games: Math.max(1, Math.min(200, games | 0 || 10)), timeout: Math.max(60, Math.min(3600, timeout | 0 || 600)),
-      decks: decks.map((d, i) => ({ id: d.id, name: d.name, file: files[i], commander: d.commanders.map(c => c.name).join(' + ') })), results: [], summary: null, error: null
+      decks: decks.map((d, i) => ({ id: d.id, name: d.name, file: files[i], commander: d.commanders.map(c => c.name).join(' + '), profile: styles[i] })), results: [], summary: null, error: null
     };
     this.jobs.set(id, job);
     this.save(job);
@@ -96,6 +100,9 @@ class Forge {
     const cmd = this.cmd();
     const tap = this.ensureTap();
     job.hands = !!tap;
+    // Play styles need the KTL wrapper; Forge's plain sim mode always uses its default AI.
+    if (tap && job.decks.some(d => d.profile)) args.push('-p', job.decks.map(d => d.profile || '').join(','));
+    else if (job.decks.some(d => d.profile)) job.profileNote = 'AI play styles need the KTL Forge wrapper, which could not be built, so every deck used Forge\'s default AI.';
     const env = { ...process.env, HOME: path.dirname(this.userDir) };
     const proc = tap
       ? spawn('java', [`-Xmx${process.env.SIM_JAVA_XMX || '4096m'}`, '-Dio.netty.tryReflectionSetAccessible=true', '-Dfile.encoding=UTF-8', '-Djava.awt.headless=true', '-cp', `${tap.jar}${path.delimiter}${tap.dir}`, 'KtlSim', ...args], { cwd: this.forgeDir, env })

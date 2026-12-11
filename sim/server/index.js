@@ -8,6 +8,7 @@ const { Forge } = require('./forge');
 const { Combos } = require('./combos');
 const { Games } = require('./games');
 const { Videos } = require('./video');
+const { Rules } = require('./rules');
 
 const DATA = process.env.DATA_DIR || path.join(__dirname, 'data');
 const KTL_API = process.env.KTL_API || 'https://07e6qhx5ld.execute-api.us-east-1.amazonaws.com';
@@ -21,6 +22,7 @@ const forge = new Forge({ forgeDir: process.env.FORGE_DIR || '/forge', userDir: 
 const combos = new Combos(path.join(DATA, 'combos'));
 const games = new Games({ forge, store, cards, combos });
 const videos = new Videos({ games, dataDir: DATA });
+const rules = new Rules({ url: process.env.MTG_MCP_URL || '', cards, dataDir: DATA });
 
 const app = express();
 app.use(express.json({ limit: '2mb' }));
@@ -122,12 +124,12 @@ app.post('/api/forge/export/:id', wrap(async (req, res) => {
   res.json({ file: forge.exportDeck(deck, info) });
 }));
 app.post('/api/forge/sims', wrap(async (req, res) => {
-  const { decks = [], games, timeout } = req.body || {};
+  const { decks = [], games, timeout, profiles = [] } = req.body || {};
   const list = decks.map(id => store.get(id));
   if (list.some(d => !d)) throw bad('One of those decks no longer exists.');
   const info = {};
   for (const d of list) Object.assign(info, (await withCards(d)).info);
-  try { res.json(forge.start({ decks: list, games, timeout, cardInfo: info })); }
+  try { res.json(forge.start({ decks: list, games, timeout, cardInfo: info, profiles: Array.isArray(profiles) ? profiles : [] })); }
   catch (e) { throw bad(e.message); }
 }));
 app.get('/api/forge/sims', (req, res) => res.json(forge.list()));
@@ -162,6 +164,19 @@ app.get('/api/forge/sims/:id/games/:n/video.mp4', (req, res) => {
   if (videos.state(id, n, s).status !== 'done') return res.status(404).json({ error: 'Not rendered yet' });
   res.download(videos.file(videos.key(id, n, s)), `forge-game-${n}.mp4`);
 });
+// Card rulings and rules text (mtg-mcp on the homelab, Scryfall as the fallback for rulings).
+app.get('/api/rules/status', wrap(async (req, res) => res.json(await rules.status())));
+app.get('/api/rules/card', wrap(async (req, res) => {
+  const name = String(req.query.name || '').trim().slice(0, 150);
+  if (!name) throw bad('Which card?');
+  res.json(await rules.card(name));
+}));
+app.get('/api/rules/term', wrap(async (req, res) => {
+  const term = String(req.query.term || '').trim().slice(0, 60);
+  if (!term) throw bad('Which rule?');
+  try { res.json(await rules.term(term)); }
+  catch (e) { res.status(502).json({ error: `The rules server could not be reached: ${e.message}` }); }
+}));
 app.get('/api/decks/:id/combos', wrap(async (req, res) => {
   const deck = store.get(req.params.id);
   if (!deck) return res.status(404).json({ error: 'No such deck' });
@@ -171,8 +186,10 @@ app.post('/api/forge/sims/:id/stop', (req, res) => { const j = forge.stop(req.pa
 
 const web = process.env.WEB_DIR || path.join(__dirname, '..', 'web', 'dist');
 if (fs.existsSync(web)) {
-  app.use(express.static(web));
-  app.get(/^\/(?!api\/).*/, (req, res) => res.sendFile(path.join(web, 'index.html')));
+  // index.html must be re-checked on every visit so an update shows up right away; the hashed assets can be cached.
+  const fresh = res => res.setHeader('Cache-Control', 'no-cache');
+  app.use(express.static(web, { setHeaders: (res, file) => { if (file.endsWith('.html')) fresh(res); } }));
+  app.get(/^\/(?!api\/).*/, (req, res) => { fresh(res); res.sendFile(path.join(web, 'index.html')); });
 }
 
 if (require.main === module) app.listen(PORT, () => console.log(`KTL sim on http://0.0.0.0:${PORT}`));

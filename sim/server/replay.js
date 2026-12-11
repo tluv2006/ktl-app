@@ -1,5 +1,6 @@
 // Turns the console log of a Forge "sim" run into per-game data for the replay viewer:
-// turns, land drops, spells, triggers, mana (ramp), attacks, damage, life, eliminations and a rough board state.
+// turns, land drops, spells, triggers, mana (ramp), attacks, blocks, damage, life, poison, commander damage,
+// counterspells, removal (with what caused it), eliminations and a rough board state.
 const ENTRY = /^(Phase|Mana|Add To Stack|Resolve Stack|Damage|Life|Turn|Combat|Land|Zone Change|Discard|Game Outcome|Mulligan|Replacement Effect|Player Control|Match Result|Game Result|Information|Stack|Ante|Warning): ?(.*)$/;
 const ID = /\s\((\d+)\)/;
 
@@ -9,7 +10,7 @@ function splitGames(text) {
   for (const raw of String(text).split(/\r?\n/)) {
     const line = raw.replace(/\s+$/, '');
     // Lines from the KTL Forge tap (zone snapshots and draws) are printed while the game runs, before its log.
-    if (/^KTL(SNAP|DRAW) /.test(line)) { extra.push(line); continue; }
+    if (/^KTL[A-Z]+ /.test(line)) { extra.push(line); continue; }
     if (/^Mulligan: /.test(line) || /^Turn: Turn 1 \(/.test(line)) { if (!cur) cur = []; }
     if (cur) cur.push(line);
     if (/^Game Result: /.test(line)) { if (cur) { cur.tap = extra; games.push(cur); } cur = null; extra = []; }
@@ -18,21 +19,34 @@ function splitGames(text) {
 }
 
 function readTap(lines) {
-  const snaps = [], draws = [];
+  const snaps = [], draws = [], attacks = [];
   for (const l of lines || []) {
     try {
       if (l.startsWith('KTLSNAP ')) snaps.push(JSON.parse(l.slice(8)));
       else if (l.startsWith('KTLDRAW ')) draws.push(JSON.parse(l.slice(8)));
+      else if (l.startsWith('KTLATTACK ')) attacks.push(JSON.parse(l.slice(10)));
     } catch { /* skip a broken line */ }
   }
-  return { snaps, draws };
+  return { snaps, draws, attacks };
 }
 
 // Players are "Ai(1)-<deck name>"; we know the deck names so we match whole labels, longest first.
 function labelsFor(decks) { return decks.map((d, i) => ({ i, label: `Ai(${i + 1})-${d.name}` })).sort((a, b) => b.label.length - a.label.length); }
 function whoIn(s, labels) { let best = null; for (const l of labels) { const k = s.indexOf(l.label); if (k >= 0 && (best === null || k < best.k)) best = { k, i: l.i }; } return best ? best.i : -1; }
 function stripLabels(s, labels, decks) { for (const l of labels) s = s.split(l.label).join(decks[l.i].player || decks[l.i].name); return s; }
+// "Venom, King in Black (12), Goblin (13) and Elf (14)": split after each card id, so names with commas stay whole.
+const splitCards = s => (ID.test(s) ? s.split(/(?<=\(\d+\))\s*(?:,\s*(?:and\s+)?|\s+and\s+)/) : s.split(/,\s*|\s+and\s+/)).map(x => x.trim()).filter(Boolean);
 const cardName = s => s.replace(ID, '').replace(/\s+targeting \[.*$/, '').replace(/\.$/, '').trim();
+// Forge's loss reasons, in plain words.
+const LOSS = [[/^of obtaining (\d+) poison counters$/, '$1 poison counters'], [/^accumulation of 21 damage from generals$/, '21 commander damage'], [/^life total reached 0$/, 'life total reached 0'], [/^of drawing from an empty library$|^attempting to draw from an empty library$/, 'drew from an empty library']];
+const lossReason = r => { for (const [re, out] of LOSS) if (re.test(r)) return r.replace(re, out); return r; };
+// The card that a resolving stack entry came from: "Swords to Plowshares (12) - Exile ..." names it directly.
+// Triggers read "Whenever ... [Card: <the spell that triggered it>, Activator: <player>, ...]", so only the player is reliable there.
+function resolveSource(v) {
+  const direct = /^(.+?\(\d+\)) - /.exec(v);
+  const act = /Activator: (.+?)(?:,|\])/.exec(v);
+  return { raw: direct ? direct[1] : null, activator: act ? act[1] : '' };
+}
 
 function countMana(text) {
   const m = /Add (.+?)(?:\.|$)/.exec(text);
@@ -52,11 +66,29 @@ function parseGame(lines, decks, opts = {}) {
     i, name: d.player || d.name, deck: d.name, commander: d.commander || '', keptHand: 7, mulligans: 0,
     life: 40, lifeByTurn: [], landsPlayed: 0, landsByTurn: [], manaSources: new Set(), sourcesByTurn: [], manaByTurn: [], maxMana: 0,
     spells: 0, casts: [], commanderCasts: 0, activations: 0, triggers: 0, triggerSources: {}, damage: { combat: 0, noncombat: 0, toPlayers: 0 }, damageBySource: {},
-    discards: 0, attacks: 0, eliminated: null, lostReason: '', won: false, board: new Map(), firstSpellTurn: null
+    discards: 0, attacks: 0, blocks: 0, eliminated: null, lostReason: '', won: false, board: new Map(), firstSpellTurn: null,
+    poison: 0, poisonByTurn: [], poisonGiven: 0, countered: 0, gotCountered: 0, removed: 0, lostPermanents: 0, cmdLog: {}, cmdByTurn: []
   }));
   const owner = new Map(); // card id -> player index
   const turns = [];
   let turn = null; let round = 0; let pendingMana = [];
+  let phase = '';            // current step, from "Phase:" lines (combat damage steps matter)
+  let countered = 0;         // "Send countered spell to Graveyard" comes just before the counterspell's own line
+  let pendingLeaves = [];    // permanents that left the battlefield, waiting to learn what caused it
+  let pendingPoison = [];    // poison counters, waiting for the spell or ability that gave them
+  const lastDamage = new Map(); // card id -> the last thing that damaged it this turn (for "died to")
+  const castBy = new Map();     // card name -> who last put it on the stack (resolve lines often lack the caster)
+  let lastResolve = null;       // the spell or ability that just resolved: state-based deaths right after it are its doing
+  // Who a card belongs to: its id when Forge gave one, else whoever last cast or activated it, else the only deck that has it.
+  const whose = raw => { const name = cardName(raw); let p = ownerOf(raw, castBy.has(name) ? castBy.get(name) : -1); if (p < 0) p = byName(name); return p; };
+  const srcPlayer = src => {
+    if (!src.raw) return whoIn(src.activator, labels);
+    const name = cardName(src.raw);
+    let p = ownerOf(src.raw, castBy.has(name) ? castBy.get(name) : -1);
+    if (p < 0) p = byName(name);
+    if (p < 0) p = whoIn(src.activator, labels);
+    return p;
+  };
   const ev = (type, p, data) => { if (!turn) { turn = { n: 0, player: -1, round: 0, events: [] }; turns.push(turn); } turn.events.push({ type, p, ...data }); };
   const own = (s, p) => { const m = ID.exec(s); if (m && p >= 0 && !owner.has(m[1])) owner.set(m[1], p); };
   const ownerOf = (s, fallback = -1) => { const m = ID.exec(s); return m && owner.has(m[1]) ? owner.get(m[1]) : fallback; };
@@ -91,12 +123,39 @@ function parseGame(lines, decks, opts = {}) {
     pendingMana = [];
   };
   let turnMana = {};
+  const curTurn = () => (turn ? turn.n : 0);
+  const flushLeaves = (cause, after) => {
+    for (const L of pendingLeaves) {
+      const dmg = L.id ? lastDamage.get(L.id) : null;
+      const hit = dmg && dmg.turn === curTurn() && L.to === 'Graveyard' ? dmg : null;
+      // The resolving spell gets the credit when it names the card (or there is no damage to explain it);
+      // otherwise a creature that took damage this turn died to that damage (state-based actions run after).
+      const named = cause && cause.p >= 0 && cause.text.includes(L.name);
+      const weak = !named && !hit && !(cause && cause.p >= 0) && after && after.p >= 0 && L.to === 'Graveyard';
+      const by = named ? cause : hit || (cause && cause.p >= 0 ? cause : weak ? after : null);
+      const byDamage = !!hit && by === hit || (!!hit && named && cause.card === hit.card);
+      const how = L.to === 'Exile' ? 'exiled' : L.to === 'Hand' ? 'bounced' : L.to === 'Library' ? 'put into library'
+        : byDamage ? (hit.combat ? 'died in combat' : 'killed by damage') : weak ? 'died' : 'destroyed';
+      if (by && by.p >= 0 && L.victim >= 0 && by.p !== L.victim) {
+        P[by.p].removed++; P[L.victim].lostPermanents++;
+        ev('removal', by.p, { card: L.name, victim: L.victim, how, by: (byDamage ? hit.card : by.card) || '', token: /Token$/.test(L.name) });
+      } else ev('leaves', L.victim, { card: L.name, to: L.to, token: /Token$/.test(L.name) });
+    }
+    pendingLeaves = [];
+  };
+  const flushPoison = cause => {
+    const combat = /Damage Step/.test(phase);
+    for (const x of pendingPoison) ev('poison', x.from, { target: x.target, n: x.n, total: x.total, card: !combat && cause && cause.card ? cause.card : '', combat });
+    pendingPoison = [];
+  };
   const closeTurn = () => {
     if (!turn || turn.n === 0) return;
     flushMana(turn.player);
     for (const pl of P) {
       pl.lifeByTurn.push(pl.life);
       pl.landsByTurn.push(pl.landsPlayed);
+      pl.poisonByTurn.push(pl.poison);
+      pl.cmdByTurn.push(Object.entries(pl.cmdLog).map(([from, n]) => ({ from, n })));
       pl.sourcesByTurn.push(pl.manaSources.size);
       pl.manaByTurn.push(turnMana[pl.i] || 0);
       pl.maxMana = Math.max(pl.maxMana, turnMana[pl.i] || 0);
@@ -109,7 +168,16 @@ function parseGame(lines, decks, opts = {}) {
   for (const { k, v } of entries) {
     const p = whoIn(v, labels);
     const text = stripLabels(v, labels, decks);
+    // A permanent leaving the battlefield is logged before the spell or ability that did it finishes resolving,
+    // so hold it until the next entry: a resolving spell gets the credit, otherwise the last damage it took.
+    if (k !== 'Zone Change' && (pendingLeaves.length || pendingPoison.length)) {
+      const src = k === 'Resolve Stack' ? resolveSource(v) : null;
+      const by = src ? { card: src.raw ? cardName(src.raw) : '', p: srcPlayer(src), text: v } : null;
+      if (k !== 'Damage' && k !== 'Life') flushPoison(by);
+      flushLeaves(by, lastResolve);
+    }
     switch (k) {
+      case 'Phase': phase = v; lastResolve = null; break;
       case 'Mulligan': {
         const m = /kept a hand of (\d+)/.exec(v); if (m && p >= 0) P[p].keptHand = +m[1];
         if (/mulliganed/.test(v) && p >= 0) P[p].mulligans++;
@@ -146,6 +214,8 @@ function parseGame(lines, decks, opts = {}) {
         if (!m || p < 0) break;
         const name = cardName(m[2]);
         const pl = P[p];
+        own(m[2].split(' targeting ')[0], p);
+        castBy.set(cardName(m[2]), p);
         if (m[1] === 'cast') {
           pl.spells++; pl.casts.push({ turn: turn ? turn.n : 0, round, card: name });
           if (pl.firstSpellTurn == null) pl.firstSpellTurn = round;
@@ -158,6 +228,35 @@ function parseGame(lines, decks, opts = {}) {
         break;
       }
       case 'Resolve Stack': {
+        const src = resolveSource(v);
+        const byP = srcPlayer(src);
+        lastResolve = { card: src.raw ? cardName(src.raw) : '', p: byP, text: v };
+        const cm = /^.+?\(\d+\) - Counter (.+?\(\d+\))( unless its controller pays)?/.exec(v);
+        if (cm) {
+          const victim = whose(cm[1]);
+          const tname = cardName(cm[1]);
+          if (countered > 0) {
+            countered--;
+            if (byP >= 0) P[byP].countered++;
+            if (victim >= 0) {
+              P[victim].gotCountered++;
+              const key = [...P[victim].board.keys()].find(x => x.startsWith('cast:' + tname + ':'));
+              if (key) P[victim].board.delete(key);
+            }
+            ev('counter', byP, { card: cardName(src.raw), target: tname, victim });
+          } else if (cm[2] && victim >= 0) ev('note', victim, { text: `Paid for ${cardName(src.raw)}, so ${tname} resolved`, card: tname });
+        }
+        const bounce = /^.+?\(\d+\) - Return (.+?\(\d+\)) to (?:its|their) owner(?:'s|s') hand/.exec(v);
+        if (bounce) {
+          const id = (ID.exec(bounce[1]) || [])[1];
+          const victim = whose(bounce[1]);
+          const name = cardName(bounce[1]);
+          if (victim >= 0) {
+            const key = [...P[victim].board.keys()].find(x => x === id) || [...P[victim].board.keys()].find(x => P[victim].board.get(x).name === name);
+            if (key) P[victim].board.delete(key);
+          }
+          if (byP >= 0 && victim >= 0 && byP !== victim) { P[byP].removed++; P[victim].lostPermanents++; ev('removal', byP, { card: name, victim, how: 'bounced', by: cardName(src.raw), token: /Token$/.test(name) }); }
+        }
         const tok = /create[sd]? .*?token/i.test(v) || / Token \(\d+\)/.test(v);
         const card = /^\[?Card: (.+?) \(\d+\)/.exec(v) || /\[Card: (.+?) \(\d+\)/.exec(v);
         const plain = text.replace(/\s*\[.*$/, '');
@@ -170,16 +269,34 @@ function parseGame(lines, decks, opts = {}) {
       case 'Combat': {
         const m = /assigned (.+) to attack (.+?)\.?$/.exec(v);
         if (m && p >= 0) {
-          const attackers = m[1].split(/,\s*|\s+and\s+/).map(cardName).filter(Boolean);
-          for (const a of m[1].split(/,\s*|\s+and\s+/)) own(a, p);
+          const attackers = splitCards(m[1]).map(cardName).filter(Boolean);
+          for (const a of splitCards(m[1])) own(a, p);
           P[p].attacks += attackers.length;
-          ev('attack', p, { cards: attackers, target: stripLabels(m[2], labels, decks).replace(/\.$/, '') });
+          ev('attack', p, { cards: attackers, target: cardName(stripLabels(m[2], labels, decks)), defender: whoIn(m[2], labels) });
         }
-        const b = /(.+?) blocked (.+?)\.?$/.exec(v);
-        if (b && /blocked/.test(v) && !/didn't block/.test(v) && p >= 0) ev('block', p, { text: text.slice(0, 160) });
+        const b = /assigned (.+) to block (.+?)\.?$/.exec(v);
+        if (b && p >= 0) {
+          const blockers = splitCards(b[1]).map(cardName).filter(Boolean);
+          for (const x of splitCards(b[1])) own(x, p);
+          P[p].blocks += blockers.length;
+          ev('block', p, { cards: blockers, target: cardName(b[2]), text: text.slice(0, 160) });
+        }
         break;
       }
       case 'Damage': {
+        const po = /^(.+?) receives? (\d+) poison counters? from (.+?)\.?$/.exec(v);
+        if (po) {
+          const target = whoIn(po[1], labels), from = whoIn(po[3], labels), n = +po[2];
+          if (target >= 0) { P[target].poison += n; if (from >= 0 && from !== target) P[from].poisonGiven += n; pendingPoison.push({ target, from, n, total: P[target].poison }); }
+          break;
+        }
+        const cd = /^(.+?) deals (\d+) (?:combat |non-combat )?damage(?: \(As [^)]*\))? to (.+?\(\d+\))\.?$/.exec(v);
+        if (cd) {
+          let from = ownerOf(cd[1]); if (from < 0) from = byName(cardName(cd[1]));
+          const id = (ID.exec(cd[3]) || [])[1];
+          if (id) lastDamage.set(id, { card: cardName(cd[1]), p: from, combat: /Damage Step/.test(phase), turn: curTurn() });
+          break;
+        }
         const m = /^(.+?) deals (\d+) (combat|non-combat) damage to (.+?)\.?$/.exec(v);
         if (!m) break;
         const src = cardName(m[1]); const n = +m[2];
@@ -193,6 +310,7 @@ function parseGame(lines, decks, opts = {}) {
           if (target >= 0) {
             pl.damage[m[3] === 'combat' ? 'combat' : 'noncombat'] += n; pl.damage.toPlayers += n;
             pl.damageBySource[src] = (pl.damageBySource[src] || 0) + n;
+            if (m[3] === 'combat' && commanders[from].includes(src.toLowerCase())) P[target].cmdLog[src] = (P[target].cmdLog[src] || 0) + n;
           }
           ev('damage', from, { card: src, n, combat: m[3] === 'combat', target: target >= 0 ? P[target].name : cardName(m[4]), toPlayer: target >= 0 });
         }
@@ -204,6 +322,7 @@ function parseGame(lines, decks, opts = {}) {
         break;
       }
       case 'Zone Change': {
+        if (/^Send countered spell/.test(v)) { countered++; break; }
         const m = /^(.+?) was put into (\w+) from (\w+)/.exec(v);
         if (!m) break;
         const id = (ID.exec(m[1]) || [])[1]; const name = cardName(m[1]);
@@ -213,20 +332,21 @@ function parseGame(lines, decks, opts = {}) {
             const key = [...pl.board.keys()].find(k => k.startsWith('cast:' + name + ':') || (pl.board.get(k).name === name && !pl.board.get(k).id));
             if (key) { pl.board.delete(key); break; }
           }
-          ev('leaves', ownerOf(m[1], -1), { card: name, to: m[2], token: /Token/.test(name) });
+          pendingLeaves.push({ id, name, to: m[2], victim: ownerOf(m[1], byName(name)) });
         }
         break;
       }
       case 'Discard': { if (p >= 0) { P[p].discards++; own(v, p); ev('discard', p, { card: cardName(v.replace(/^.*discards /, '')) }); } break; }
       case 'Game Outcome': {
         const w = /^(.+) has won/.exec(v); if (w) { const i = whoIn(v, labels); if (i >= 0) P[i].won = true; }
-        const l = /has lost (?:because|due to) (.+?)\.?$/.exec(v); if (l && p >= 0) { P[p].lostReason = l[1].replace(/^accumulation of 21 damage from generals$/, '21 commander damage'); if (!P[p].eliminated) P[p].eliminated = { turn: turn ? turn.n : 0, round }; }
+        const l = /has lost (?:because|due to) (.+?)\.?$/.exec(v); if (l && p >= 0) { P[p].lostReason = lossReason(l[1]); if (!P[p].eliminated) P[p].eliminated = { turn: turn ? turn.n : 0, round }; }
         const t = /Match Duration (\d+)m : (\d+)s/.exec(v); if (t) opts.duration = +t[1] * 60 + +t[2];
         break;
       }
       default: break;
     }
   }
+  flushPoison(null); flushLeaves(null, lastResolve);
   closeTurn();
 
   // tokens created show up only when they die/leave; count them from zone changes
@@ -239,7 +359,10 @@ function parseGame(lines, decks, opts = {}) {
       lostReason: pl.lostReason, eliminated: pl.eliminated, life: pl.life, landsPlayed: pl.landsPlayed, manaSources: pl.manaSources.size, maxMana: pl.maxMana,
       spells: pl.spells, commanderCasts: pl.commanderCasts, activations: pl.activations, triggers: pl.triggers, discards: pl.discards, attacks: pl.attacks,
       damage: pl.damage, topTriggers, topDamage, firstSpellRound: pl.firstSpellTurn, casts: pl.casts,
-      byTurn: { life: pl.lifeByTurn, lands: pl.landsByTurn, sources: pl.sourcesByTurn, mana: pl.manaByTurn },
+      blocks: pl.blocks, poison: pl.poison, poisonGiven: pl.poisonGiven, countered: pl.countered, gotCountered: pl.gotCountered,
+      removed: pl.removed, lostPermanents: pl.lostPermanents, profile: (opts.profiles || [])[pl.i] || '',
+      cmdTaken: Object.entries(pl.cmdLog).map(([from, n]) => ({ from, n, by: byName(from) })),
+      byTurn: { life: pl.lifeByTurn, lands: pl.landsByTurn, sources: pl.sourcesByTurn, mana: pl.manaByTurn, poison: pl.poisonByTurn, cmd: pl.cmdByTurn },
       sourcesAt: r => atRound(r)
     };
   });
@@ -279,15 +402,38 @@ function parseGame(lines, decks, opts = {}) {
       hasHands = true;
       t.hands = v.map(sp => (sp ? sp.hand : []));
       t.zones = v.map(sp => sp ? { library: sp.library, graveyard: sp.graveyard.length, exile: sp.exile.length, poison: sp.poison, lost: sp.lost } : null);
-      t.board = v.map(sp => (sp ? sp.battlefield.map(c => ({ id: String(c.id), name: c.name, land: !!c.land && !c.creature, creature: !!c.creature, p: c.p, t: c.t, tapped: !!c.tapped, token: !!c.token, commander: !!c.commander, stolenFrom: c.owner ? stripLabels(c.owner, labels, decks) : '' })) : []));
+      if (v.some(sp => sp && sp.cmdDamage)) t.cmd = v.map(sp => (sp && sp.cmdDamage ? sp.cmdDamage.map(d => ({ from: d.from, n: d.n, by: labelIndex(d.owner) })) : []));
+      t.board = v.map(sp => (sp ? sp.battlefield.map(c => ({ id: String(c.id), name: c.name, land: !!c.land && !c.creature, creature: !!c.creature, p: c.p, t: c.t, tapped: !!c.tapped, token: !!c.token, commander: !!c.commander, kw: c.kw || undefined, stolenFrom: c.owner ? stripLabels(c.owner, labels, decks) : '' })) : []));
       t.life = v.map((sp, i) => (sp ? sp.life : t.life[i]));
     }
+    // Poison and commander damage straight from Forge's own counters, where we have them.
+    out.forEach((t, k) => {
+      if (t.zones) t.zones.forEach((z, i) => { if (z && z.poison != null && players[i].byTurn.poison[k] != null) players[i].byTurn.poison[k] = z.poison; });
+    });
+    const lastZ = [...out].reverse().find(t => t.zones);
+    if (lastZ) lastZ.zones.forEach((z, i) => { if (z && z.poison != null) players[i].poison = z.poison; });
+    const lastCmd = [...out].reverse().find(t => t.cmd);
+    if (lastCmd) lastCmd.cmd.forEach((list, i) => { players[i].cmdTaken = list.map(d => ({ from: d.from, n: d.n, by: d.by })); });
     // Cards drawn during each turn
     for (const d of tap.draws) {
       const i = labelIndex(d.player);
       const t = out.find(x => x.n === d.turn);
       if (i < 0 || !t) continue;
       (t.draws ||= decks.map(() => []))[i].push(d.card);
+    }
+  }
+  // Each declared attack, as Forge saw it: evasion keywords, and attackers the defender could not block at all.
+  for (const a of tap.attacks) {
+    const t = out.find(x => x.n === a.turn);
+    if (!t) continue;
+    for (const e of t.events) {
+      if (e.type !== 'attack') continue;
+      for (const x of a.attackers || []) {
+        if (!e.cards.includes(x.name)) continue;
+        if (x.kw && x.kw.length) (e.kw ||= {})[x.name] = x.kw;
+        if (x.unblockable) (e.unblockable ||= []).includes(x.name) || e.unblockable.push(x.name);
+        if (x.commander) (e.commanders ||= []).includes(x.name) || e.commanders.push(x.name);
+      }
     }
   }
   return { turns: out, players, bigTurns, rounds: round, duration: opts.duration || null, hasHands, openingHands };
@@ -298,7 +444,7 @@ function readable(lines, decks) {
   const labels = labelsFor(decks);
   const out = [];
   for (const l of lines) {
-    if (!l.trim() || /^Phase: /.test(l) || /^Player Control: /.test(l) || /^KTL(SNAP|DRAW) /.test(l)) continue;
+    if (!l.trim() || /^Phase: /.test(l) || /^Player Control: /.test(l) || /^KTL[A-Z]+ /.test(l)) continue;
     const t = stripLabels(l, labels, decks);
     if (/^Turn: /.test(t)) out.push('', '── ' + t.replace(/^Turn: /, '') + ' ──');
     else out.push(t.replace(/^(Resolve Stack: .*?)\s*\[Card:.*$/, '$1'));
@@ -306,8 +452,19 @@ function readable(lines, decks) {
   return out.join('\n').trim();
 }
 
+// "KTLPROFILE {player, profile}" lines (printed once, before the first game) say which AI play style each deck used.
+function profilesIn(text, decks) {
+  const out = decks.map(() => '');
+  const labels = labelsFor(decks);
+  for (const m of String(text).matchAll(/^KTLPROFILE (.+)$/gm)) {
+    try { const x = JSON.parse(m[1]); const l = labels.find(y => y.label === x.player); if (l) out[l.i] = x.profile || ''; } catch { /* skip */ }
+  }
+  return out;
+}
+
 function parseRun(text, decks, opts = {}) {
-  return splitGames(text).map((lines, k) => ({ game: k + 1, ...parseGame(lines, decks, opts), log: readable(lines, decks) }));
+  const o = { ...opts, profiles: profilesIn(text, decks) };
+  return splitGames(text).map((lines, k) => ({ game: k + 1, ...parseGame(lines, decks, o), log: readable(lines, decks) }));
 }
 
 module.exports = { parseRun, parseGame, splitGames, readable, countMana };
