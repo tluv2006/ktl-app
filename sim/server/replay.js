@@ -5,14 +5,27 @@ const ID = /\s\((\d+)\)/;
 
 function splitGames(text) {
   const games = [];
-  let cur = null;
+  let cur = null; let extra = [];
   for (const raw of String(text).split(/\r?\n/)) {
     const line = raw.replace(/\s+$/, '');
+    // Lines from the KTL Forge tap (zone snapshots and draws) are printed while the game runs, before its log.
+    if (/^KTL(SNAP|DRAW) /.test(line)) { extra.push(line); continue; }
     if (/^Mulligan: /.test(line) || /^Turn: Turn 1 \(/.test(line)) { if (!cur) cur = []; }
     if (cur) cur.push(line);
-    if (/^Game Result: /.test(line)) { if (cur) games.push(cur); cur = null; }
+    if (/^Game Result: /.test(line)) { if (cur) { cur.tap = extra; games.push(cur); } cur = null; extra = []; }
   }
   return games;
+}
+
+function readTap(lines) {
+  const snaps = [], draws = [];
+  for (const l of lines || []) {
+    try {
+      if (l.startsWith('KTLSNAP ')) snaps.push(JSON.parse(l.slice(8)));
+      else if (l.startsWith('KTLDRAW ')) draws.push(JSON.parse(l.slice(8)));
+    } catch { /* skip a broken line */ }
+  }
+  return { snaps, draws };
 }
 
 // Players are "Ai(1)-<deck name>"; we know the deck names so we match whole labels, longest first.
@@ -48,6 +61,10 @@ function parseGame(lines, decks, opts = {}) {
   const own = (s, p) => { const m = ID.exec(s); if (m && p >= 0 && !owner.has(m[1])) owner.set(m[1], p); };
   const ownerOf = (s, fallback = -1) => { const m = ID.exec(s); return m && owner.has(m[1]) ? owner.get(m[1]) : fallback; };
   const commanders = decks.map(d => (d.commander || '').split(' + ').map(x => x.trim().toLowerCase()).filter(Boolean));
+  const tap = readTap(lines.tap);
+  const labelIndex = name => { const k = labels.find(l => l.label === name); return k ? k.i : -1; };
+  // Snapshots know exactly who controls each permanent; use that to attribute mana and damage.
+  for (const sn of tap.snaps) for (const sp of sn.players) { const i = labelIndex(sp.name); if (i >= 0) for (const c of sp.battlefield) if (!owner.has(String(c.id))) owner.set(String(c.id), i); }
 
   // join continuation lines to their entry
   const entries = [];
@@ -203,7 +220,7 @@ function parseGame(lines, decks, opts = {}) {
       case 'Discard': { if (p >= 0) { P[p].discards++; own(v, p); ev('discard', p, { card: cardName(v.replace(/^.*discards /, '')) }); } break; }
       case 'Game Outcome': {
         const w = /^(.+) has won/.exec(v); if (w) { const i = whoIn(v, labels); if (i >= 0) P[i].won = true; }
-        const l = /has lost because (.+?)\.?$/.exec(v); if (l && p >= 0) P[p].lostReason = l[1];
+        const l = /has lost (?:because|due to) (.+?)\.?$/.exec(v); if (l && p >= 0) { P[p].lostReason = l[1].replace(/^accumulation of 21 damage from generals$/, '21 commander damage'); if (!P[p].eliminated) P[p].eliminated = { turn: turn ? turn.n : 0, round }; }
         const t = /Match Duration (\d+)m : (\d+)s/.exec(v); if (t) opts.duration = +t[1] * 60 + +t[2];
         break;
       }
@@ -247,7 +264,33 @@ function parseGame(lines, decks, opts = {}) {
     });
   }
 
-  return { turns: turns.filter(t => t.n > 0).map(t => ({ n: t.n, round: t.round, player: t.player, events: t.events, board: t.board, life: t.life })), players, bigTurns, rounds: round, duration: opts.duration || null };
+  const out = turns.filter(t => t.n > 0).map(t => ({ n: t.n, round: t.round, player: t.player, events: t.events, board: t.board, life: t.life }));
+  let hasHands = false, openingHands = null;
+  if (tap.snaps.length) {
+    // The snapshot at the start of turn n+1 (or the end-of-game one) is the state at the end of turn n.
+    const view = sn => { const v = decks.map(() => null); for (const sp of sn.players) { const i = labelIndex(sp.name); if (i >= 0) v[i] = sp; } return v; };
+    const starts = new Map(); let end = null;
+    for (const sn of tap.snaps) { if (sn.when === 'start') starts.set(sn.turn, view(sn)); else end = view(sn); }
+    const first = starts.get(1);
+    if (first) openingHands = first.map(sp => sp ? sp.hand : []);
+    for (const t of out) {
+      const v = starts.get(t.n + 1) || (t === out[out.length - 1] ? end : null);
+      if (!v) continue;
+      hasHands = true;
+      t.hands = v.map(sp => (sp ? sp.hand : []));
+      t.zones = v.map(sp => sp ? { library: sp.library, graveyard: sp.graveyard.length, exile: sp.exile.length, poison: sp.poison, lost: sp.lost } : null);
+      t.board = v.map(sp => (sp ? sp.battlefield.map(c => ({ id: String(c.id), name: c.name, land: !!c.land && !c.creature, creature: !!c.creature, p: c.p, t: c.t, tapped: !!c.tapped, token: !!c.token, commander: !!c.commander, stolenFrom: c.owner ? stripLabels(c.owner, labels, decks) : '' })) : []));
+      t.life = v.map((sp, i) => (sp ? sp.life : t.life[i]));
+    }
+    // Cards drawn during each turn
+    for (const d of tap.draws) {
+      const i = labelIndex(d.player);
+      const t = out.find(x => x.n === d.turn);
+      if (i < 0 || !t) continue;
+      (t.draws ||= decks.map(() => []))[i].push(d.card);
+    }
+  }
+  return { turns: out, players, bigTurns, rounds: round, duration: opts.duration || null, hasHands, openingHands };
 }
 
 // Turns the raw lines of one game into a readable log (no phase spam, player names instead of Ai(n)-labels).
@@ -255,7 +298,7 @@ function readable(lines, decks) {
   const labels = labelsFor(decks);
   const out = [];
   for (const l of lines) {
-    if (!l.trim() || /^Phase: /.test(l) || /^Player Control: /.test(l)) continue;
+    if (!l.trim() || /^Phase: /.test(l) || /^Player Control: /.test(l) || /^KTL(SNAP|DRAW) /.test(l)) continue;
     const t = stripLabels(l, labels, decks);
     if (/^Turn: /.test(t)) out.push('', '── ' + t.replace(/^Turn: /, '') + ' ──');
     else out.push(t.replace(/^(Resolve Stack: .*?)\s*\[Card:.*$/, '$1'));

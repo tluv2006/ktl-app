@@ -1,7 +1,7 @@
 // Runs Forge's built-in AI-vs-AI simulation mode and turns its console output into results.
 const fs = require('fs');
 const path = require('path');
-const { spawn } = require('child_process');
+const { spawn, spawnSync } = require('child_process');
 const { toForgeDck, slug } = require('./decks');
 
 class Forge {
@@ -18,11 +18,27 @@ class Forge {
     }
   }
   cmd() { return process.env.FORGE_CMD || path.join(this.forgeDir, 'forge.sh'); }
+  version() { try { return fs.readFileSync(path.join(this.forgeDir, 'VERSION'), 'utf8').trim(); } catch { return ''; } }
+  jar() { try { const f = fs.readdirSync(this.forgeDir).find(n => /^forge-gui-desktop-.*-jar-with-dependencies\.jar$/.test(n)); return f ? path.join(this.forgeDir, f) : ''; } catch { return ''; } }
   status() {
     const installed = fs.existsSync(this.cmd());
-    let version = '';
-    try { version = fs.readFileSync(path.join(this.forgeDir, 'VERSION'), 'utf8').trim(); } catch { /* none */ }
-    return { installed, version, running: this.running ? this.running.id : null, queued: this.queue.length };
+    return { installed, version: this.version(), running: this.running ? this.running.id : null, queued: this.queue.length, hands: !!(this.tapState && this.tapState.ok), tapError: this.tapState && this.tapState.error || '' };
+  }
+  // KtlSim.java wraps Forge's simulator and records every hand and battlefield each turn.
+  // It's compiled once per Forge version; if that fails, runs fall back to Forge's plain sim mode (no hands).
+  ensureTap() {
+    if (process.env.FORGE_CMD) return null;
+    const jar = this.jar();
+    const src = [path.join(__dirname, 'forge-tap', 'KtlSim.java'), path.join(__dirname, '..', 'forge-tap', 'src', 'KtlSim.java')].find(f => fs.existsSync(f));
+    if (!jar || !src) { this.tapState = { ok: false, error: !jar ? 'Forge jar not found' : 'KtlSim.java missing' }; return null; }
+    const dir = path.join(path.dirname(this.jobsDir), 'tap', (this.version() || 'forge').replace(/[^\w.-]/g, '') + '-' + fs.statSync(src).mtimeMs.toFixed(0));
+    if (!fs.existsSync(path.join(dir, 'KtlSim.class'))) {
+      fs.mkdirSync(dir, { recursive: true });
+      const r = spawnSync('javac', ['-nowarn', '--release', '17', '-cp', jar, '-d', dir, src], { encoding: 'utf8', timeout: 180e3 });
+      if (r.status !== 0) { this.tapState = { ok: false, error: ((r.error && r.error.message) || r.stderr || 'javac failed').split('\n').slice(0, 4).join(' ') }; console.error('KtlSim compile failed:', this.tapState.error); return null; }
+    }
+    this.tapState = { ok: true, error: '' };
+    return { jar, dir };
   }
   // Puts the deck where the Forge desktop app looks for Commander decks.
   exportDeck(deck, cardInfo) {
@@ -78,7 +94,12 @@ class Forge {
     const args = ['sim', '-f', 'Commander', '-n', String(job.games), '-c', String(job.timeout), '-D', dir, '-d', ...job.decks.map(d => d.file)];
     const out = fs.createWriteStream(path.join(this.jobsDir, job.id + '.log'));
     const cmd = this.cmd();
-    const proc = spawn(cmd.endsWith('.sh') ? 'sh' : cmd, cmd.endsWith('.sh') ? [cmd, ...args] : args, { cwd: path.dirname(cmd), env: { ...process.env, HOME: path.dirname(this.userDir) } });
+    const tap = this.ensureTap();
+    job.hands = !!tap;
+    const env = { ...process.env, HOME: path.dirname(this.userDir) };
+    const proc = tap
+      ? spawn('java', [`-Xmx${process.env.SIM_JAVA_XMX || '4096m'}`, '-Dio.netty.tryReflectionSetAccessible=true', '-Dfile.encoding=UTF-8', '-Djava.awt.headless=true', '-cp', `${tap.jar}${path.delimiter}${tap.dir}`, 'KtlSim', ...args], { cwd: this.forgeDir, env })
+      : spawn(cmd.endsWith('.sh') ? 'sh' : cmd, cmd.endsWith('.sh') ? [cmd, ...args] : args, { cwd: path.dirname(cmd), env });
     this.proc = proc;
     const parser = makeParser(job, () => this.save(job));
     let buf = '';

@@ -4,7 +4,7 @@ const path = require('path');
 const { parseRun } = require('./replay');
 const { combosInGame } = require('./combos');
 
-const VERSION = 5; // bump when the parsed shape changes
+const VERSION = 7; // bump when the parsed shape changes
 
 class Games {
   constructor({ forge, store, cards, combos }) { Object.assign(this, { forge, store, cards, combos }); }
@@ -46,7 +46,15 @@ class Games {
 
     // Card images for everything that shows up in the replays (tokens excluded).
     const seen = new Set();
-    for (const g of games) for (const t of g.turns) { for (const e of t.events) for (const c of [e.card, ...(e.cards || [])]) if (c && !/Token$/.test(c)) seen.add(c); for (const b of t.board) for (const x of b) if (!/Token$/.test(x.name)) seen.add(x.name); }
+    for (const g of games) {
+      for (const h of g.openingHands || []) for (const c of h) seen.add(c);
+      for (const t of g.turns) {
+        for (const e of t.events) for (const c of [e.card, ...(e.cards || [])]) if (c && !/Token$/.test(c)) seen.add(c);
+        for (const b of t.board) for (const x of b) if (!/Token$/.test(x.name)) seen.add(x.name);
+        for (const h of t.hands || []) for (const c of h) if (c !== '(face-down)') seen.add(c);
+        for (const h of t.draws || []) for (const c of h) seen.add(c);
+      }
+    }
     const shown = seen.size ? await this.look([...seen]) : {};
     const images = {};
     for (const n of seen) { const c = shown[n.toLowerCase()]; if (c) images[n] = { img: c.img ? c.img.normal : (c.faces[0] && c.faces[0].img && c.faces[0].img.normal) || '', type: c.type_line, cost: c.mana_cost, text: c.oracle_text }; }

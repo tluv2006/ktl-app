@@ -8,12 +8,14 @@ function useImages(images) {
   return name => (name && images && images[name]) || null;
 }
 
-function Thumb({ name, img, size = 'sm', glow, onHover, dim, label }) {
+function Thumb({ name, img, size = 'sm', glow, onHover, dim, label, tapped, pt, mark }) {
   const c = img(name);
   return (
-    <div className={`rthumb rthumb-${size}${glow ? ' glow' : ''}${dim ? ' dim' : ''}`} onMouseEnter={() => onHover && onHover(name)} title={name}>
+    <div className={`rthumb rthumb-${size}${glow ? ' glow' : ''}${dim ? ' dim' : ''}${tapped ? ' tapped' : ''}`} onMouseEnter={() => onHover && onHover(name)} title={name + (tapped ? ' (tapped)' : '')}>
       {c && c.img ? <img src={c.img} alt={name} loading="lazy" /> : <div className="rthumb-text">{name}</div>}
       {label && <span className="rlabel">{label}</span>}
+      {pt && <span className="rpt">{pt}</span>}
+      {mark && <span className="rmark">{mark}</span>}
     </div>
   );
 }
@@ -189,15 +191,26 @@ export default function Replay({ runId, gameNo, go }) {
           {players.map((p, i) => {
             const b = turn.board[i] || [];
             const lands = b.filter(x => x.land), other = b.filter(x => !x.land);
+            const hand = turn.hands ? turn.hands[i] || [] : null;
+            const drew = turn.draws ? turn.draws[i] || [] : [];
+            const z = turn.zones && turn.zones[i];
+            const thumb = (x, k, size) => <Thumb key={(x.id || x.name) + k} name={x.name} img={runImg} size={size} glow={isNew(i, x)} onHover={setHover} tapped={x.tapped}
+              label={x.token ? 'token' : x.commander ? 'cmdr' : null} pt={x.creature && x.p != null ? `${x.p}/${x.t}` : null} mark={x.stolenFrom ? 'stolen' : null} />;
             return (
               <div key={i} className="panel board-p" style={{ borderColor: COLORS[i] }}>
-                <h4 style={{ color: COLORS[i] }}>{p.name}'s battlefield <span className="muted">· {other.length} permanents · {lands.length} lands</span></h4>
-                <div className="bfrow">{other.map((x, k) => <Thumb key={(x.id || x.name) + k} name={x.name} img={runImg} size="sm" glow={isNew(i, x)} onHover={setHover} label={/Token$/.test(x.name) ? 'token' : null} />)}{!other.length && <span className="muted tiny">No permanents yet.</span>}</div>
-                <div className="bfrow lands">{lands.map((x, k) => <Thumb key={(x.id || x.name) + k} name={x.name} img={runImg} size="xs" glow={isNew(i, x)} onHover={setHover} />)}</div>
+                <h4 style={{ color: COLORS[i] }}>{p.name}'s battlefield <span className="muted">· {other.length} permanents · {lands.length} lands{z ? ` · library ${z.library} · graveyard ${z.graveyard}${z.exile ? ` · exile ${z.exile}` : ''}` : ''}</span></h4>
+                <div className="bfrow">{other.map((x, k) => thumb(x, k, 'sm'))}{!other.length && <span className="muted tiny">No permanents yet.</span>}</div>
+                <div className="bfrow lands">{lands.map((x, k) => thumb(x, k, 'xs'))}</div>
+                {hand && <div className="handrow">
+                  <span className="hlabel">Hand · {hand.length}</span>
+                  <div className="hcards">{hand.map((c, k) => <Thumb key={c + k} name={c} img={runImg} size="sm" onHover={setHover} glow={drew.includes(c)} label={drew.includes(c) ? 'drawn' : null} />)}{!hand.length && <span className="muted tiny">Empty hand.</span>}</div>
+                </div>}
               </div>
             );
           })}
-          <p className="muted tiny">The board is rebuilt from the game log: cards that resolved and lands played, minus anything that died or was exiled. Tokens show up only in the turn feed.</p>
+          {g.hasHands
+            ? <p className="muted tiny">Hands and battlefields are exactly what Forge had at the end of this turn. Cards drawn this turn are marked.</p>
+            : <p className="muted tiny">This run was made before hand tracking, so the board is rebuilt from the game log and hands aren't shown. Start a new run to see both hands.</p>}
         </div>
         <div className="side-prev">
           {hoverCard && hoverCard.img ? <img src={hoverCard.img} alt={hover} /> : <div className="preview-empty">Hover any card to see it large. Space plays and pauses, ← → step through turns.</div>}
@@ -214,6 +227,8 @@ export default function Replay({ runId, gameNo, go }) {
       <div className="two">
         <div className="panel">
           <h3>Game {gameNo} stats</h3>
+          {g.openingHands && <div className="opening">{players.map((p, i) => <div key={i}><div className="tiny" style={{ color: COLORS[i] }}><b>{p.name}</b> opening hand ({p.keptHand}{p.mulligans ? `, ${p.mulligans} mulligan${p.mulligans > 1 ? 's' : ''}` : ''})</div>
+            <div className="row">{(g.openingHands[i] || []).map((c, k) => <Thumb key={c + k} name={c} img={runImg} size="xs" onHover={setHover} />)}</div></div>)}</div>}
           <table className="tbl cmp"><thead><tr><th></th>{players.map((p, i) => <th key={i} style={{ color: COLORS[i] }}>{p.name}</th>)}</tr></thead><tbody>
             {[['Result', p => p.won ? 'Won' : 'Lost'], ['Kept hand', p => `${p.keptHand}${p.mulligans ? ` (${p.mulligans} mull.)` : ''}`], ['Lands played', p => p.landsPlayed], ['Mana sources used', p => p.manaSources], ['Most mana in a turn', p => p.maxMana], ['First spell (round)', p => p.firstSpellRound ?? '–'], ['Spells cast', p => p.spells], ['Commander casts', p => p.commanderCasts], ['Abilities activated', p => p.activations], ['Triggers', p => p.triggers], ['Attackers sent', p => p.attacks], ['Combat damage', p => p.damage.combat], ['Other damage', p => p.damage.noncombat], ['Cards discarded', p => p.discards], ['Final life', p => p.life]]
               .map(([l, f]) => <tr key={l}><td>{l}</td>{players.map((p, i) => <td key={i}><b>{f(p)}</b></td>)}</tr>)}

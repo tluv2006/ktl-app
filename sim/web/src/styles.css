@@ -221,3 +221,12 @@ main { padding: 18px; max-width: 1800px; margin: 0 auto; }
 button.link { background: none; border: 0; color: var(--gold); cursor: pointer; text-decoration: underline; font: inherit; padding: 0; }
 @media (max-width: 1300px) { .rgrid { grid-template-columns: 1fr 1.4fr; } .side-prev { display: none; } }
 @media (max-width: 900px) { .rgrid { grid-template-columns: 1fr; } .erow { grid-template-columns: 80px 1fr; } }
+.rthumb.tapped { transform: rotate(90deg) scale(.82); margin: 0 10px; }
+.rthumb.tapped:hover { transform: rotate(90deg) scale(.9); }
+.rpt { position: absolute; bottom: 2px; right: 2px; font: 700 10px Oxanium, sans-serif; background: rgba(0,0,0,.82); color: #fff; padding: 0 4px; border-radius: 4px; }
+.rmark { position: absolute; top: 2px; left: 2px; font: 700 8px Oxanium, sans-serif; background: var(--pink); color: #fff; padding: 0 3px; border-radius: 3px; text-transform: uppercase; }
+.handrow { margin-top: 10px; padding: 8px; border-radius: 10px; background: rgba(15,12,31,.85); border: 1px solid var(--line); }
+.hlabel { font: 700 11px Oxanium, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.hcards { display: flex; gap: 6px; overflow-x: auto; padding-top: 6px; }
+.hcards .rthumb-sm { width: 66px; }
+.opening { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }

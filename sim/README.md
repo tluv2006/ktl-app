@@ -58,14 +58,14 @@ cd ktl-app && git pull && cd sim && ./install.sh
 Every finished AI-vs-AI run has a **Watch replays** button. Each game opens in a replay viewer:
 - **Play and scrub:** play the game turn by turn (Space plays and pauses, ← → step), or jump straight to a big turn.
 - **Turn feed:** card images for land drops, spells, commander casts, abilities, triggers, ramp, attacks, damage, life changes, deaths and discards.
-- **Board:** each player's battlefield at that point in the game, rebuilt from the log, with new cards glowing.
+- **Hands and board:** both players' hands and battlefields at the end of every turn, straight from Forge. Cards drawn that turn are marked. Tapped cards are turned sideways, creatures show power and toughness, and tokens, commanders and stolen cards are labeled. Each game also shows both opening hands.
 - **Charts:** life, mana made each turn (ramp), mana sources in play, and lands played.
 - **Stats per game:** kept hand and mulligans, lands, mana sources, most mana in a turn, first spell, spells, commander casts, triggers, attackers, combat and other damage, top damage sources, and the main trigger engines.
 - **Combos:** pulled from [Commander Spellbook](https://commanderspellbook.com) for each deck. A game shows each combo whose pieces were played, and the turn all of them had been played. Big turns list who exploded and with what.
 - **Run summary:** each deck's averages across the run, the cards cast most and how often they were cast in wins, the biggest damage sources, and the deck's combos plus the ones that are one card away.
 - **Readable log:** a cleaned-up log for each game, with phases dropped and names shortened, available to download as .txt.
 
-The replay is built from Forge's game log, so the board state and the owner of a damage source are best guesses when the log doesn't say. Tokens appear in the feed but not on the board.
+Hands and battlefields come from `forge-tap/src/KtlSim.java`, a small wrapper around Forge's simulator. It records every player's zones at each turn, plus every card drawn. Deck Lab compiles it once per Forge version (that's why the image has a JDK). If that compile ever fails, runs fall back to Forge's plain sim mode: replays then rebuild the board from the log and leave out hands. Runs made before this update have no hands.
 
 ## Notes
 

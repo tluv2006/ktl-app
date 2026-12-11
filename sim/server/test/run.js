@@ -80,6 +80,21 @@ const t = (name, fn) => Promise.resolve().then(fn).then(() => { pass++; console.
     assert.match(g.log, /── Turn 5 \(Vivi bulk build deck\) ──/);
     assert.ok(!/^Phase:/m.test(g.log));
   });
+  await t('Hands and exact boards from the KTL Forge tap', () => {
+    const { parseRun } = require('../replay');
+    const decks = [{ name: 'Big Beautiful Casting', commander: 'Rootha, Mastering the Moment' }, { name: 'Vivi bulk build deck', commander: 'Vivi Ornitier' }];
+    const gs = parseRun(fs.readFileSync(path.join(__dirname, 'forge-tap2.txt'), 'utf8'), decks);
+    assert.strictEqual(gs.length, 2);
+    const g = gs[0];
+    assert.ok(g.hasHands);
+    assert.deepStrictEqual(g.openingHands[1], ['Essence Scatter', 'Bounce Off', 'Vivid Crag', 'Kid Loki', 'Mountain', 'Mountain', 'Sol Ring']);
+    assert.ok(g.turns.every(t => t.hands && t.hands.length === 2));
+    assert.deepStrictEqual(g.turns[2].draws[0], ['Sulfur Falls']);
+    const last = g.turns[g.turns.length - 1];
+    assert.ok(last.board[0].some(c => c.token && c.creature));
+    assert.ok(last.board[1].some(c => c.name === 'Vivi Ornitier' && c.commander));
+    assert.ok(!/KTLSNAP|KTLDRAW/.test(g.log));
+  });
   await t('Combo marking: assembled only when every piece was played', () => {
     const { combosInGame } = require('../combos');
     const game = { players: [{ won: true }, { won: false }], turns: [
