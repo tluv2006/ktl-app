@@ -219,11 +219,12 @@ async function vaultRoutes(route, claims, sub, body) {
         return res(200, r);
       }
       if (body.action === 'update') {
-        const c = await pv.update(me, String(body.cardId || ''), body);
-        if (body.forTrade === true) await tell({ kind: 'listed', owner: me, ownerName: meName, cards: [c.name], count: 1, card: c });
+        const { wasForTrade, unlisted, ...c } = await pv.update(me, String(body.cardId || ''), body);
+        if (body.forTrade === true && !wasForTrade) await tell({ kind: 'listed', owner: me, ownerName: meName, cards: [c.name], count: 1, card: c });
+        if (unlisted) await tell({ kind: 'unlisted', refs: [unlisted] });
         return res(200, c);
       }
-      if (body.action === 'remove') return res(200, await pv.remove(me, String(body.cardId || '')));
+      if (body.action === 'remove') { const r = await pv.remove(me, String(body.cardId || '')); if (r.unlisted) await tell({ kind: 'unlisted', refs: [r.unlisted] }); return res(200, { ok: true }); }
       if (body.action === 'parse-moxfield') return res(200, await playerVault.moxfieldDeck(body.url));
       return res(400, { error: 'unknown action' });
     }
@@ -237,7 +238,7 @@ async function vaultRoutes(route, claims, sub, body) {
       if (a === 'request') t = await pv.request(me, meName, body);
       else if (a === 'accept' || a === 'decline') t = await pv.respond(me, id, a === 'accept');
       else if (a === 'cancel') t = await pv.cancel(me, id);
-      else if (a === 'complete') { const r = await pv.complete(me, id); t = r.trade; if (!r.settled) { await tell({ kind: 'done-one', id: t.id, by: me }); return res(200, t); } }
+      else if (a === 'complete') { const r = await pv.complete(me, id); t = r.trade; if (!r.settled) { await tell({ kind: 'done-one', id: t.id, by: me }); return res(200, t); } if (r.unlisted.length) await tell({ kind: 'unlisted', refs: r.unlisted }); }
       else return res(400, { error: 'unknown action' });
       await tell({ kind: t.status, id: t.id, by: me });
       return res(200, t);

@@ -238,6 +238,40 @@ const T = (s) => console.log('\n' + s);
   const tr = (await call(P.josiah, 'GET /trades')).body.mine.filter(t => t.status === 'requested' && t.to.id === P.josiah.discord);
   ok(tr.length === 2 && tr.some(t => t.note === 'Cash at the venue'), 'Owner sees both requests (with the note) on the site');
 
+  T('13. Coming off trade deletes the #trades post');
+  const delOf = (from, id) => since(from).some(x => x.method === 'DELETE' && x.path === `/channels/C_TRADES/messages/${id}`);
+  const postId = (from) => { const i = discordLog.slice(from).findIndex(x => x.method === 'POST' && x.path === '/channels/C_TRADES/messages'); return i < 0 ? null : String(1000 + discordLog.slice(0, from + i + 1).filter(x => x.method === 'POST' && /\/messages$/.test(x.path)).length); };
+  await call(P.trace, 'POST /vault/me', { action: 'bulk', cards: [{ scryfallId: cards[2].id }, { scryfallId: cards[3].id }, { scryfallId: cards[4].id, qty: 1 }] });
+  const tv = (await call(P.trace, 'GET /vault/me')).body.cards;
+  const a = tv.find(c => c.name === cards[2].name), b = tv.find(c => c.name === cards[3].name), d = tv.find(c => c.name === cards[4].name);
+  // site: list then remove
+  n = discordLog.length; await call(P.trace, 'POST /vault/me', { action: 'update', cardId: a.id, forTrade: true });
+  const ida = postId(n);
+  let row = await L.db.send(new L.GetCommand({ TableName: E.VAULT_TABLE, Key: { pk: 'USER#' + P.trace.discord, sk: 'CARD#' + a.id } }));
+  ok(ida && row.Item.listingMsg && row.Item.listingMsg.messageId === ida, 'Listing post id is remembered on the card', row.Item.listingMsg);
+  n = discordLog.length; await call(P.trace, 'POST /vault/me', { action: 'update', cardId: a.id, forTrade: true });
+  ok(!since(n).some(x => x.path === '/channels/C_TRADES/messages'), 'Turning trade on again does not post a duplicate');
+  n = discordLog.length; r = await call(P.trace, 'POST /vault/me', { action: 'remove', cardId: a.id });
+  ok(r.status === 200 && delOf(n, ida), 'Removing the card on the site deletes its #trades post');
+  // site: trade off
+  n = discordLog.length; await call(P.trace, 'POST /vault/me', { action: 'update', cardId: b.id, forTrade: true }); const idb = postId(n);
+  n = discordLog.length; await call(P.trace, 'POST /vault/me', { action: 'update', cardId: b.id, forTrade: false });
+  ok(delOf(n, idb), 'Turning trade off on the site deletes the post');
+  // Discord: /vault trade on, then /vault remove
+  n = discordLog.length; await interact(P.trace, { name: 'vault', options: [{ type: 1, name: 'trade', options: [{ name: 'card', value: b.id }] }] }); const idb2 = postId(n);
+  n = discordLog.length; await interact(P.trace, { name: 'vault', options: [{ type: 1, name: 'trade', options: [{ name: 'card', value: b.id }, { name: 'on', value: false }] }] });
+  ok(idb2 && delOf(n, idb2), '/vault trade on:false deletes the post');
+  n = discordLog.length; await interact(P.trace, { name: 'vault', options: [{ type: 1, name: 'trade', options: [{ name: 'card', value: b.id }] }] }); const idb3 = postId(n);
+  n = discordLog.length; await interact(P.trace, { name: 'vault', options: [{ type: 1, name: 'remove', options: [{ name: 'card', value: b.id }] }] });
+  ok(delOf(n, idb3), '/vault remove deletes the post');
+  // traded away (last copy) -> post deleted
+  n = discordLog.length; await call(P.trace, 'POST /vault/me', { action: 'update', cardId: d.id, forTrade: true }); const idd = postId(n);
+  await L.db.send(new L.PutCommand({ TableName: E.VAULT_TABLE, Item: { pk: 'USER#' + P.jaxon.discord, sk: 'DAY#' + new Date().toISOString().slice(0, 10), requests: 0 } }));
+  r = await call(P.jaxon, 'POST /trades', { action: 'request', owner: P.trace.discord, cardId: d.id, offer: { type: 'cash', cash: 10 } });
+  await call(P.trace, 'POST /trades', { action: 'accept', id: r.body.id }); await call(P.trace, 'POST /trades', { action: 'complete', id: r.body.id });
+  n = discordLog.length; const fin = await call(P.jaxon, 'POST /trades', { action: 'complete', id: r.body.id });
+  ok(fin.body.status === 'completed' && delOf(n, idd), 'When the last copy is traded away, its #trades post is deleted', fin.body);
+
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

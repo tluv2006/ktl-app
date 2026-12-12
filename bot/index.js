@@ -301,13 +301,16 @@ async function vaultCommand(i) {
       if (!hits.length) return reply({ content: 'That card is not in your vault. Start typing and pick it from the list.' }, true);
       const done = [];
       for (const c of hits) done.push(await store.update(me, c.id, { forTrade: on }));
-      if (on) await later({ kind: 'listed', owner: me, ownerName: done[0].ownerName || await displayName(i), cards: done.map(c => c.name).slice(0, 5), count: done.length, card: done.length === 1 ? done[0] : null });
+      const fresh = done.filter(c => !c.wasForTrade), gone = done.map(c => c.unlisted).filter(Boolean);
+      if (on && fresh.length) await later({ kind: 'listed', owner: me, ownerName: fresh[0].ownerName || await displayName(i), cards: fresh.map(c => c.name).slice(0, 5), count: fresh.length, card: fresh.length === 1 ? fresh[0] : null });
+      if (gone.length) await later({ kind: 'unlisted', refs: gone });
       return reply({ content: `${on ? '🔁 Up for trade' : 'Trade off'}: ${done.map(cardLine).join(', ')}${on ? `\nPeople can request it at ${SITE}/#/trades` : ''}`, allowed_mentions: NONE }, true);
     }
     if (sub.name === 'remove') {
       const hits = await pick(opts.card);
       if (!hits.length) return reply({ content: 'That card is not in your vault.' }, true);
-      await store.remove(me, hits[0].id);
+      const rm = await store.remove(me, hits[0].id);
+      if (rm.unlisted) await later({ kind: 'unlisted', refs: [rm.unlisted] });
       return reply({ content: `Removed from your vault: ${cardLine(hits[0])}`, allowed_mentions: NONE }, true);
     }
     if (sub.name === 'player') {
@@ -333,7 +336,7 @@ async function tradeButton(i) {
     let t, kind;
     if (act === 'accept' || act === 'decline') { t = await store.respond(me, id, act === 'accept'); kind = t.status; }
     else if (act === 'cancel') { t = await store.cancel(me, id); kind = 'cancelled'; }
-    else if (act === 'done') { const r = await store.complete(me, id); t = r.trade; kind = r.settled ? 'completed' : 'done-one'; }
+    else if (act === 'done') { const r = await store.complete(me, id); t = r.trade; kind = r.settled ? 'completed' : 'done-one'; if (r.unlisted && r.unlisted.length) await later({ kind: 'unlisted', refs: r.unlisted }); }
     else return reply({ content: 'Unknown button.' }, true);
     await later({ kind, id: t.id, by: me });
     const msg = { accepted: '✅ Accepted. Meet up and swap, then both press **Mark done**.', declined: 'Declined. They will get a note.', cancelled: 'Trade cancelled.',
@@ -347,6 +350,7 @@ const tradeText = (t, store) => `**${t.from.name}** (<@${t.from.id}>) wants **${
   `from **${t.to.name || 'you'}** (<@${t.to.id}>)\nOffer: **${store.offerText(t.offer)}**${t.offer.type === 'cash' ? ' (settled between you)' : ''}${t.note ? `\nNote: "${t.note}"` : ''}`;
 const btn = (id, label, style) => ({ type: 2, style, custom_id: id, label });
 async function dm(userId, body) { try { const c = await discord('POST', '/users/@me/channels', { recipient_id: userId }); await discord('POST', `/channels/${c.id}/messages`, body); } catch (e) { console.log('dm failed', userId, e.message); } }
+async function deleteMsg(ref) { if (ref && ref.channelId && ref.messageId) await discord('DELETE', `/channels/${ref.channelId}/messages/${ref.messageId}`).catch(e => console.log('delete failed', e.message)); }
 async function edit(ref, body) { if (ref && ref.channelId && ref.messageId) await discord('PATCH', `/channels/${ref.channelId}/messages/${ref.messageId}`, body).catch(e => console.log('edit failed', e.message)); }
 const saveRef = (t, field, ref) => db.send(new UpdateCommand({ TableName: E.VAULT_TABLE, Key: { pk: 'TRADES', sk: 'T#' + t.id }, UpdateExpression: `SET ${field} = :r`, ExpressionAttributeValues: { ':r': ref } }));
 
@@ -356,11 +360,16 @@ async function tradeTask(ev) {
   if (ev.kind === 'listed') {
     if (!E.TRADES_CHANNEL_ID) return;
     const what = ev.count > 1 ? `put **${ev.count} cards** up for trade${ev.cards && ev.cards.length ? `, including ${ev.cards.slice(0, 3).map(n => `**${n}**`).join(', ')}` : ''}` : `put **${(ev.cards || [])[0] || 'a card'}** up for trade`;
-    await discord('POST', `/channels/${E.TRADES_CHANNEL_ID}/messages`, { content: `🔁 **${ev.ownerName || 'A player'}** (<@${ev.owner}>) ${what}.\nRequest it: ${SITE}/#/trades`,
+    const posted = await discord('POST', `/channels/${E.TRADES_CHANNEL_ID}/messages`, { content: `🔁 **${ev.ownerName || 'A player'}** (<@${ev.owner}>) ${what}.\nRequest it: ${SITE}/#/trades`,
       embeds: ev.card && ev.card.image ? [{ title: ev.card.name, description: `${ev.card.set} #${ev.card.number} · ${FL[ev.card.finish] || ev.card.finish}`, image: { url: ev.card.image }, color: 0x3d8bff }] : [],
       components: [{ type: 1, components: [...(ev.card && ev.card.id ? [btn(`tq:${ev.owner}:${ev.card.id}`, '📨 Request trade', 1)] : []), { type: 2, style: 5, label: 'Open Trades', url: `${SITE}/#/trades` }] }], allowed_mentions: NONE });
+    if (ev.card && ev.card.id && posted && posted.id) {
+      const ref = { channelId: E.TRADES_CHANNEL_ID, messageId: posted.id };
+      if (!await store.saveListing(ev.owner, ev.card.id, ref)) await deleteMsg(ref); // taken off trade while we were posting
+    }
     return;
   }
+  if (ev.kind === 'unlisted') { for (const ref of ev.refs || []) await deleteMsg(ref); return; }
   const t = await store.getTrade(ev.id);
   const embed = [{ title: t.card.name, image: { url: t.card.image }, color: 0xf4b942, url: `${SITE}/#/trades` }];
   const reqCh = E.REQUESTS_CHANNEL_ID;
@@ -412,7 +421,7 @@ async function putUpButton(i) {
   if (!mine) return reply({ content: 'Only the card\'s owner can put it up for trade.' }, true);
   try {
     const c = await store.update(me, cardId, { forTrade: true });
-    await later({ kind: 'listed', owner: me, ownerName: c.ownerName || await displayName(i), cards: [c.name], count: 1, card: c });
+    if (!c.wasForTrade) await later({ kind: 'listed', owner: me, ownerName: c.ownerName || await displayName(i), cards: [c.name], count: 1, card: c });
     const msg = i.message || {};
     return update({ content: String(msg.content || '').replace(/Trade is \*\*off\*\*\..*$/s, `🔁 **Up for trade.** Listed in ${E.TRADES_CHANNEL_ID ? `<#${E.TRADES_CHANNEL_ID}>` : '#trades'}.`), embeds: msg.embeds || [], components: [], allowed_mentions: NONE });
   } catch (e) { return reply({ content: errText(e) }, true); }
