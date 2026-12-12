@@ -5,10 +5,11 @@
 # The token is typed hidden and saved encrypted in SSM Parameter Store; it is never printed.
 #
 # Usage:  .\infra\setup-discord-bot.ps1             (asks for everything)
+#         .\infra\setup-discord-bot.ps1 -KeepToken -GuideFor vaults,requests,trades   (redeploy; post only the new how-tos)
 #         .\infra\setup-discord-bot.ps1 -KeepToken  (reuses the saved token, e.g. for a redeploy)
 param(
   [string]$GuildId, [string]$DecksChannelId, [string]$BattleChannelId, [string]$SlabChannelId, [string]$PublicKey,
-  [switch]$KeepToken, [switch]$SkipGuides,
+  [switch]$KeepToken, [switch]$SkipGuides, [string[]]$GuideFor = @('slab', 'battle', 'vaults', 'requests', 'trades'),
   [string]$Profile = 'gridconnect-sso', [string]$Region = 'us-east-1', [string]$Stack = 'ktl-app', [string]$AppName = 'ktl'
 )
 $ErrorActionPreference = 'Stop'
@@ -45,7 +46,7 @@ if (-not $KeepToken) {
 # Package the API, the bot and the deck watcher.
 node api/build.mjs; if ($LASTEXITCODE -ne 0) { throw 'catalog build failed' }
 $keys = @{}
-$packs = @{ api = @('api\index.js', 'api\battles.js', 'api\catalog.json', 'api\package.json'); bot = @('bot\index.js', 'bot\package.json', 'api\battles.js', 'api\catalog.json'); watcher = @('watcher\index.js', 'watcher\package.json') }
+$packs = @{ api = @('api\index.js', 'api\battles.js', 'api\playervault.js', 'api\catalog.json', 'api\package.json'); bot = @('bot\index.js', 'bot\package.json', 'api\battles.js', 'api\playervault.js', 'api\catalog.json'); watcher = @('watcher\index.js', 'watcher\package.json') }
 foreach ($name in $packs.Keys) {
   $zip = Join-Path $env:TEMP "ktl-$name.zip"; if (Test-Path $zip) { Remove-Item $zip }
   Compress-Archive -Path $packs[$name] -DestinationPath $zip
@@ -68,17 +69,19 @@ if ($LASTEXITCODE -ne 0) { throw 'update-stack failed' }
 aws cloudformation wait stack-update-complete --stack-name $Stack --profile $Profile --region $Region
 if ($LASTEXITCODE -ne 0) { throw 'Stack update did not finish cleanly. Check the CloudFormation console.' }
 
-# Register the /battle command in your server (instant for a single server).
+# Register the /battle and /vault commands in your server (instant for a single server).
 $appId = $prev.DiscordClientId
 $tok = aws ssm get-parameter --name $param --with-decryption --query Parameter.Value --output text --profile $Profile --region $Region
 $body = Get-Content bot\commands.json -Raw
 Invoke-RestMethod -Method Put -Uri "https://discord.com/api/v10/applications/$appId/guilds/$GuildId/commands" -Headers @{ Authorization = "Bot $tok"; 'User-Agent' = 'KTLBot/1.0' } -ContentType 'application/json' -Body $body | Out-Null
-'/battle command registered.'
+'/battle and /vault commands registered.'
 # Post the how-to in each channel (first run only; pass -SkipGuides to stop it, or re-post by deleting the old one first).
 if (-not $SkipGuides) {
   $g = Get-Content bot\guides.json -Raw -Encoding UTF8 | ConvertFrom-Json
   $h = @{ Authorization = "Bot $tok"; 'User-Agent' = 'KTLBot/1.0' }
-  foreach ($pair in @(@($SlabChannelId, $g.slab), @($BattleChannelId, $g.battle))) {
+  $prev2 = @{}; (aws cloudformation describe-stacks --stack-name $Stack --profile $Profile --region $Region --query 'Stacks[0].Parameters' --output json | ConvertFrom-Json) | ForEach-Object { $prev2[$_.ParameterKey] = $_.ParameterValue }
+  $chan = @{ slab = $SlabChannelId; battle = $BattleChannelId; vaults = $prev2.VaultsChannelId; requests = $prev2.RequestsChannelId; trades = $prev2.TradesChannelId }
+  foreach ($pair in @($GuideFor | Where-Object { $chan[$_] -and $g.$_ } | ForEach-Object { ,@($chan[$_], $g.$_) })) {
     try { Invoke-RestMethod -Method Post -Uri "https://discord.com/api/v10/channels/$($pair[0])/messages" -Headers $h -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes((@{ content = $pair[1]; allowed_mentions = @{ parse = @() } } | ConvertTo-Json -Compress))) | Out-Null; "How-to posted in channel $($pair[0])." }
     catch { "Could not post in channel $($pair[0]): $($_.Exception.Message). Check the bot can see and send messages there." }
   }

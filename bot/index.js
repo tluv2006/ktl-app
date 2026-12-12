@@ -1,4 +1,4 @@
-// KTL Discord bot. One Lambda, three jobs:
+// KTL Discord bot. One Lambda, four jobs (the fourth: player vaults and trades, see the end of this file):
 //  1. Interactions endpoint (Function URL): /battle start, /battle winner, and the buttons on slab entries.
 //     Every request is checked against the app's Ed25519 public key before anything else happens.
 //  2. Every minute: read new messages in the slab-entry channel, and for each [[Card Name]] reply with the
@@ -8,8 +8,10 @@ const crypto = require('crypto');
 const { DynamoDBClient } = require('@aws-sdk/client-dynamodb');
 const { DynamoDBDocumentClient, GetCommand, PutCommand, QueryCommand, UpdateCommand, DeleteCommand } = require('@aws-sdk/lib-dynamodb');
 const { SSMClient, GetParameterCommand } = require('@aws-sdk/client-ssm');
+const { LambdaClient, InvokeCommand } = require('@aws-sdk/client-lambda');
 const battles = require('./battles.js');
 const catalog = require('./catalog.json');
+const playerVault = require('./playervault.js');
 
 const db = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 const ssm = new SSMClient({});
@@ -126,36 +128,44 @@ async function printings(query) {
 }
 function entryMessage(p, pick, note) {
   const c = p.prints[pick];
-  const rows = [];
-  if (p.prints.length > 1) rows.push({ type: 1, components: [{ type: 3, custom_id: `slab:print:${p.id}`, placeholder: 'Pick the printing you own',
+  const rows = [], pre = p.kind === 'pv' ? 'pv' : 'slab', qty = p.qty > 1 ? `${p.qty}× ` : '';
+  if (p.prints.length > 1) rows.push({ type: 1, components: [{ type: 3, custom_id: `${pre}:print:${p.id}`, placeholder: 'Pick the printing you own',
     options: p.prints.map((x, k) => ({ label: `${x.setName}`.slice(0, 90), description: `${x.set} #${x.number}${x.promo ? ' · ' + x.promo : ''} · ${x.year}`.slice(0, 95), value: String(k), default: k === pick })) }] });
-  rows.push({ type: 1, components: [...c.finishes.slice(0, 3).map(f => ({ type: 2, style: 3, custom_id: `slab:ok:${p.id}:${f}`, label: `Add ${FINISH[f] || f}` })),
-    { type: 2, style: 4, custom_id: `slab:no:${p.id}`, label: 'Not mine' }] });
+  rows.push({ type: 1, components: [...c.finishes.slice(0, 3).map(f => ({ type: 2, style: 3, custom_id: `${pre}:ok:${p.id}:${f}`, label: `Add ${qty}${FINISH[f] || f}` })),
+    { type: 2, style: 4, custom_id: `${pre}:no:${p.id}`, label: 'Not mine' }] });
   return {
-    content: note || `<@${p.discordId}> is this the card you own? Pick the printing, then the finish.`,
+    content: note || (pre === 'pv' ? `<@${p.discordId}> adding ${qty}**${p.name}** to your vault. Pick the printing, then the finish.` : `<@${p.discordId}> is this the card you own? Pick the printing, then the finish.`),
     embeds: [{ title: p.name, description: `${c.setName} (${c.set} #${c.number})${c.promo ? `\n${c.promo}` : ''}\nOnly <@${p.discordId}> can confirm.`, image: { url: c.image }, color: 0x3d8bff }],
     components: rows, allowed_mentions: { users: [p.discordId] }
   };
 }
 
 async function slabPoll() {
-  if (!E.SLAB_CHANNEL_ID) return { skipped: true };
-  const curKey = { pk, sk: 'CURSOR#slab' };
+  const out = {};
+  if (E.SLAB_CHANNEL_ID) out.slab = await pollChannel(E.SLAB_CHANNEL_ID, 'slab');
+  if (E.VAULTS_CHANNEL_ID && E.VAULT_TABLE) out.vaults = await pollChannel(E.VAULTS_CHANNEL_ID, 'pv').catch(e => { console.error('vaults poll', e); return { error: e.message }; });
+  return out;
+}
+async function pollChannel(channelId, kind) {
+  const curKey = { pk, sk: kind === 'pv' ? 'CURSOR#vaults' : 'CURSOR#slab' };
   const cur = (await db.send(new GetCommand({ TableName: T, Key: curKey }))).Item;
   if (!cur) { // first run: start from now, don't replay old messages
-    const last = await discord('GET', `/channels/${E.SLAB_CHANNEL_ID}/messages?limit=1`);
+    const last = await discord('GET', `/channels/${channelId}/messages?limit=1`);
     await db.send(new PutCommand({ TableName: T, Item: { ...curKey, after: last[0] ? last[0].id : '0' } }));
     return { started: true };
   }
-  const msgs = (await discord('GET', `/channels/${E.SLAB_CHANNEL_ID}/messages?limit=50&after=${cur.after}`)).sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1));
+  const msgs = (await discord('GET', `/channels/${channelId}/messages?limit=50&after=${cur.after}`)).sort((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1));
   let handled = 0;
   for (const m of msgs) {
     if (!m.author || m.author.bot) continue;
     const asks = [...(m.content || '').matchAll(/\[\[([^\]]{2,80})\]\]/g)].map(x => x[1]).slice(0, 3);
-    for (const [k, ask] of asks.entries()) {
+    for (const [k, raw] of asks.entries()) {
+      // In #vaults, "[[2x Sol Ring]]" or "[[2 Sol Ring]]" adds two copies.
+      const qm = kind === 'pv' ? /^\s*(\d{1,3})\s*x?\s+(.+)$/i.exec(raw) : null;
+      const ask = qm ? qm[2] : raw, qty = qm ? Math.max(1, Math.min(99, Number(qm[1]))) : 1;
       const found = await printings(ask);
       if (found.error) { await discord('POST', `/channels/${m.channel_id}/messages`, { content: found.error, message_reference: { message_id: m.id }, allowed_mentions: { parse: [] } }); continue; }
-      const p = { id: `${m.id}-${k}`, discordId: m.author.id, authorName: m.member && m.member.nick || m.author.global_name || m.author.username, ...found, pick: 0 };
+      const p = { id: `${m.id}-${k}`, kind, qty, discordId: m.author.id, authorName: m.member && m.member.nick || m.author.global_name || m.author.username, ...found, pick: 0 };
       await db.send(new PutCommand({ TableName: T, Item: { pk, sk: 'PENDING#' + p.id, ...p, at: new Date().toISOString() } }));
       await discord('POST', `/channels/${m.channel_id}/messages`, { ...entryMessage(p, 0), message_reference: { message_id: m.id } });
       handled++;
@@ -205,10 +215,194 @@ async function announceFromSite(ev) {
     allowed_mentions: { users: b.winnerDiscordId ? [b.winnerDiscordId] : [] } });
 }
 
+// ---------- player vaults and trades ----------
+// The vault data lives in its own table (VAULT_TABLE); the rules are in playervault.js, shared with the site's API.
+// Channels: #vaults (VAULTS_CHANNEL_ID) for [[card]] intake, #requests (REQUESTS_CHANNEL_ID) for trade requests with
+// Accept/Decline buttons only the owner can use, #trades (TRADES_CHANNEL_ID) as the public feed of listings and done deals.
+const lambda = new LambdaClient({});
+const FL = playerVault.FINISH_LABEL;
+const pv = () => playerVault({ db, VT: E.VAULT_TABLE, PT: T, pod: E.POD });
+// Slow follow-ups (posts, DMs, message edits) run in a second, async invocation so buttons answer Discord within 3 seconds.
+const later = (msg) => (E.SELF_FN ? lambda.send(new InvokeCommand({ FunctionName: E.SELF_FN, InvocationType: 'Event', Payload: Buffer.from(JSON.stringify({ task: 'trade', ...msg })) })) : tradeTask(msg));
+const userOf = (i) => (i.member && i.member.user) || i.user || {};
+const displayName = (i) => { const u = userOf(i); return nameFor({ [u.id]: u }, { [u.id]: i.member || {} }, u.id); };
+const cardLine = (c) => `${c.qty > 1 ? c.qty + '× ' : ''}**${c.name}** · ${c.set} #${c.number}${c.finish !== 'nonfoil' ? ' · ' + (FL[c.finish] || c.finish) : ''}${c.forTrade ? ' 🔁' : ''}`;
+const errText = (e) => { if (e.code >= 400 && e.code < 600) return e.message; throw e; };
+const NONE = { parse: [] };
+
+async function pvButton(i) {
+  const [, act, id, finish] = i.data.custom_id.split(':');
+  const user = userOf(i);
+  const p = (await db.send(new GetCommand({ TableName: T, Key: { pk, sk: 'PENDING#' + id } }))).Item;
+  if (!p) return reply({ content: 'This entry has expired. Post the [[card]] again.' }, true);
+  if (user.id !== p.discordId) return reply({ content: `Only <@${p.discordId}> can add this one to their vault.`, allowed_mentions: NONE }, true);
+  if (act === 'print') {
+    const pick = Number(i.data.values[0]) || 0;
+    await db.send(new UpdateCommand({ TableName: T, Key: { pk, sk: 'PENDING#' + id }, UpdateExpression: 'SET pick = :k', ExpressionAttributeValues: { ':k': pick } }));
+    return update(entryMessage(p, pick));
+  }
+  if (act === 'no') {
+    await db.send(new DeleteCommand({ TableName: T, Key: { pk, sk: 'PENDING#' + id } }));
+    return update({ content: 'Skipped. Post another [[card]] any time.', embeds: [], components: [], allowed_mentions: NONE });
+  }
+  if (act === 'ok') {
+    const c = p.prints[p.pick || 0];
+    const name = await nameFor({}, {}, p.discordId).catch(() => p.authorName);
+    try {
+      await pv().addResolved(p.discordId, name === 'Player' ? p.authorName : name, [{ sid: c.id, name: p.name, set: c.set, setName: c.setName, number: c.number, finish: finish || 'nonfoil', rarity: '', image: c.image, imageBack: c.imageBack, price: null, qty: p.qty || 1, forTrade: false }]);
+    } catch (e) { return reply({ content: errText(e) }, true); }
+    await db.send(new DeleteCommand({ TableName: T, Key: { pk, sk: 'PENDING#' + id } }));
+    return update({ content: `✅ Added to <@${p.discordId}>'s vault: ${p.qty > 1 ? p.qty + '× ' : ''}**${p.name}** · ${c.setName} (${c.set} #${c.number}) · ${FINISH[finish] || finish}\nTrade is **off**. To offer it: \`/vault trade\` or ${SITE}/#/my-vault`,
+      embeds: [{ title: p.name, image: { url: c.image }, color: 0x3ddc97 }], components: [], allowed_mentions: NONE });
+  }
+  return reply({ content: 'Unknown button.' }, true);
+}
+
+async function vaultAutocomplete(i) {
+  const sub = (i.data.options || [])[0] || {};
+  const focused = (sub.options || []).find(o => o.focused) || {};
+  const typed = String(focused.value || '').toLowerCase();
+  const cards = (await pv().list(userOf(i).id)).filter(c => !typed || c.name.toLowerCase().includes(typed)).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 25);
+  return json(200, { type: 8, data: { choices: cards.map(c => ({ name: `${c.name} · ${c.set} #${c.number} · ${FL[c.finish] || c.finish}${c.qty > 1 ? ' ×' + c.qty : ''}${c.forTrade ? ' (for trade)' : ''}`.slice(0, 100), value: c.id })) } });
+}
+
+async function vaultCommand(i) {
+  if (!E.VAULT_TABLE) return reply({ content: 'Player vaults are not set up yet.' }, true);
+  const sub = (i.data.options || [])[0] || {};
+  const opts = Object.fromEntries((sub.options || []).map(o => [o.name, o.value]));
+  const me = userOf(i).id;
+  const store = pv();
+  const pick = async (val) => { const all = await store.list(me); const exact = all.filter(c => c.id === val); return exact.length ? exact : all.filter(c => c.name.toLowerCase() === String(val || '').toLowerCase()); };
+  try {
+    if (sub.name === 'show') {
+      const cards = (await store.list(me)).sort((a, b) => a.name.localeCompare(b.name));
+      if (!cards.length) return reply({ content: `Your vault is empty. Post cards like \`[[Sol Ring]]\` in ${E.VAULTS_CHANNEL_ID ? `<#${E.VAULTS_CHANNEL_ID}>` : '#vaults'}, or import a ManaBox or Moxfield CSV at ${SITE}/#/my-vault` }, true);
+      const total = cards.reduce((a, c) => a + c.qty, 0), ft = cards.filter(c => c.forTrade).length;
+      return reply({ content: `**Your vault:** ${total} cards (${cards.length} printings), ${ft} up for trade 🔁\n${cards.slice(0, 20).map(cardLine).join('\n')}${cards.length > 20 ? `\n…and ${cards.length - 20} more. \`/vault dm\` sends the full list.` : ''}\n${SITE}/#/my-vault`, allowed_mentions: NONE }, true);
+    }
+    if (sub.name === 'dm') {
+      const cards = (await store.list(me)).sort((a, b) => a.name.localeCompare(b.name));
+      const lines = cards.length ? cards.map(cardLine) : ['Your vault is empty.'];
+      const chunks = []; let cur = `**Your KTL vault** (${cards.reduce((a, c) => a + c.qty, 0)} cards)\n`;
+      for (const l of lines) { if ((cur + l).length > 1900) { chunks.push(cur); cur = ''; } cur += l + '\n'; }
+      chunks.push(cur + `\n${SITE}/#/my-vault`);
+      try {
+        const dm = await discord('POST', '/users/@me/channels', { recipient_id: me });
+        for (const c of chunks.slice(0, 8)) { await discord('POST', `/channels/${dm.id}/messages`, { content: c, allowed_mentions: NONE }); await sleep(200); }
+        if (chunks.length > 8) await discord('POST', `/channels/${dm.id}/messages`, { content: `That's the first part. See the whole vault at ${SITE}/#/my-vault` });
+      } catch { return reply({ content: 'I could not DM you. Allow direct messages from server members (Privacy Settings) and try again.' }, true); }
+      return reply({ content: 'Sent your vault list to your DMs. 📬' }, true);
+    }
+    if (sub.name === 'trade') {
+      const on = opts.on !== false;
+      const hits = await pick(opts.card);
+      if (!hits.length) return reply({ content: 'That card is not in your vault. Start typing and pick it from the list.' }, true);
+      const done = [];
+      for (const c of hits) done.push(await store.update(me, c.id, { forTrade: on }));
+      if (on) await later({ kind: 'listed', owner: me, ownerName: done[0].ownerName || await displayName(i), cards: done.map(c => c.name).slice(0, 5), count: done.length, card: done.length === 1 ? done[0] : null });
+      return reply({ content: `${on ? '🔁 Up for trade' : 'Trade off'}: ${done.map(cardLine).join(', ')}${on ? `\nPeople can request it at ${SITE}/#/trades` : ''}`, allowed_mentions: NONE }, true);
+    }
+    if (sub.name === 'remove') {
+      const hits = await pick(opts.card);
+      if (!hits.length) return reply({ content: 'That card is not in your vault.' }, true);
+      await store.remove(me, hits[0].id);
+      return reply({ content: `Removed from your vault: ${cardLine(hits[0])}`, allowed_mentions: NONE }, true);
+    }
+    if (sub.name === 'player') {
+      const who = opts.user;
+      const cards = (await store.board()).filter(c => c.owner === who).sort((a, b) => a.name.localeCompare(b.name));
+      if (!cards.length) return reply({ content: `<@${who}> has nothing up for trade right now.`, allowed_mentions: NONE }, true);
+      return reply({ content: `**<@${who}>'s cards up for trade:**\n${cards.slice(0, 25).map(cardLine).join('\n')}${cards.length > 25 ? `\n…and ${cards.length - 25} more.` : ''}\nRequest one at ${SITE}/#/trades`, allowed_mentions: NONE }, true);
+    }
+    if (sub.name === 'trades') {
+      const ts = (await store.myTrades(me)).filter(t => ['requested', 'accepted'].includes(t.status));
+      if (!ts.length) return reply({ content: `No open trades. Browse what's up for trade at ${SITE}/#/trades` }, true);
+      return reply({ content: `**Your open trades**\n${ts.slice(0, 15).map(t => `• ${t.status === 'requested' ? '📨' : '🤝'} **${t.card.name}**: ${t.from.id === me ? `you asked ${t.to.name || `<@${t.to.id}>`}` : `${t.from.name} asked you`}, for ${store.offerText(t.offer)} (${t.status}${t.status === 'accepted' && (t.doneBy || []).includes(me) ? ', you marked done' : ''})`).join('\n')}\n${SITE}/#/trades`, allowed_mentions: NONE }, true);
+    }
+  } catch (e) { return reply({ content: errText(e) }, true); }
+  return reply({ content: 'Unknown command.' }, true);
+}
+
+async function tradeButton(i) {
+  if (!E.VAULT_TABLE) return reply({ content: 'Player vaults are not set up yet.' }, true);
+  const [, act, id] = i.data.custom_id.split(':');
+  const me = userOf(i).id, store = pv();
+  try {
+    let t, kind;
+    if (act === 'accept' || act === 'decline') { t = await store.respond(me, id, act === 'accept'); kind = t.status; }
+    else if (act === 'cancel') { t = await store.cancel(me, id); kind = 'cancelled'; }
+    else if (act === 'done') { const r = await store.complete(me, id); t = r.trade; kind = r.settled ? 'completed' : 'done-one'; }
+    else return reply({ content: 'Unknown button.' }, true);
+    await later({ kind, id: t.id, by: me });
+    const msg = { accepted: '✅ Accepted. Meet up and swap, then both press **Mark done**.', declined: 'Declined. They will get a note.', cancelled: 'Trade cancelled.',
+      'done-one': '👍 Marked done. Waiting on the other player.', completed: '🎉 Trade complete. The cards have moved between your vaults.' }[kind];
+    return reply({ content: msg }, true);
+  } catch (e) { return reply({ content: errText(e) }, true); }
+}
+
+// Posts and edits for trade events. Called async (never inside a 3-second interaction).
+const tradeText = (t, store) => `**${t.from.name}** (<@${t.from.id}>) wants **${t.card.name}** · ${t.card.setName || t.card.set} (${t.card.set} #${t.card.number}) · ${FL[t.card.finish] || t.card.finish}\n` +
+  `from **${t.to.name || 'you'}** (<@${t.to.id}>)\nOffer: **${store.offerText(t.offer)}**${t.offer.type === 'cash' ? ' (settled between you)' : ''}${t.note ? `\nNote: "${t.note}"` : ''}`;
+const btn = (id, label, style) => ({ type: 2, style, custom_id: id, label });
+async function dm(userId, body) { try { const c = await discord('POST', '/users/@me/channels', { recipient_id: userId }); await discord('POST', `/channels/${c.id}/messages`, body); } catch (e) { console.log('dm failed', userId, e.message); } }
+async function edit(ref, body) { if (ref && ref.channelId && ref.messageId) await discord('PATCH', `/channels/${ref.channelId}/messages/${ref.messageId}`, body).catch(e => console.log('edit failed', e.message)); }
+const saveRef = (t, field, ref) => db.send(new UpdateCommand({ TableName: E.VAULT_TABLE, Key: { pk: 'TRADES', sk: 'T#' + t.id }, UpdateExpression: `SET ${field} = :r`, ExpressionAttributeValues: { ':r': ref } }));
+
+async function tradeTask(ev) {
+  if (!E.VAULT_TABLE) return;
+  const store = pv();
+  if (ev.kind === 'listed') {
+    if (!E.TRADES_CHANNEL_ID) return;
+    const what = ev.count > 1 ? `put **${ev.count} cards** up for trade${ev.cards && ev.cards.length ? `, including ${ev.cards.slice(0, 3).map(n => `**${n}**`).join(', ')}` : ''}` : `put **${(ev.cards || [])[0] || 'a card'}** up for trade`;
+    await discord('POST', `/channels/${E.TRADES_CHANNEL_ID}/messages`, { content: `🔁 **${ev.ownerName || 'A player'}** (<@${ev.owner}>) ${what}.\nRequest it: ${SITE}/#/trades`,
+      embeds: ev.card && ev.card.image ? [{ title: ev.card.name, description: `${ev.card.set} #${ev.card.number} · ${FL[ev.card.finish] || ev.card.finish}`, image: { url: ev.card.image }, color: 0x3d8bff }] : [], allowed_mentions: NONE });
+    return;
+  }
+  const t = await store.getTrade(ev.id);
+  const embed = [{ title: t.card.name, image: { url: t.card.image }, color: 0xf4b942, url: `${SITE}/#/trades` }];
+  const reqCh = E.REQUESTS_CHANNEL_ID;
+  if (ev.kind === 'requested') {
+    const body = { content: `📨 **Trade request** for <@${t.to.id}>\n${tradeText(t, store)}\nOnly <@${t.to.id}> can answer. Expires in 7 days.`, embeds: embed,
+      components: [{ type: 1, components: [btn(`tr:accept:${t.id}`, 'Accept', 3), btn(`tr:decline:${t.id}`, 'Decline', 4)] }], allowed_mentions: { users: [t.to.id] } };
+    if (reqCh) { const m = await discord('POST', `/channels/${reqCh}/messages`, body); await saveRef(t, 'requestMsg', { channelId: reqCh, messageId: m.id }); }
+    await dm(t.to.id, { ...body, content: `📨 Someone wants a card from your KTL vault.\n${tradeText(t, store)}\nAnswer here or at ${SITE}/#/trades`, allowed_mentions: NONE });
+    return;
+  }
+  const closed = (label) => ({ content: `${label}\n${tradeText(t, store)}`, embeds: embed, components: [], allowed_mentions: NONE });
+  if (ev.kind === 'accepted') {
+    await edit(t.requestMsg, closed(`✅ **Accepted** by ${t.to.name || `<@${t.to.id}>`}`));
+    const body = { content: `🤝 <@${t.from.id}> <@${t.to.id}> trade accepted: **${t.card.name}** for **${store.offerText(t.offer)}**.\nMeet up and swap. When it's done, you **both** press **Mark done** and the cards move between your vaults${t.offer.type === 'points' ? ' and the points move between your balances' : ''}.`,
+      components: [{ type: 1, components: [btn(`tr:done:${t.id}`, 'Mark done', 3), btn(`tr:cancel:${t.id}`, 'Cancel trade', 2)] }], allowed_mentions: { users: [t.from.id, t.to.id] } };
+    if (reqCh) { const m = await discord('POST', `/channels/${reqCh}/messages`, { ...body, message_reference: t.requestMsg ? { message_id: t.requestMsg.messageId } : undefined }); await saveRef(t, 'acceptMsg', { channelId: reqCh, messageId: m.id }); }
+    await dm(t.from.id, { content: `✅ ${t.to.name || 'The owner'} accepted your request for **${t.card.name}**. Meet up and swap, then press **Mark done** here or at ${SITE}/#/trades`,
+      components: [{ type: 1, components: [btn(`tr:done:${t.id}`, 'Mark done', 3), btn(`tr:cancel:${t.id}`, 'Cancel trade', 2)] }], allowed_mentions: NONE });
+    return;
+  }
+  if (ev.kind === 'declined') { await edit(t.requestMsg, closed('❌ **Declined**')); await dm(t.from.id, { content: `${t.to.name || 'The owner'} declined your request for **${t.card.name}**. Browse other cards at ${SITE}/#/trades`, allowed_mentions: NONE }); return; }
+  if (ev.kind === 'cancelled') {
+    await edit(t.requestMsg, closed('🚫 **Cancelled**'));
+    await edit(t.acceptMsg, { content: `🚫 Trade for **${t.card.name}** was cancelled.`, components: [], allowed_mentions: NONE });
+    const other = ev.by === t.from.id ? t.to.id : t.from.id;
+    await dm(other, { content: `🚫 The trade for **${t.card.name}** was cancelled.`, allowed_mentions: NONE });
+    return;
+  }
+  if (ev.kind === 'done-one') {
+    const who = ev.by === t.from.id ? t.from.name : t.to.name, wait = ev.by === t.from.id ? t.to.id : t.from.id;
+    await edit(t.acceptMsg, { content: `🤝 Trade accepted: **${t.card.name}** for **${store.offerText(t.offer)}**.\n👍 ${who} marked it done. Waiting on <@${wait}> to press **Mark done**.`,
+      components: [{ type: 1, components: [btn(`tr:done:${t.id}`, 'Mark done', 3), btn(`tr:cancel:${t.id}`, 'Cancel trade', 2)] }], allowed_mentions: NONE });
+    return;
+  }
+  if (ev.kind === 'completed') {
+    await edit(t.acceptMsg, { content: `✅ **Trade complete:** **${t.card.name}** for **${store.offerText(t.offer)}**. Cards have moved between vaults.`, components: [], allowed_mentions: NONE });
+    if (E.TRADES_CHANNEL_ID) await discord('POST', `/channels/${E.TRADES_CHANNEL_ID}/messages`, { content: `🤝 **Trade complete!** **${t.from.name}** got **${t.card.name}** from **${t.to.name}** for **${store.offerText(t.offer)}**.`, embeds: embed, allowed_mentions: NONE });
+  }
+}
+
 // ---------- entry ----------
 exports.handler = async (event) => {
   if (event && event.task === 'slab-poll') return slabPoll();
   if (event && event.task === 'announce') { await announceFromSite(event); return { ok: true }; }
+  if (event && event.task === 'trade') { await tradeTask(event); return { ok: true }; }
   if (!event || !event.requestContext || !event.requestContext.http) return { ignored: true };
   const raw = event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString('utf8') : (event.body || '');
   if (!verify(event, raw)) return { statusCode: 401, body: 'invalid request signature' };
@@ -217,10 +411,14 @@ exports.handler = async (event) => {
     if (i.type === 1) return json(200, { type: 1 }); // Discord's endpoint check
     if (i.type === 2 && i.data.name === 'battle') return await battleCommand(i);
     if (i.type === 3 && String(i.data.custom_id).startsWith('slab:')) return await slabButton(i);
+    if (i.type === 3 && String(i.data.custom_id).startsWith('pv:')) return await pvButton(i);
+    if (i.type === 3 && String(i.data.custom_id).startsWith('tr:')) return await tradeButton(i);
+    if (i.type === 2 && i.data.name === 'vault') return await vaultCommand(i);
+    if (i.type === 4 && i.data.name === 'vault') return await vaultAutocomplete(i);
     return reply({ content: 'Not sure what to do with that.' }, true);
   } catch (e) {
     console.error(e);
     return reply({ content: 'Something went wrong on our side. Try again in a moment.' }, true);
   }
 };
-exports._test = { verify, printings, entryMessage, slabPoll };
+exports._test = { verify, printings, entryMessage, slabPoll, tradeTask, vaultCommand, tradeButton, pvButton };

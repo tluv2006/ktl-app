@@ -12,6 +12,8 @@ import Home from './pages/Home.jsx';
 import Life from './pages/Life.jsx';
 import Shop from './pages/Shop.jsx';
 import Vault from './pages/Vault.jsx';
+import MyVault from './pages/MyVault.jsx';
+import Trades from './pages/Trades.jsx';
 import { Terms, Privacy } from './pages/Legal.jsx';
 import { useAuth } from './auth.jsx';
 import SignInGate from './components/SignInGate.jsx';
@@ -19,7 +21,7 @@ import World from './components/World.jsx';
 
 const links = [
   ['/', 'Home'], ['/schedule', 'Schedule'], ['/rules', 'Rules'], ['/brackets', 'Brackets'], ['/standings', 'Standings'],
-  ['/shop', 'Shop'], ['/vault', 'Vault'], ['/decks', 'Decks'], ['/wheel', 'Wheel'], ['/life', 'Life'], ['/gambit', 'Gambit Dice'], ['/modes', 'Mode Dice']
+  ['/shop', 'Shop'], ['/my-vault', 'My Vault'], ['/trades', 'Trades'], ['/vault', 'Prize Vault'], ['/decks', 'Decks'], ['/wheel', 'Wheel'], ['/life', 'Life'], ['/gambit', 'Gambit Dice'], ['/modes', 'Mode Dice']
 ];
 
 // Simple line icons for the phone tab bar and the More sheet.
@@ -36,11 +38,13 @@ const I = {
   wheel: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4',
   dice: 'M5 5h14v14H5zM9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01',
   swords: 'M4 20l6-6M14 4h6v6L9 21l-3-3zM20 20l-6-6M10 4H4v6l3 3',
-  d20: 'M12 2l9 5v10l-9 5-9-5V7zM12 2v20M3 7l18 10M21 7L3 17'
+  d20: 'M12 2l9 5v10l-9 5-9-5V7zM12 2v20M3 7l18 10M21 7L3 17',
+  box: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
+  swap: 'M7 7h13l-4-4M17 17H4l4 4'
 };
 const Icon = ({ d }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>;
 const tabs = [['/', 'Home', I.home], ['/schedule', 'Schedule', I.cal], ['/life', 'Life', I.heart], ['/shop', 'Shop', I.bag]];
-const more = [['/vault', 'Vault', I.swords], ['/standings', 'Standings', I.trophy], ['/decks', 'Decks', I.cards], ['/rules', 'Rules', I.book], ['/brackets', 'Brackets', I.layers],
+const more = [['/my-vault', 'My Vault', I.box], ['/trades', 'Trades', I.swap], ['/vault', 'Prize Vault', I.swords], ['/standings', 'Standings', I.trophy], ['/decks', 'Decks', I.cards], ['/rules', 'Rules', I.book], ['/brackets', 'Brackets', I.layers],
   ['/wheel', 'Spin Wheel', I.wheel], ['/gambit', 'Gambit Dice', I.d20], ['/modes', 'Mode Dice', I.dice]];
 
 const item = ({ isActive }) => (isActive ? 'menu-active' : '');
@@ -75,7 +79,7 @@ export default function App() {
             <NavLink to="/" className="flex items-center gap-2 ml-1"><img src="/img/ktl.png" alt="KTL" className="h-10 w-auto drop-shadow-[0_0_10px_#f4b94266]" /></NavLink>
           </div>
           <div className="navbar-center hidden xl:flex flex-1 justify-center min-w-0">
-            <ul className="menu menu-horizontal gap-0.5 px-0">
+            <ul className="menu menu-horizontal gap-0 2xl:gap-0.5 px-0 [&_a]:px-1.5! 2xl:[&_a]:px-3!">
               {links.map(([to, label]) => <li key={to}><NavLink to={to} end={to === '/'} className={item}>{label}</NavLink></li>)}
             </ul>
           </div>
@@ -98,6 +102,8 @@ export default function App() {
             <Route path="/brackets" element={<Brackets />} />
             <Route path="/shop" element={<Shop />} />
             <Route path="/vault" element={<Vault />} />
+            <Route path="/my-vault" element={<MyVault />} />
+            <Route path="/trades" element={<Trades />} />
             <Route path="/battles" element={<Navigate to="/life" replace />} />
             <Route path="/signin" element={<SignInGate />} />
             <Route path="/terms" element={<Terms />} />
