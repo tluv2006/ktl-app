@@ -491,10 +491,6 @@ Resources:
             Statement:
               - { Effect: Allow, Action: [dynamodb:GetItem, dynamodb:PutItem], Resource: !GetAtt Table.Arn }
               - { Effect: Allow, Action: ssm:GetParameter, Resource: !Sub 'arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${AppName}/${AWS::StackName}/discord-bot-token' }
-              - Effect: Allow
-                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:Query, dynamodb:UpdateItem, dynamodb:DeleteItem, dynamodb:ConditionCheckItem]
-                Resource: [!GetAtt PlayerVaultTable.Arn, !Sub '${PlayerVaultTable.Arn}/index/*']
-              - { Effect: Allow, Action: lambda:InvokeFunction, Resource: !Sub 'arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:${AWS::StackName}-discord-bot' }
 
   WatcherFunction:
     Type: AWS::Lambda::Function
@@ -546,6 +542,10 @@ Resources:
             Statement:
               - { Effect: Allow, Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:Query, dynamodb:UpdateItem, dynamodb:DeleteItem], Resource: !GetAtt Table.Arn }
               - { Effect: Allow, Action: ssm:GetParameter, Resource: !Sub 'arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${AppName}/${AWS::StackName}/discord-bot-token' }
+              - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:Query, dynamodb:UpdateItem, dynamodb:DeleteItem, dynamodb:ConditionCheckItem]
+                Resource: [!GetAtt PlayerVaultTable.Arn, !Sub '${PlayerVaultTable.Arn}/index/*']
+              - { Effect: Allow, Action: lambda:InvokeFunction, Resource: !Sub 'arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:${AWS::StackName}-discord-bot' }
 
   BotFunction:
     Type: AWS::Lambda::Function
