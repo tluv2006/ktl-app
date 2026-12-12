@@ -180,12 +180,15 @@ module.exports = function playerVault({ db, VT, PT, pod, fetchFn = fetch }) {
 
   const list = async (owner) => (await query({ TableName: VT, KeyConditionExpression: 'pk = :p AND begins_with(sk, :s)', ExpressionAttributeValues: { ':p': userPk(owner), ':s': 'CARD#' } })).map(pub);
 
+  // Returns the card plus: wasForTrade (before this change) and unlisted (the #trades post to delete, if trade went off).
   async function update(owner, cardId, patch) {
+    const old = await getCard(owner, cardId);
+    if (!old) throw err(404, 'That card is not in your vault.');
     const t = now(), fields = { updatedAt: t }, removes = [];
     if (typeof patch.forTrade === 'boolean') {
       fields.forTrade = patch.forTrade;
-      if (patch.forTrade) Object.assign(fields, { listedAt: t, gsi1pk: 'TRADE', gsi1sk: `${t}#${owner}#${cardId}` });
-      else removes.push('gsi1pk', 'gsi1sk', 'listedAt');
+      if (patch.forTrade) { if (!old.forTrade) Object.assign(fields, { listedAt: t, gsi1pk: 'TRADE', gsi1sk: `${t}#${owner}#${cardId}` }); }
+      else removes.push('gsi1pk', 'gsi1sk', 'listedAt', 'listingMsg');
     }
     if (patch.qty !== undefined) {
       const n = parseInt(patch.qty, 10);
@@ -199,13 +202,21 @@ module.exports = function playerVault({ db, VT, PT, pod, fetchFn = fetch }) {
     const r = await db.send(new UpdateCommand({ TableName: VT, Key: { pk: userPk(owner), sk: 'CARD#' + cardId }, UpdateExpression: 'SET ' + x.set + (removes.length ? ' REMOVE ' + removes.map(k => '#' + k).join(', ') : ''),
       ConditionExpression: 'attribute_exists(sk)', ExpressionAttributeNames: x.names, ExpressionAttributeValues: x.vals, ReturnValues: 'ALL_NEW' }))
       .catch(e => { if (e.name === 'ConditionalCheckFailedException') throw err(404, 'That card is not in your vault.'); throw e; });
-    return pub(r.Attributes);
+    return { ...pub(r.Attributes), wasForTrade: !!old.forTrade, unlisted: patch.forTrade === false && old.listingMsg ? old.listingMsg : null };
   }
 
   async function remove(owner, cardId) {
-    await db.send(new DeleteCommand({ TableName: VT, Key: { pk: userPk(owner), sk: 'CARD#' + cardId }, ConditionExpression: 'attribute_exists(sk)' }))
+    const r = await db.send(new DeleteCommand({ TableName: VT, Key: { pk: userPk(owner), sk: 'CARD#' + cardId }, ConditionExpression: 'attribute_exists(sk)', ReturnValues: 'ALL_OLD' }))
       .catch(e => { if (e.name === 'ConditionalCheckFailedException') throw err(404, 'That card is not in your vault.'); throw e; });
-    return { ok: true };
+    return { ok: true, unlisted: (r.Attributes && r.Attributes.listingMsg) || null };
+  }
+
+  // Remembers the #trades post for a listed card so it can be deleted when the card comes off trade.
+  // Returns false if the card is gone or no longer for trade (the caller then deletes the post right away).
+  async function saveListing(owner, cardId, ref) {
+    return db.send(new UpdateCommand({ TableName: VT, Key: { pk: userPk(owner), sk: 'CARD#' + cardId }, UpdateExpression: 'SET #lm = :r',
+      ConditionExpression: 'attribute_exists(sk) AND #ft = :yes', ExpressionAttributeNames: { '#lm': 'listingMsg', '#ft': 'forTrade' }, ExpressionAttributeValues: { ':r': ref, ':yes': true } }))
+      .then(() => true, e => { if (e.name === 'ConditionalCheckFailedException') return false; throw e; });
   }
 
   const board = async () => (await query({ TableName: VT, IndexName: 'trade', KeyConditionExpression: 'gsi1pk = :g', ExpressionAttributeValues: { ':g': 'TRADE' }, ScanIndexForward: false })).map(pub);
@@ -300,7 +311,7 @@ module.exports = function playerVault({ db, VT, PT, pod, fetchFn = fetch }) {
       { addedAt: 'if_not_exists(#addedAt, :updatedAt)', forTrade: 'if_not_exists(#forTrade, :no)' });
     const give = { Update: { TableName: VT, Key: { pk: userPk(toId), sk: c.sk }, UpdateExpression: `ADD #qty :one SET ${x.set}`,
       ExpressionAttributeNames: { ...x.names, '#qty': 'qty' }, ExpressionAttributeValues: { ...x.vals, ':one': 1, ':no': false } } };
-    return [take, give];
+    return Object.assign([take, give], { unlisted: c.qty === 1 && c.listingMsg ? c.listingMsg : null });
   }
 
   async function complete(me, id) {
@@ -315,8 +326,8 @@ module.exports = function playerVault({ db, VT, PT, pod, fetchFn = fetch }) {
       return { trade: r.Attributes, settled: false };
     }
     // Both sides are done: move the cards, settle points, close the trade, all or nothing.
-    const items = [...await moveItems(t.to.id, t.from.id, t.from.name, t.card.id)];
-    if (t.offer.type === 'card') items.push(...await moveItems(t.from.id, t.to.id, t.to.name, t.offer.card.id));
+    const m1 = await moveItems(t.to.id, t.from.id, t.from.name, t.card.id), items = [...m1], unlisted = [m1.unlisted];
+    if (t.offer.type === 'card') { const m2 = await moveItems(t.from.id, t.to.id, t.to.name, t.offer.card.id); items.push(...m2); unlisted.push(m2.unlisted); }
     if (t.offer.type === 'points') {
       const [payer, payee] = await Promise.all([linkedPlayer(t.from.id), linkedPlayer(t.to.id)]);
       if (!payer || !payee) throw err(409, 'Both players need to be linked to league players for a points trade.');
@@ -330,12 +341,12 @@ module.exports = function playerVault({ db, VT, PT, pod, fetchFn = fetch }) {
       ConditionExpression: '#s = :acc', ExpressionAttributeNames: { '#s': 'status', '#hist': 'history' }, ExpressionAttributeValues: { ':c': 'completed', ':d': doneBy, ':at': at, ':acc': 'accepted', ':h': [{ at, by: me, what: 'completed' }] } } });
     await db.send(new TransactWriteCommand({ TransactItems: items }))
       .catch(e => { if (e.name === 'TransactionCanceledException') throw err(409, 'Something in this trade changed (a card moved or was removed). Refresh and try again.'); throw e; });
-    return { trade: { ...t, status: 'completed', doneBy, completedAt: at }, settled: true };
+    return { trade: { ...t, status: 'completed', doneBy, completedAt: at }, settled: true, unlisted: unlisted.filter(Boolean) };
   }
 
   const offerText = (o) => (o.type === 'card' ? `${o.card.name} (${o.card.set} #${o.card.number}, ${FINISH_LABEL[o.card.finish] || o.card.finish})` : o.type === 'points' ? `${o.points} league points` : `$${Number(o.cash).toFixed(2).replace(/\.00$/, '')} cash`);
 
-  return { resolve: (rows) => resolve(rows, fetchFn), addResolved, bulk, list, update, remove, board, myTrades, getTrade, request, respond, cancel, complete, linkedPlayer, pointsLeft, offerText };
+  return { resolve: (rows) => resolve(rows, fetchFn), addResolved, bulk, list, update, remove, saveListing, board, myTrades, getTrade, request, respond, cancel, complete, linkedPlayer, pointsLeft, offerText };
 };
 module.exports.parseCollectionCsv = parseCollectionCsv;
 module.exports.moxfieldDeck = moxfieldDeck;

@@ -248,12 +248,14 @@ async function pvButton(i) {
   if (act === 'ok') {
     const c = p.prints[p.pick || 0];
     const name = await nameFor({}, {}, p.discordId).catch(() => p.authorName);
+    let added;
     try {
-      await pv().addResolved(p.discordId, name === 'Player' ? p.authorName : name, [{ sid: c.id, name: p.name, set: c.set, setName: c.setName, number: c.number, finish: finish || 'nonfoil', rarity: '', image: c.image, imageBack: c.imageBack, price: null, qty: p.qty || 1, forTrade: false }]);
+      added = await pv().addResolved(p.discordId, name === 'Player' ? p.authorName : name, [{ sid: c.id, name: p.name, set: c.set, setName: c.setName, number: c.number, finish: finish || 'nonfoil', rarity: '', image: c.image, imageBack: c.imageBack, price: null, qty: p.qty || 1, forTrade: false }]);
     } catch (e) { return reply({ content: errText(e) }, true); }
     await db.send(new DeleteCommand({ TableName: T, Key: { pk, sk: 'PENDING#' + id } }));
     return update({ content: `✅ Added to <@${p.discordId}>'s vault: ${p.qty > 1 ? p.qty + '× ' : ''}**${p.name}** · ${c.setName} (${c.set} #${c.number}) · ${FINISH[finish] || finish}\nTrade is **off**. To offer it: \`/vault trade\` or ${SITE}/#/my-vault`,
-      embeds: [{ title: p.name, image: { url: c.image }, color: 0x3ddc97 }], components: [], allowed_mentions: NONE });
+      embeds: [{ title: p.name, image: { url: c.image }, color: 0x3ddc97 }],
+      components: added && added[0] && !added[0].forTrade ? [{ type: 1, components: [btn(`pt:${added[0].id}`, '🔁 Put up for trade', 1)] }] : [], allowed_mentions: NONE });
   }
   return reply({ content: 'Unknown button.' }, true);
 }
@@ -299,13 +301,16 @@ async function vaultCommand(i) {
       if (!hits.length) return reply({ content: 'That card is not in your vault. Start typing and pick it from the list.' }, true);
       const done = [];
       for (const c of hits) done.push(await store.update(me, c.id, { forTrade: on }));
-      if (on) await later({ kind: 'listed', owner: me, ownerName: done[0].ownerName || await displayName(i), cards: done.map(c => c.name).slice(0, 5), count: done.length, card: done.length === 1 ? done[0] : null });
+      const fresh = done.filter(c => !c.wasForTrade), gone = done.map(c => c.unlisted).filter(Boolean);
+      if (on && fresh.length) await later({ kind: 'listed', owner: me, ownerName: fresh[0].ownerName || await displayName(i), cards: fresh.map(c => c.name).slice(0, 5), count: fresh.length, card: fresh.length === 1 ? fresh[0] : null });
+      if (gone.length) await later({ kind: 'unlisted', refs: gone });
       return reply({ content: `${on ? '🔁 Up for trade' : 'Trade off'}: ${done.map(cardLine).join(', ')}${on ? `\nPeople can request it at ${SITE}/#/trades` : ''}`, allowed_mentions: NONE }, true);
     }
     if (sub.name === 'remove') {
       const hits = await pick(opts.card);
       if (!hits.length) return reply({ content: 'That card is not in your vault.' }, true);
-      await store.remove(me, hits[0].id);
+      const rm = await store.remove(me, hits[0].id);
+      if (rm.unlisted) await later({ kind: 'unlisted', refs: [rm.unlisted] });
       return reply({ content: `Removed from your vault: ${cardLine(hits[0])}`, allowed_mentions: NONE }, true);
     }
     if (sub.name === 'player') {
@@ -331,7 +336,7 @@ async function tradeButton(i) {
     let t, kind;
     if (act === 'accept' || act === 'decline') { t = await store.respond(me, id, act === 'accept'); kind = t.status; }
     else if (act === 'cancel') { t = await store.cancel(me, id); kind = 'cancelled'; }
-    else if (act === 'done') { const r = await store.complete(me, id); t = r.trade; kind = r.settled ? 'completed' : 'done-one'; }
+    else if (act === 'done') { const r = await store.complete(me, id); t = r.trade; kind = r.settled ? 'completed' : 'done-one'; if (r.unlisted && r.unlisted.length) await later({ kind: 'unlisted', refs: r.unlisted }); }
     else return reply({ content: 'Unknown button.' }, true);
     await later({ kind, id: t.id, by: me });
     const msg = { accepted: '✅ Accepted. Meet up and swap, then both press **Mark done**.', declined: 'Declined. They will get a note.', cancelled: 'Trade cancelled.',
@@ -345,6 +350,7 @@ const tradeText = (t, store) => `**${t.from.name}** (<@${t.from.id}>) wants **${
   `from **${t.to.name || 'you'}** (<@${t.to.id}>)\nOffer: **${store.offerText(t.offer)}**${t.offer.type === 'cash' ? ' (settled between you)' : ''}${t.note ? `\nNote: "${t.note}"` : ''}`;
 const btn = (id, label, style) => ({ type: 2, style, custom_id: id, label });
 async function dm(userId, body) { try { const c = await discord('POST', '/users/@me/channels', { recipient_id: userId }); await discord('POST', `/channels/${c.id}/messages`, body); } catch (e) { console.log('dm failed', userId, e.message); } }
+async function deleteMsg(ref) { if (ref && ref.channelId && ref.messageId) await discord('DELETE', `/channels/${ref.channelId}/messages/${ref.messageId}`).catch(e => console.log('delete failed', e.message)); }
 async function edit(ref, body) { if (ref && ref.channelId && ref.messageId) await discord('PATCH', `/channels/${ref.channelId}/messages/${ref.messageId}`, body).catch(e => console.log('edit failed', e.message)); }
 const saveRef = (t, field, ref) => db.send(new UpdateCommand({ TableName: E.VAULT_TABLE, Key: { pk: 'TRADES', sk: 'T#' + t.id }, UpdateExpression: `SET ${field} = :r`, ExpressionAttributeValues: { ':r': ref } }));
 
@@ -354,10 +360,16 @@ async function tradeTask(ev) {
   if (ev.kind === 'listed') {
     if (!E.TRADES_CHANNEL_ID) return;
     const what = ev.count > 1 ? `put **${ev.count} cards** up for trade${ev.cards && ev.cards.length ? `, including ${ev.cards.slice(0, 3).map(n => `**${n}**`).join(', ')}` : ''}` : `put **${(ev.cards || [])[0] || 'a card'}** up for trade`;
-    await discord('POST', `/channels/${E.TRADES_CHANNEL_ID}/messages`, { content: `🔁 **${ev.ownerName || 'A player'}** (<@${ev.owner}>) ${what}.\nRequest it: ${SITE}/#/trades`,
-      embeds: ev.card && ev.card.image ? [{ title: ev.card.name, description: `${ev.card.set} #${ev.card.number} · ${FL[ev.card.finish] || ev.card.finish}`, image: { url: ev.card.image }, color: 0x3d8bff }] : [], allowed_mentions: NONE });
+    const posted = await discord('POST', `/channels/${E.TRADES_CHANNEL_ID}/messages`, { content: `🔁 **${ev.ownerName || 'A player'}** (<@${ev.owner}>) ${what}.\nRequest it: ${SITE}/#/trades`,
+      embeds: ev.card && ev.card.image ? [{ title: ev.card.name, description: `${ev.card.set} #${ev.card.number} · ${FL[ev.card.finish] || ev.card.finish}`, image: { url: ev.card.image }, color: 0x3d8bff }] : [],
+      components: [{ type: 1, components: [...(ev.card && ev.card.id ? [btn(`tq:${ev.owner}:${ev.card.id}`, '📨 Request trade', 1)] : []), { type: 2, style: 5, label: 'Open Trades', url: `${SITE}/#/trades` }] }], allowed_mentions: NONE });
+    if (ev.card && ev.card.id && posted && posted.id) {
+      const ref = { channelId: E.TRADES_CHANNEL_ID, messageId: posted.id };
+      if (!await store.saveListing(ev.owner, ev.card.id, ref)) await deleteMsg(ref); // taken off trade while we were posting
+    }
     return;
   }
+  if (ev.kind === 'unlisted') { for (const ref of ev.refs || []) await deleteMsg(ref); return; }
   const t = await store.getTrade(ev.id);
   const embed = [{ title: t.card.name, image: { url: t.card.image }, color: 0xf4b942, url: `${SITE}/#/trades` }];
   const reqCh = E.REQUESTS_CHANNEL_ID;
@@ -398,6 +410,67 @@ async function tradeTask(ev) {
   }
 }
 
+// ---------- trade buttons on Discord posts ----------
+// pt:<cardId>                 owner puts a card from a #vaults confirmation up for trade
+// tq:<owner>:<cardId>         "Request trade" on a #trades listing -> private menu of what to offer
+// to:c|p|$:<owner>:<cardId>   offer one of your cards (select) / points / cash (pop-up form)
+// tm:p|$:<owner>:<cardId>     the points / cash form submitted
+async function putUpButton(i) {
+  const cardId = i.data.custom_id.slice(3), me = userOf(i).id, store = pv();
+  const mine = (await store.list(me)).find(c => c.id === cardId);
+  if (!mine) return reply({ content: 'Only the card\'s owner can put it up for trade.' }, true);
+  try {
+    const c = await store.update(me, cardId, { forTrade: true });
+    if (!c.wasForTrade) await later({ kind: 'listed', owner: me, ownerName: c.ownerName || await displayName(i), cards: [c.name], count: 1, card: c });
+    const msg = i.message || {};
+    return update({ content: String(msg.content || '').replace(/Trade is \*\*off\*\*\..*$/s, `🔁 **Up for trade.** Listed in ${E.TRADES_CHANNEL_ID ? `<#${E.TRADES_CHANNEL_ID}>` : '#trades'}.`), embeds: msg.embeds || [], components: [], allowed_mentions: NONE });
+  } catch (e) { return reply({ content: errText(e) }, true); }
+}
+
+async function offerMenu(i) {
+  const [, owner, ...rest] = i.data.custom_id.split(':'); const cardId = rest.join(':');
+  const me = userOf(i).id, store = pv();
+  if (me === owner) return reply({ content: 'That\'s your own card. 🙂' }, true);
+  const all = await store.board();
+  const card = all.find(c => c.owner === owner && c.id === cardId);
+  if (!card) return reply({ content: 'That card is no longer up for trade.' }, true);
+  const mine = (await store.list(me)).sort((a, b) => a.name.localeCompare(b.name));
+  const rows = [];
+  if (mine.length) rows.push({ type: 1, components: [{ type: 3, custom_id: `to:c:${owner}:${cardId}`, placeholder: 'Offer one of your cards…',
+    options: mine.slice(0, 25).map(c => ({ label: c.name.slice(0, 100), description: `${c.set} #${c.number} · ${FL[c.finish] || c.finish}${c.qty > 1 ? ' · ×' + c.qty : ''}`.slice(0, 100), value: c.id })) }] });
+  rows.push({ type: 1, components: [btn(`to:p:${owner}:${cardId}`, '🪙 Offer points', 2), btn(`to:$:${owner}:${cardId}`, '💵 Offer cash', 2), { type: 2, style: 5, label: 'More options on the site', url: `${SITE}/#/trades` }] });
+  return reply({ content: `What do you offer **${card.ownerName || 'them'}** for **${card.name}** (${card.set} #${card.number}, ${FL[card.finish] || card.finish})?` +
+    (mine.length > 25 ? '\n_Showing your first 25 cards (A to Z). For others, use the site._' : mine.length ? '' : '\n_Your vault is empty, so offer points or cash, or add cards in #vaults first._'),
+    components: rows, allowed_mentions: NONE }, true);
+}
+
+async function offerPick(i) {
+  const [, kind, owner, ...rest] = i.data.custom_id.split(':'); const cardId = rest.join(':');
+  if (kind === 'c') return sendRequest(i, owner, cardId, { type: 'card', cardId: (i.data.values || [])[0] }, '', true);
+  const pts = kind === 'p';
+  return json(200, { type: 9, data: { custom_id: `tm:${kind}:${owner}:${cardId}`, title: pts ? 'Offer league points' : 'Offer cash',
+    components: [
+      { type: 1, components: [{ type: 4, custom_id: 'amount', style: 1, label: pts ? 'Points' : 'Cash amount ($)', placeholder: pts ? '20' : '25', required: true, max_length: 8 }] },
+      { type: 1, components: [{ type: 4, custom_id: 'note', style: 2, label: 'Note (optional)', placeholder: 'Swap at the table on Day 2?', required: false, max_length: 300 }] }] } });
+}
+
+async function offerForm(i) {
+  const [, kind, owner, ...rest] = i.data.custom_id.split(':'); const cardId = rest.join(':');
+  const f = Object.fromEntries((i.data.components || []).flatMap(r => r.components || []).map(c => [c.custom_id, c.value]));
+  const offer = kind === 'p' ? { type: 'points', points: f.amount } : { type: 'cash', cash: f.amount };
+  return sendRequest(i, owner, cardId, offer, f.note || '', false);
+}
+
+async function sendRequest(i, owner, cardId, offer, note, edit) {
+  const me = userOf(i).id, store = pv();
+  try {
+    const t = await store.request(me, await displayName(i), { owner, cardId, offer, note });
+    await later({ kind: 'requested', id: t.id, by: me });
+    const msg = { content: `📨 Request sent to **${t.to.name || 'the owner'}** for **${t.card.name}**, offering **${store.offerText(t.offer)}**. You'll get a DM when they answer. Track it with \`/vault trades\`.`, components: [], allowed_mentions: NONE };
+    return edit ? update(msg) : reply(msg, true);
+  } catch (e) { return reply({ content: errText(e) }, true); }
+}
+
 // ---------- entry ----------
 exports.handler = async (event) => {
   if (event && event.task === 'slab-poll') return slabPoll();
@@ -413,6 +486,10 @@ exports.handler = async (event) => {
     if (i.type === 3 && String(i.data.custom_id).startsWith('slab:')) return await slabButton(i);
     if (i.type === 3 && String(i.data.custom_id).startsWith('pv:')) return await pvButton(i);
     if (i.type === 3 && String(i.data.custom_id).startsWith('tr:')) return await tradeButton(i);
+    if (i.type === 3 && String(i.data.custom_id).startsWith('pt:')) return await putUpButton(i);
+    if (i.type === 3 && String(i.data.custom_id).startsWith('tq:')) return await offerMenu(i);
+    if (i.type === 3 && String(i.data.custom_id).startsWith('to:')) return await offerPick(i);
+    if (i.type === 5 && String(i.data.custom_id).startsWith('tm:')) return await offerForm(i);
     if (i.type === 2 && i.data.name === 'vault') return await vaultCommand(i);
     if (i.type === 4 && i.data.name === 'vault') return await vaultAutocomplete(i);
     return reply({ content: 'Not sure what to do with that.' }, true);
@@ -421,4 +498,4 @@ exports.handler = async (event) => {
     return reply({ content: 'Something went wrong on our side. Try again in a moment.' }, true);
   }
 };
-exports._test = { verify, printings, entryMessage, slabPoll, tradeTask, vaultCommand, tradeButton, pvButton };
+exports._test = { verify, printings, entryMessage, slabPoll, tradeTask, vaultCommand, tradeButton, pvButton, putUpButton, offerMenu, offerPick, offerForm };
