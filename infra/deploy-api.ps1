@@ -13,7 +13,7 @@ $art = "ktl-artifacts-$acct"
 node api/build.mjs
 if ($LASTEXITCODE -ne 0) { throw 'catalog build failed' }
 $zip = Join-Path $env:TEMP 'ktl-api.zip'; if (Test-Path $zip) { Remove-Item $zip }
-Compress-Archive -Path api\index.js, api\battles.js, api\catalog.json, api\package.json -DestinationPath $zip
+Compress-Archive -Path api\index.js, api\battles.js, api\playervault.js, api\catalog.json, api\package.json -DestinationPath $zip
 $key = "api-$((Get-FileHash $zip).Hash.Substring(0,12)).zip"
 aws s3 cp $zip "s3://$art/$key" --profile $Profile --region $Region | Out-Null
 

@@ -46,7 +46,7 @@ export default function Vault() {
   return (
     <>
       <div>
-        <h1 className="text-4xl sm:text-5xl">The Vault</h1>
+        <h1 className="text-4xl sm:text-5xl">Prize Vault</h1>
         <p className="mt-3 text-base sm:text-lg opacity-75 max-w-2xl">Every slab up for grabs. Each slab battle winner gets one of these at random, revealed on the Life Counter.</p>
       </div>
       {err && <div role="alert" className="alert alert-error"><span>{err}</span><button className="btn btn-xs btn-ghost" onClick={() => setErr('')}>Dismiss</button></div>}

@@ -81,6 +81,18 @@ Parameters:
   BridgeCodeKey:
     Type: String
     Default: unused
+  VaultsChannelId:
+    Type: String
+    Default: '1581061241751867482'
+    Description: Discord channel where players post [[Card]] to add it to their own vault. Empty turns the intake off.
+  RequestsChannelId:
+    Type: String
+    Default: '1581062307302211786'
+    Description: Discord channel where trade requests are posted with Accept / Decline buttons for the owner.
+  TradesChannelId:
+    Type: String
+    Default: '1581062283751333918'
+    Description: Discord channel for the public feed of cards put up for trade and completed trades.
 
 Conditions:
   HasApiCode: !Not [!Equals [!Ref ApiCodeKey, '']]
@@ -337,6 +349,32 @@ Resources:
         - { AttributeName: sk, KeyType: RANGE }
       PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: false }
 
+  # Player vaults and trades: a separate, private table. Only the API and the bot can read it, and the API only
+  # ever reads the signed-in player's own partition (plus the Up for Trades index). Kept if the stack is deleted.
+  PlayerVaultTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+        - { AttributeName: gsi1pk, AttributeType: S }
+        - { AttributeName: gsi1sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: pk, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+      GlobalSecondaryIndexes:
+        - IndexName: trade
+          KeySchema:
+            - { AttributeName: gsi1pk, KeyType: HASH }
+            - { AttributeName: gsi1sk, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+      TimeToLiveSpecification: { AttributeName: expires, Enabled: true }
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+      SSESpecification: { SSEEnabled: true }
+
   # ---------- API ----------
   ApiRole:
     Type: AWS::IAM::Role
@@ -353,6 +391,9 @@ Resources:
               - Effect: Allow
                 Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:Query, dynamodb:UpdateItem, dynamodb:DeleteItem]
                 Resource: !GetAtt Table.Arn
+              - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:Query, dynamodb:UpdateItem, dynamodb:DeleteItem, dynamodb:ConditionCheckItem]
+                Resource: [!GetAtt PlayerVaultTable.Arn, !Sub '${PlayerVaultTable.Arn}/index/*']
               - !If
                 - HasWatcher
                 - { Effect: Allow, Action: lambda:InvokeFunction, Resource: !Sub 'arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:${AWS::StackName}-deck-watcher' }
@@ -368,11 +409,13 @@ Resources:
       Runtime: nodejs24.x
       Handler: index.handler
       Role: !GetAtt ApiRole.Arn
-      Timeout: 10
-      MemorySize: 128
+      Timeout: 25
+      MemorySize: 256
       Environment:
         Variables:
           TABLE: !Ref Table
+          VAULT_TABLE: !Ref PlayerVaultTable
+          POD: ktl-2026
           WATCHER_FN: !If [HasWatcher, !Sub '${AWS::StackName}-deck-watcher', '']
           BOT_FN: !If [HasBot, !Sub '${AWS::StackName}-discord-bot', '']
       Code: !If
@@ -448,6 +491,10 @@ Resources:
             Statement:
               - { Effect: Allow, Action: [dynamodb:GetItem, dynamodb:PutItem], Resource: !GetAtt Table.Arn }
               - { Effect: Allow, Action: ssm:GetParameter, Resource: !Sub 'arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${AppName}/${AWS::StackName}/discord-bot-token' }
+              - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:Query, dynamodb:UpdateItem, dynamodb:DeleteItem, dynamodb:ConditionCheckItem]
+                Resource: [!GetAtt PlayerVaultTable.Arn, !Sub '${PlayerVaultTable.Arn}/index/*']
+              - { Effect: Allow, Action: lambda:InvokeFunction, Resource: !Sub 'arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:${AWS::StackName}-discord-bot' }
 
   WatcherFunction:
     Type: AWS::Lambda::Function
@@ -519,6 +566,11 @@ Resources:
           GUILD_ID: !Ref DiscordGuildId
           BATTLE_CHANNEL_ID: !Ref BattleChannelId
           SLAB_CHANNEL_ID: !Ref SlabChannelId
+          VAULT_TABLE: !Ref PlayerVaultTable
+          VAULTS_CHANNEL_ID: !Ref VaultsChannelId
+          REQUESTS_CHANNEL_ID: !Ref RequestsChannelId
+          TRADES_CHANNEL_ID: !Ref TradesChannelId
+          SELF_FN: !Sub '${AWS::StackName}-discord-bot'
           ADMIN_DISCORD_IDS: !Ref AdminDiscordIds
           TOKEN_PARAM: !Sub '/${AppName}/${AWS::StackName}/discord-bot-token'
           SITE_URL: !If [HasDomain, !Sub 'https://${SiteDomain}', !Sub 'https://${SiteDistribution.DomainName}']
@@ -631,6 +683,23 @@ Resources:
     Type: AWS::ApiGatewayV2::Route
     Condition: HasApiCode
     Properties: { ApiId: !Ref HttpApi, RouteKey: 'POST /pods/{pod}/vault', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+
+  RouteMyVaultGet:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: HasApiCode
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'GET /vault/me', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+  RouteMyVaultPost:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: HasApiCode
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'POST /vault/me', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+  RouteTradesGet:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: HasApiCode
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'GET /trades', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+  RouteTradesPost:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: HasApiCode
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'POST /trades', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
 
   ApiStage:
     Type: AWS::ApiGatewayV2::Stage

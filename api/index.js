@@ -16,11 +16,16 @@
 //   GET  /pods/{pod}/battles            slab battles and the slab vault (public); see battles.js
 //   POST /pods/{pod}/battles            battle actions: create, join, leave, start-voting, vote, set-winner, award, reopen, delete
 //   POST /pods/{pod}/vault              admin: add, update or remove a slab
+//   GET  /vault/me                      my private card vault (Discord sign-in only); see playervault.js
+//   POST /vault/me                      { action: bulk|update|remove|parse-moxfield, ... } on my own vault only
+//   GET  /trades                        { board: every card up for trade, mine: my trades }
+//   POST /trades                        { action: request|accept|decline|cancel|complete, ... }
 const { DynamoDBClient } = require('@aws-sdk/client-dynamodb');
 const { DynamoDBDocumentClient, PutCommand, QueryCommand, GetCommand, DeleteCommand, UpdateCommand } = require('@aws-sdk/lib-dynamodb');
 const { LambdaClient, InvokeCommand } = require('@aws-sdk/client-lambda');
 const catalog = require('./catalog.json');
 const battles = require('./battles.js');
+const playerVault = require('./playervault.js');
 
 const db = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 const lambda = new LambdaClient({});
@@ -59,11 +64,12 @@ exports.handler = async (e) => {
   const claims = (e.requestContext.authorizer && e.requestContext.authorizer.jwt.claims) || {};
   const isAdmin = String(claims['cognito:groups'] || '').includes('admin');
   const sub = claims.sub;
-  const pod = e.pathParameters.pod;
+  const pod = (e.pathParameters || {}).pod;
   const pk = 'POD#' + pod;
   const route = e.routeKey;
   let body = {};
   try { body = e.body ? JSON.parse(e.isBase64Encoded ? Buffer.from(e.body, 'base64').toString() : e.body) : {}; } catch { return res(400, { error: 'bad json' }); }
+  if (['GET /vault/me', 'POST /vault/me', 'GET /trades', 'POST /trades'].includes(route)) return vaultRoutes(route, claims, sub, body);
 
   if (route === 'GET /pods/{pod}/matches') return res(200, await q(pk, 'MATCH#'));
   if (route === 'POST /pods/{pod}/matches') {
@@ -193,6 +199,55 @@ exports.handler = async (e) => {
 
   return res(404, { error: 'not found' });
 };
+
+// ---------- player vaults and trades ----------
+const tell = async (msg) => { if (process.env.BOT_FN) await lambda.send(new InvokeCommand({ FunctionName: process.env.BOT_FN, InvocationType: 'Event', Payload: Buffer.from(JSON.stringify({ task: 'trade', ...msg })) })).catch(err => console.error('notify', err)); };
+async function vaultRoutes(route, claims, sub, body) {
+  if (!process.env.VAULT_TABLE) return res(409, { error: 'Player vaults are not set up yet' });
+  const me = discordIdOf(claims);
+  if (!me) return res(403, { error: 'Sign in with Discord to use your vault and trades.' });
+  const pv = playerVault({ db, VT: process.env.VAULT_TABLE, PT: T, pod: process.env.POD || 'ktl-2026' });
+  const u = await db.send(new GetCommand({ TableName: T, Key: { pk: 'POD#' + (process.env.POD || 'ktl-2026'), sk: 'USER#' + sub } })).then(r => r.Item || {});
+  const meName = u.player || String(claims.name || claims.preferred_username || 'Player');
+  try {
+    if (route === 'GET /vault/me') return res(200, { me: { id: me, name: meName, player: u.player || '' }, cards: await pv.list(me) });
+    if (route === 'POST /vault/me') {
+      if (body.action === 'bulk') {
+        const r = await pv.bulk(me, meName, body.cards);
+        const listed = r.added.filter(c => c.forTrade);
+        if (listed.length && body.announce !== false) await tell({ kind: 'listed', owner: me, ownerName: meName, cards: listed.slice(0, 5).map(c => c.name), count: listed.length });
+        return res(200, r);
+      }
+      if (body.action === 'update') {
+        const c = await pv.update(me, String(body.cardId || ''), body);
+        if (body.forTrade === true) await tell({ kind: 'listed', owner: me, ownerName: meName, cards: [c.name], count: 1, card: c });
+        return res(200, c);
+      }
+      if (body.action === 'remove') return res(200, await pv.remove(me, String(body.cardId || '')));
+      if (body.action === 'parse-moxfield') return res(200, await playerVault.moxfieldDeck(body.url));
+      return res(400, { error: 'unknown action' });
+    }
+    if (route === 'GET /trades') {
+      const [board, mine, pts] = await Promise.all([pv.board(), pv.myTrades(me), u.player ? pv.pointsLeft(u.player) : null]);
+      return res(200, { me: { id: me, name: meName, player: u.player || '', points: pts }, board, mine });
+    }
+    if (route === 'POST /trades') {
+      const a = body.action, id = String(body.id || '');
+      let t;
+      if (a === 'request') t = await pv.request(me, meName, body);
+      else if (a === 'accept' || a === 'decline') t = await pv.respond(me, id, a === 'accept');
+      else if (a === 'cancel') t = await pv.cancel(me, id);
+      else if (a === 'complete') { const r = await pv.complete(me, id); t = r.trade; if (!r.settled) { await tell({ kind: 'done-one', id: t.id, by: me }); return res(200, t); } }
+      else return res(400, { error: 'unknown action' });
+      await tell({ kind: t.status, id: t.id, by: me });
+      return res(200, t);
+    }
+  } catch (err) {
+    if (err.code && err.code >= 400 && err.code < 600) return res(err.code, { error: err.message });
+    throw err;
+  }
+  return res(404, { error: 'not found' });
+}
 
 // Surface known errors as their status code instead of a 500.
 const inner = exports.handler;

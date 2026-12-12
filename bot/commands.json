@@ -3,23 +3,139 @@
     "name": "battle",
     "description": "KTL slab battles",
     "type": 1,
-    "contexts": [0],
+    "contexts": [
+      0
+    ],
     "options": [
       {
-        "type": 1, "name": "start", "description": "Start a slab battle with 2 to 6 players. The line-up is locked in.",
+        "type": 1,
+        "name": "start",
+        "description": "Start a slab battle with 2 to 6 players. The line-up is locked in.",
         "options": [
-          { "type": 6, "name": "player1", "description": "Player 1", "required": true },
-          { "type": 6, "name": "player2", "description": "Player 2", "required": true },
-          { "type": 6, "name": "player3", "description": "Player 3" },
-          { "type": 6, "name": "player4", "description": "Player 4" },
-          { "type": 6, "name": "player5", "description": "Player 5" },
-          { "type": 6, "name": "player6", "description": "Player 6" },
-          { "type": 3, "name": "title", "description": "Name for this battle", "max_length": 80 }
+          {
+            "type": 6,
+            "name": "player1",
+            "description": "Player 1",
+            "required": true
+          },
+          {
+            "type": 6,
+            "name": "player2",
+            "description": "Player 2",
+            "required": true
+          },
+          {
+            "type": 6,
+            "name": "player3",
+            "description": "Player 3"
+          },
+          {
+            "type": 6,
+            "name": "player4",
+            "description": "Player 4"
+          },
+          {
+            "type": 6,
+            "name": "player5",
+            "description": "Player 5"
+          },
+          {
+            "type": 6,
+            "name": "player6",
+            "description": "Player 6"
+          },
+          {
+            "type": 3,
+            "name": "title",
+            "description": "Name for this battle",
+            "max_length": 80
+          }
         ]
       },
       {
-        "type": 1, "name": "winner", "description": "Name the winner of their running battle (Tluv only)",
-        "options": [ { "type": 6, "name": "player", "description": "Who won", "required": true } ]
+        "type": 1,
+        "name": "winner",
+        "description": "Name the winner of their running battle (Tluv only)",
+        "options": [
+          {
+            "type": 6,
+            "name": "player",
+            "description": "Who won",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "vault",
+    "description": "Your KTL card vault and trades",
+    "type": 1,
+    "contexts": [
+      0,
+      1
+    ],
+    "options": [
+      {
+        "type": 1,
+        "name": "show",
+        "description": "Show your vault (only you see it)"
+      },
+      {
+        "type": 1,
+        "name": "dm",
+        "description": "DM me my full vault list"
+      },
+      {
+        "type": 1,
+        "name": "trade",
+        "description": "Put a card up for trade, or take it off",
+        "options": [
+          {
+            "type": 3,
+            "name": "card",
+            "description": "Card in your vault (start typing)",
+            "required": true,
+            "autocomplete": true
+          },
+          {
+            "type": 5,
+            "name": "on",
+            "description": "Up for trade? (default: yes)"
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "remove",
+        "description": "Remove a card from your vault",
+        "options": [
+          {
+            "type": 3,
+            "name": "card",
+            "description": "Card in your vault (start typing)",
+            "required": true,
+            "autocomplete": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "player",
+        "description": "See what another player has up for trade",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Player",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "trades",
+        "description": "Your open trade requests"
       }
     ]
   }
