@@ -195,6 +195,49 @@ const T = (s) => console.log('\n' + s);
   const bad = L.signed({ type: 1 }); bad.headers['x-signature-ed25519'] = '00'.repeat(64);
   ok((await L.bot().handler(bad)).statusCode === 401, 'Bad signature rejected');
 
+  T('12. Trade buttons in Discord');
+  // #vaults confirmation -> owner puts it up for trade with one click
+  L.channelMsgs.C_VAULTS.push({ id: '902', channel_id: 'C_VAULTS', content: `[[${cards[7].name}]]`, author: { id: P.josiah.discord, username: 'jos' }, member: { nick: 'Josiah K' } });
+  n = discordLog.length; await L.bot().handler({ task: 'slab-poll' });
+  const e2 = since(n).find(x => x.body && x.body.components);
+  const add2 = e2.body.components.at(-1).components[0].custom_id;
+  res = await interact(P.josiah, { custom_id: add2, component_type: 2 }, 3);
+  const putBtn = res.data.components[0].components[0];
+  ok(putBtn.custom_id.startsWith('pt:') && /Put up for trade/.test(putBtn.label), 'Added-card message has a "Put up for trade" button');
+  res = await interact(P.trace, { custom_id: putBtn.custom_id, component_type: 2 }, 3, { message: { content: res.data.content, embeds: res.data.embeds } });
+  ok(res.data.flags === 64, 'Only the owner can put it up for trade');
+  n = discordLog.length;
+  res = await interact(P.josiah, { custom_id: putBtn.custom_id, component_type: 2 }, 3, { message: { content: 'x\nTrade is **off**. To offer it: …', embeds: [] } });
+  ok(res.type === 7 && /Up for trade/.test(res.data.content) && res.data.components.length === 0, 'Owner click lists it and removes the button', res.data);
+  const listing = since(n).find(x => x.path === '/channels/C_TRADES/messages');
+  const reqBtn = listing && listing.body.components[0].components.find(b => b.custom_id && b.custom_id.startsWith('tq:'));
+  ok(reqBtn && listing.body.components[0].components.some(b => b.style === 5), '#trades listing has "Request trade" and "Open Trades" buttons', listing && listing.body.components);
+  ok(reqBtn.custom_id.length <= 100, 'Button id fits Discord\'s 100-character limit');
+  // Josiah can't request his own; Jaxon gets a private offer menu
+  res = await interact(P.josiah, { custom_id: reqBtn.custom_id, component_type: 2 }, 3);
+  ok(res.data.flags === 64 && /your own/.test(res.data.content), 'Owner pressing Request trade is told it is their own card');
+  res = await interact(P.jaxon, { custom_id: reqBtn.custom_id, component_type: 2 }, 3);
+  const menu = res.data.components;
+  ok(res.data.flags === 64 && menu[0].components[0].type === 3 && menu[0].components[0].options.length > 0 && menu[1].components.some(b => /points/.test(b.label)) && menu[1].components.some(b => /cash/.test(b.label)), 'Requester gets a private menu: pick a card, points or cash', res.data);
+  // card offer via the select
+  n = discordLog.length;
+  const offerId = menu[0].components[0].options[0].value;
+  res = await interact(P.jaxon, { custom_id: menu[0].components[0].custom_id, component_type: 3, values: [offerId] }, 3);
+  ok(res.type === 7 && /Request sent/.test(res.data.content), 'Picking a card sends the request', res.data);
+  ok(since(n).some(x => x.path === '/channels/C_REQ/messages' && x.body.components), '#requests gets the request with Accept/Decline');
+  res = await interact(P.jaxon, { custom_id: menu[0].components[0].custom_id, component_type: 3, values: [offerId] }, 3);
+  ok(res.data.flags === 64 && /already/.test(res.data.content), 'A second request for the same card is refused');
+  // cash via the pop-up form (Trace has no other request for this card)
+  res = await interact(P.trace, { custom_id: reqBtn.custom_id, component_type: 2 }, 3);
+  const cashBtn = res.data.components.at(-1).components.find(b => /cash/.test(b.label));
+  res = await interact(P.trace, { custom_id: cashBtn.custom_id, component_type: 2 }, 3);
+  ok(res.type === 9 && res.data.components.length === 2, 'Cash button opens a pop-up form (amount + note)', res);
+  await L.db.send(new L.PutCommand({ TableName: E.VAULT_TABLE, Item: { pk: 'USER#' + P.trace.discord, sk: 'DAY#' + new Date().toISOString().slice(0, 10), requests: 0 } }));
+  res = await interact(P.trace, { custom_id: res.data.custom_id, components: [{ type: 1, components: [{ type: 4, custom_id: 'amount', value: '15' }] }, { type: 1, components: [{ type: 4, custom_id: 'note', value: 'Cash at the venue' }] }] }, 5);
+  ok(res.data.flags === 64 && /\$15 cash/.test(res.data.content), 'Form submit sends a $15 cash request', res.data);
+  const tr = (await call(P.josiah, 'GET /trades')).body.mine.filter(t => t.status === 'requested' && t.to.id === P.josiah.discord);
+  ok(tr.length === 2 && tr.some(t => t.note === 'Cash at the venue'), 'Owner sees both requests (with the note) on the site');
+
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });
