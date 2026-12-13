@@ -97,9 +97,9 @@ main h2.card-title, main h2 { color: #f5ecd5; }
 /* ---------- nav ---------- */
 .topbar { background: linear-gradient(180deg, #0a0f1fe6, #070a14d9); backdrop-filter: blur(10px); border-bottom: 1px solid #f4b94233;
   box-shadow: 0 1px 0 #000, 0 8px 24px -12px #000; }
-.topbar .menu a { font-family: 'Oxanium', sans-serif; text-transform: uppercase; letter-spacing: .05em; font-size: .74rem; padding: .45rem .5rem; }
-@media (min-width: 1536px) { .topbar .menu a { padding: .45rem .7rem; font-size: .78rem; } }
-.topbar .menu a.menu-active { background: transparent; color: var(--gold-hi); text-shadow: 0 0 12px #f4b942aa; box-shadow: inset 0 -2px 0 var(--gold); border-radius: .4rem .4rem 0 0; }
+.topbar .menu-horizontal a { font-family: 'Oxanium', sans-serif; text-transform: uppercase; letter-spacing: .05em; font-size: .74rem; padding: .45rem .5rem; }
+@media (min-width: 1536px) { .topbar .menu-horizontal a { padding: .45rem .7rem; font-size: .78rem; } }
+.topbar .menu-horizontal a.menu-active { background: transparent; color: var(--gold-hi); text-shadow: 0 0 12px #f4b942aa; box-shadow: inset 0 -2px 0 var(--gold); border-radius: .4rem .4rem 0 0; }
 
 /* ---------- banner ---------- */
 .banner { position: relative; border-radius: var(--radius-box); overflow: hidden; box-shadow: 0 0 0 1px #f4b94266, 0 0 40px -10px #3d8bff88, 0 0 60px -20px #ff5a2e88; }
