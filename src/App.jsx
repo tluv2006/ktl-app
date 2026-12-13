@@ -20,7 +20,8 @@ import SignInGate from './components/SignInGate.jsx';
 import World from './components/World.jsx';
 
 // Header keeps only these; everything else lives in the side menu.
-const links = [['/', 'Home'], ['/rules', 'Rules'], ['/gambit', 'Gambit Dice'], ['/modes', 'Mode Dice']];
+// The KTL logo at the top left is the Home button.
+const links = [['/rules', 'Rules'], ['/gambit', 'Gambit Dice'], ['/modes', 'Mode Dice']];
 
 // Simple line icons for the phone tab bar and the More sheet.
 const I = {
@@ -144,7 +145,7 @@ export default function App() {
         <div className="navbar topbar sticky top-0 z-30 px-3 sm:px-4 min-h-14">
           <div className="navbar-start w-auto flex-none gap-1">
             <button type="button" className="btn btn-ghost btn-square btn-sm [&_svg]:w-6 [&_svg]:h-6" onClick={() => setSide(true)} aria-label="Open menu" aria-expanded={side}><Icon d={I.menu} /></button>
-            <NavLink to="/" className="flex items-center gap-2 ml-1"><img src="/img/ktl.png" alt="KTL" className="h-10 w-auto drop-shadow-[0_0_10px_#f4b94266]" /></NavLink>
+            <NavLink to="/" end className="flex items-center gap-2 ml-1 rounded-lg transition hover:scale-105 hover:drop-shadow-[0_0_14px_#f4b942aa]" aria-label="Home" title="Home"><img src="/img/ktl.png" alt="KTL home" className="h-10 w-auto drop-shadow-[0_0_10px_#f4b94266]" /></NavLink>
           </div>
           <div className="navbar-center hidden md:flex flex-1 justify-center min-w-0">
             <ul className="menu menu-horizontal gap-1 px-0">
