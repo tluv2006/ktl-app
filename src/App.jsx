@@ -19,10 +19,9 @@ import { useAuth } from './auth.jsx';
 import SignInGate from './components/SignInGate.jsx';
 import World from './components/World.jsx';
 
-const links = [
-  ['/', 'Home'], ['/schedule', 'Schedule'], ['/rules', 'Rules'], ['/brackets', 'Brackets'], ['/standings', 'Standings'],
-  ['/shop', 'Shop'], ['/my-vault', 'My Vault'], ['/trades', 'Trades'], ['/vault', 'Prize Vault'], ['/decks', 'Decks'], ['/wheel', 'Wheel'], ['/life', 'Life'], ['/gambit', 'Gambit Dice'], ['/modes', 'Mode Dice']
-];
+// Header keeps only these; everything else lives in the side menu.
+// The KTL logo at the top left is the Home button.
+const links = [['/rules', 'Rules'], ['/gambit', 'Gambit Dice'], ['/modes', 'Mode Dice']];
 
 // Simple line icons for the phone tab bar and the More sheet.
 const I = {
@@ -40,25 +39,94 @@ const I = {
   swords: 'M4 20l6-6M14 4h6v6L9 21l-3-3zM20 20l-6-6M10 4H4v6l3 3',
   d20: 'M12 2l9 5v10l-9 5-9-5V7zM12 2v20M3 7l18 10M21 7L3 17',
   box: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
-  swap: 'M7 7h13l-4-4M17 17H4l4 4'
+  swap: 'M7 7h13l-4-4M17 17H4l4 4',
+  menu: 'M4 6h16M4 12h16M4 18h16',
+  x: 'M6 6l12 12M18 6L6 18',
+  down: 'M6 9l6 6 6-6',
+  out: 'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10'
 };
 const Icon = ({ d }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>;
 const tabs = [['/', 'Home', I.home], ['/schedule', 'Schedule', I.cal], ['/life', 'Life', I.heart], ['/shop', 'Shop', I.bag]];
-const more = [['/my-vault', 'My Vault', I.box], ['/trades', 'Trades', I.swap], ['/vault', 'Prize Vault', I.swords], ['/standings', 'Standings', I.trophy], ['/decks', 'Decks', I.cards], ['/rules', 'Rules', I.book], ['/brackets', 'Brackets', I.layers],
-  ['/wheel', 'Spin Wheel', I.wheel], ['/gambit', 'Gambit Dice', I.d20], ['/modes', 'Mode Dice', I.dice]];
+// Side menu (the ☰ button, and More on phones)
+const sections = [
+  ['League', [['/', 'Home', I.home], ['/schedule', 'Schedule', I.cal], ['/rules', 'Rules', I.book], ['/brackets', 'Brackets', I.layers], ['/standings', 'Standings', I.trophy], ['/decks', 'Decks', I.cards]]],
+  ['Play', [['/life', 'Life', I.heart], ['/wheel', 'Spin Wheel', I.wheel], ['/gambit', 'Gambit Dice', I.d20], ['/modes', 'Mode Dice', I.dice]]],
+  ['Cards & points', [['/shop', 'Shop', I.bag], ['/trades', 'Trades', I.swap], ['/vault', 'Prize Vault', I.swords], ['/my-vault', 'My Vault', I.box]]]
+];
+const sideRoutes = sections.flatMap(([, l]) => l.map(([to]) => to));
 
 const item = ({ isActive }) => (isActive ? 'menu-active' : '');
 
 // Sign-in is optional. Flip to true to require it for the whole site.
 const AUTH_ON = false;
 
-function UserChip({ user }) {
+function Avatar({ user }) {
   return (
-    <div className="flex items-center gap-2" title={user.email}>
-      <div className="avatar"><div className="w-8 rounded-full ring-2 ring-primary ring-offset-2 ring-offset-base-100 bg-base-300">
-        {user.picture ? <img src={user.picture} alt="" referrerPolicy="no-referrer" /> : <span className="flex items-center justify-center h-full text-sm">{(user.name || '?')[0].toUpperCase()}</span>}
-      </div></div>
-      <span className="hidden 2xl:inline text-sm font-medium">{user.name}</span>
+    <div className="avatar"><div className="w-8 rounded-full ring-2 ring-primary ring-offset-2 ring-offset-base-100 bg-base-300">
+      {user.picture ? <img src={user.picture} alt="" referrerPolicy="no-referrer" /> : <span className="flex items-center justify-center h-full text-sm">{(user.name || '?')[0].toUpperCase()}</span>}
+    </div></div>
+  );
+}
+
+// Profile name with a dropdown: My Vault, My Trades, Sign out.
+function ProfileMenu({ user, signOut }) {
+  const [open, setOpen] = useState(false);
+  const loc = useLocation();
+  useEffect(() => { setOpen(false); }, [loc.pathname]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const close = (e) => { if (e.type === 'keydown' ? e.key === 'Escape' : !e.target.closest('.profile-menu')) setOpen(false); };
+    document.addEventListener('mousedown', close); document.addEventListener('keydown', close);
+    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', close); };
+  }, [open]);
+  const row = 'flex items-center gap-3 [&_svg]:w-5 [&_svg]:h-5';
+  return (
+    <div className="profile-menu relative">
+      <button type="button" className="btn btn-ghost btn-sm h-10 gap-2 px-2" onClick={() => setOpen(o => !o)} aria-haspopup="menu" aria-expanded={open} title={user.email}>
+        <Avatar user={user} />
+        <span className="hidden sm:inline max-w-36 truncate text-sm font-medium normal-case">{user.name}</span>
+        <span className={'w-4 h-4 transition-transform ' + (open ? 'rotate-180' : '')}><Icon d={I.down} /></span>
+      </button>
+      {open && (
+        <ul role="menu" className="menu absolute right-0 top-full mt-2 w-56 frame p-2 z-40 shadow-xl">
+          <li className="menu-title flex-row items-center gap-2 normal-case">{user.name}{user.isAdmin && <span className="badge badge-warning badge-xs">admin</span>}</li>
+          <li><NavLink to="/my-vault" className={row} role="menuitem"><Icon d={I.box} />My Vault</NavLink></li>
+          <li><NavLink to="/trades" className={row} role="menuitem"><Icon d={I.swap} />My Trades</NavLink></li>
+          <li><NavLink to="/shop" className={row} role="menuitem"><Icon d={I.bag} />Shop</NavLink></li>
+          <li><button type="button" className={row} role="menuitem" onClick={signOut}><Icon d={I.out} />Sign out</button></li>
+        </ul>
+      )}
+    </div>
+  );
+}
+
+// Slide-in side menu from the left with every page.
+function SideMenu({ open, onClose }) {
+  useEffect(() => {
+    if (!open) return undefined;
+    const esc = (e) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', esc);
+    return () => document.removeEventListener('keydown', esc);
+  }, [open, onClose]);
+  return (
+    <div className={'fixed inset-0 z-50 ' + (open ? '' : 'pointer-events-none')} aria-hidden={!open}>
+      <div className={'absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-200 ' + (open ? 'opacity-100' : 'opacity-0')} onClick={onClose} />
+      <aside className={'side-menu absolute left-0 top-0 bottom-0 w-72 max-w-[85vw] bg-base-200 border-r border-primary/30 shadow-2xl flex flex-col transition-transform duration-200 ' + (open ? 'translate-x-0' : '-translate-x-full')} aria-label="All pages">
+        <div className="flex items-center justify-between px-4 h-14 border-b border-base-300">
+          <img src="/img/ktl.png" alt="KTL" className="h-9 w-auto" />
+          <button type="button" className="btn btn-ghost btn-sm btn-square [&_svg]:w-5 [&_svg]:h-5" onClick={onClose} aria-label="Close menu"><Icon d={I.x} /></button>
+        </div>
+        <nav className="flex-1 overflow-y-auto p-2">
+          {sections.map(([title, items]) => (
+            <ul key={title} className="menu w-full">
+              <li className="menu-title font-arcade tracking-wider">{title}</li>
+              {items.map(([to, label, d]) => (
+                <li key={to}><NavLink to={to} end={to === '/'} tabIndex={open ? 0 : -1} className={({ isActive }) => 'flex items-center gap-3 [&_svg]:w-5 [&_svg]:h-5 ' + (isActive ? 'menu-active' : '')}><Icon d={d} />{label}</NavLink></li>
+              ))}
+            </ul>
+          ))}
+        </nav>
+      </aside>
     </div>
   );
 }
@@ -66,27 +134,26 @@ function UserChip({ user }) {
 export default function App() {
   const { user, signOut } = useAuth();
   const loc = useLocation();
-  const [sheet, setSheet] = useState(false);
-  useEffect(() => { setSheet(false); window.scrollTo(0, 0); }, [loc.pathname]);
+  const [side, setSide] = useState(false);
+  useEffect(() => { setSide(false); window.scrollTo(0, 0); }, [loc.pathname]);
   if (AUTH_ON && !user) return <SignInGate />;
-  const moreActive = more.some(([to]) => loc.pathname === to);
+  const moreActive = sideRoutes.includes(loc.pathname) && !tabs.some(([to]) => to === loc.pathname);
   return (
     <div className="min-h-screen">
       <World />
       <div className="app-shell">
         <div className="navbar topbar sticky top-0 z-30 px-3 sm:px-4 min-h-14">
-          <div className="navbar-start w-auto flex-none">
-            <NavLink to="/" className="flex items-center gap-2 ml-1"><img src="/img/ktl.png" alt="KTL" className="h-10 w-auto drop-shadow-[0_0_10px_#f4b94266]" /></NavLink>
+          <div className="navbar-start w-auto flex-none gap-1">
+            <button type="button" className="btn btn-ghost btn-square btn-sm [&_svg]:w-6 [&_svg]:h-6" onClick={() => setSide(true)} aria-label="Open menu" aria-expanded={side}><Icon d={I.menu} /></button>
+            <NavLink to="/" end className="flex items-center gap-2 ml-1 rounded-lg transition hover:scale-105 hover:drop-shadow-[0_0_14px_#f4b942aa]" aria-label="Home" title="Home"><img src="/img/ktl.png" alt="KTL home" className="h-10 w-auto drop-shadow-[0_0_10px_#f4b94266]" /></NavLink>
           </div>
-          <div className="navbar-center hidden xl:flex flex-1 justify-center min-w-0">
-            <ul className="menu menu-horizontal gap-0 2xl:gap-0.5 px-0 [&_a]:px-1.5! 2xl:[&_a]:px-3!">
+          <div className="navbar-center hidden md:flex flex-1 justify-center min-w-0">
+            <ul className="menu menu-horizontal gap-1 px-0">
               {links.map(([to, label]) => <li key={to}><NavLink to={to} end={to === '/'} className={item}>{label}</NavLink></li>)}
             </ul>
           </div>
           <div className="navbar-end w-auto flex-none ml-auto gap-2">
-            {user && user.isAdmin && <span className="badge badge-warning badge-sm">admin</span>}
-            {user ? <><UserChip user={user} /><button className="btn btn-sm btn-outline" onClick={signOut}>Sign out</button></>
-              : <NavLink to="/signin" className="btn btn-sm btn-warning">Sign in</NavLink>}
+            {user ? <ProfileMenu user={user} signOut={signOut} /> : <NavLink to="/signin" className="btn btn-sm btn-warning">Sign in</NavLink>}
           </div>
         </div>
 
@@ -126,20 +193,9 @@ export default function App() {
         {tabs.map(([to, label, d]) => (
           <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'active' : '')}><Icon d={d} /><span className="tab-label">{label}</span></NavLink>
         ))}
-        <button type="button" className={moreActive || sheet ? 'active' : ''} onClick={() => setSheet(s => !s)} aria-expanded={sheet}><Icon d={I.more} /><span className="tab-label">More</span></button>
+        <button type="button" className={moreActive || side ? 'active' : ''} onClick={() => setSide(true)} aria-expanded={side}><Icon d={I.more} /><span className="tab-label">More</span></button>
       </nav>
-      {sheet && (
-        <div className="fixed inset-0 z-[35] xl:hidden" onClick={() => setSheet(false)}>
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
-          <div className="absolute left-3 right-3 bottom-[calc(64px+env(safe-area-inset-bottom))]" onClick={e => e.stopPropagation()}><div className="frame p-3 grid grid-cols-3 gap-2">
-            {more.map(([to, label, d]) => (
-              <NavLink key={to} to={to} className={({ isActive }) => 'flex flex-col items-center gap-1 rounded-box py-3 text-xs font-arcade uppercase tracking-wider [&_svg]:w-6 [&_svg]:h-6 ' + (isActive ? 'bg-primary/15 text-primary' : 'text-base-content/80 hover:bg-base-300')}>
-                <Icon d={d} /><span>{label}</span>
-              </NavLink>
-            ))}
-          </div></div>
-        </div>
-      )}
+      <SideMenu open={side} onClose={() => setSide(false)} />
     </div>
   );
 }
