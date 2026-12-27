@@ -24,7 +24,7 @@ const DEFAULT_CLOSE = '2026-12-30T08:59:59Z';
 const rid = () => crypto.randomBytes(6).toString('hex');
 const cleanName = (s) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 40);
 
-module.exports = function tournament({ db, T, q, res, pk, claims = {}, isAdmin, sub, body, PLAYERS }) {
+module.exports = function tournament({ db, T, q, res, pk, claims = {}, isAdmin, sub, body, PLAYERS, DECKS }) {
   const myPlayer = async () => (sub ? ((await db.send(new GetCommand({ TableName: T, Key: { pk, sk: 'USER#' + sub } }))).Item || {}).player || '' : '');
 
   async function leaderState() {
@@ -36,7 +36,12 @@ module.exports = function tournament({ db, T, q, res, pk, claims = {}, isAdmin, 
   }
 
   async function voteChoices() {
-    const decks = (await q(pk, 'DECK#')).filter(d => !d.hidden).map(d => ({ id: d.moxId, name: d.name || d.commander, commander: d.commander || '', art: d.art || '', player: d.player || '' }));
+    // Built-in decks plus Discord forum decks, matched the same way as the Decks page (src/data/useDecks.js).
+    const rows = await q(pk, 'DECK#');
+    const art = Object.fromEntries(rows.map(d => [d.moxId, d.art || '']));
+    const known = new Set(DECKS.map(d => d.id));
+    const decks = DECKS.map(d => ({ ...d, art: art[d.id] || '' })).concat(rows.filter(d => !d.hidden && !known.has(d.moxId))
+      .map(d => ({ id: d.moxId, name: d.name || d.commander, commander: d.commander || '', art: d.art || '', player: d.player || '' })));
     return { players: PLAYERS, decks };
   }
 

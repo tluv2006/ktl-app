@@ -34,6 +34,7 @@ export default function Votes() {
 
   const deckLabel = (id) => { const d = data.choices.decks.find(x => x.id === id); return d ? `${d.name}${d.player ? ' (' + d.player + ')' : ''}` : id; };
   const label = (cat, choice) => (cat.kind === 'player' ? choice : deckLabel(choice));
+  const deckGroups = [...data.choices.players, ''].map(p => [p || 'Other', data.choices.decks.filter(d => (data.choices.players.includes(d.player) ? d.player : '') === p)]).filter(([, list]) => list.length);
   const canVote = data.open && !!data.me.player;
   const closes = new Date(data.closesAt).toLocaleString('en-US', { timeZone: 'America/Anchorage', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
 
@@ -70,7 +71,8 @@ export default function Votes() {
               <p className="opacity-70 text-sm">{cat.hint}</p>
               <select className="select select-bordered w-full mt-2" disabled={!canVote || busy} value={mine} onChange={e => e.target.value && post({ action: 'vote', category: cat.id, choice: e.target.value })}>
                 <option value="">{mine ? 'Change your vote' : 'Pick one'}</option>
-                {options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                {cat.kind === 'player' ? options.map(([v, l]) => <option key={v} value={v}>{l}</option>) : deckGroups.map(([owner, list]) => (
+                  <optgroup key={owner} label={owner}>{list.map(d => <option key={d.id} value={d.id}>{d.name} - {d.commander}</option>)}</optgroup>))}
               </select>
               {mine && <div className="text-sm mt-1">Your vote: <b>{label(cat, mine)}</b></div>}
               {pickedDeck && pickedDeck.art && <img src={pickedDeck.art} alt={pickedDeck.commander} className="rounded-box mt-2 max-h-40 object-cover" />}

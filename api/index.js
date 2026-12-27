@@ -174,7 +174,7 @@ exports.handler = async (e) => {
   }
 
   if (route.endsWith('/leader') || route.endsWith('/votes')) {
-    const t = tournament({ db, T, q, res, pk, claims, isAdmin, sub, body, PLAYERS });
+    const t = tournament({ db, T, q, res, pk, claims, isAdmin, sub, body, PLAYERS, DECKS: catalog.decks });
     if (route === 'GET /pods/{pod}/leader') return t.getLeader();
     if (route === 'POST /pods/{pod}/leader') return t.postLeader();
     if (route === 'GET /pods/{pod}/votes') return t.getVotes();

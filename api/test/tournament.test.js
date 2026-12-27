@@ -95,7 +95,8 @@ test('votes: closed by default, sign-in required', async () => {
   assert.equal(r.status, 200);
   assert.equal(r.body.open, false);
   assert.deepEqual(r.body.categories.map(c => c.name), ['Top art', 'Top deck to play with', 'Top deck to play against', 'Top player to play']);
-  assert.deepEqual(r.body.choices.decks.map(d => d.id), ['abc', 'def']); // hidden decks left out
+  const ids = r.body.choices.decks.map(d => d.id);
+  assert.ok(ids.includes('abc') && ids.includes('def') && !ids.includes('hid')); // forum decks in, hidden ones left out
   assert.equal(r.body.results, null);
   const v = await call('POST /pods/{pod}/votes', { sub: 'jax', body: { action: 'vote', category: 'art', choice: 'abc' } });
   assert.equal(v.status, 409);
@@ -154,6 +155,17 @@ test('votes: open until the end of Dec 29 Alaska time, then closed by itself', a
   assert.equal(r.body.open, false);
   assert.equal((await call('POST /pods/{pod}/votes', { sub: 'jax', body: { action: 'vote', category: 'player', choice: 'Josiah' } })).status, 409);
   assert.deepEqual(r.body.mine, { player: 'Uncle T' });
+});
+
+test('votes: built-in decks are listed under their owner and can be voted for', async () => {
+  const catalog = require('../catalog.json');
+  await call('POST /pods/{pod}/votes', { sub: 'host', admin: true, body: { action: 'state', open: true, closesAt: '2099-01-01T00:00:00Z' } });
+  table.delete(PK + '|DECK#abc');
+  const r = await call('GET /pods/{pod}/votes', { sub: 'jax' });
+  for (const d of catalog.decks) assert.equal(r.body.choices.decks.find(x => x.id === d.id).player, d.player);
+  assert.equal(new Set(r.body.choices.decks.map(d => d.id)).size, r.body.choices.decks.length, 'ids are unique');
+  const noLink = catalog.decks.find(d => d.id.includes(':'));
+  assert.equal((await call('POST /pods/{pod}/votes', { sub: 'jax', body: { action: 'vote', category: 'art', choice: noLink.id } })).status, 200);
 });
 
 test('votes: the host can move the closing time or close early', async () => {
