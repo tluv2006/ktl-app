@@ -6,7 +6,7 @@
 //   GET  /pods/{pod}/votes    signed in: the categories, what you can vote for, your own votes;
 //                             results only once the host reveals them (the admin always sees them)
 //   POST /pods/{pod}/votes    { action: 'vote', category, choice } as your linked player, while voting is open
-//                             admin: { action: 'state', open?, reveal? }
+//                             admin: { action: 'state', open?, reveal?, closesAt? }; voting also closes by itself at closesAt
 //
 // Keys: LEAD#<time>#<id> for ledger entries, VOTESTATE for voting open/reveal, VOTE#<category>#<player> for a ballot.
 const crypto = require('crypto');
@@ -19,6 +19,8 @@ const CATEGORIES = [
   { id: 'player', name: 'Top player to play', kind: 'player', hint: 'The person who made games the most fun. You cannot vote for yourself.' }
 ];
 const CAT = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+// Votes can be changed until the end of Dec 29, 2026 in Alaska (11:59 PM AKST), when the group leaves. The host can move it.
+const DEFAULT_CLOSE = '2026-12-30T08:59:59Z';
 const rid = () => crypto.randomBytes(6).toString('hex');
 const cleanName = (s) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 40);
 
@@ -40,7 +42,7 @@ module.exports = function tournament({ db, T, q, res, pk, claims = {}, isAdmin, 
 
   async function voteState() {
     const [st, ballots] = await Promise.all([db.send(new GetCommand({ TableName: T, Key: { pk, sk: 'VOTESTATE' } })).then(r => r.Item || {}), q(pk, 'VOTE#')]);
-    return { open: !!st.open, reveal: !!st.reveal, ballots };
+    return { open: !!st.open, reveal: !!st.reveal, closesAt: st.closesAt || DEFAULT_CLOSE, ballots };
   }
   const tally = (ballots) => {
     const out = Object.fromEntries(CATEGORIES.map(c => [c.id, {}]));
@@ -78,7 +80,7 @@ module.exports = function tournament({ db, T, q, res, pk, claims = {}, isAdmin, 
       const [s, choices, me] = await Promise.all([voteState(), voteChoices(), myPlayer()]);
       const mine = Object.fromEntries(s.ballots.filter(b => b.voter === me && me).map(b => [b.category, b.choice]));
       const voters = new Set(s.ballots.map(b => b.voter)).size;
-      return res(200, { open: s.open, reveal: s.reveal, categories: CATEGORIES, choices, me: { player: me, isAdmin }, mine, voters, results: s.reveal || isAdmin ? tally(s.ballots) : null });
+      return res(200, { open: s.open && Date.now() <= Date.parse(s.closesAt), closesAt: s.closesAt, reveal: s.reveal, categories: CATEGORIES, choices, me: { player: me, isAdmin }, mine, voters, results: s.reveal || isAdmin ? tally(s.ballots) : null });
     },
 
     async postVotes() {
@@ -86,7 +88,8 @@ module.exports = function tournament({ db, T, q, res, pk, claims = {}, isAdmin, 
       if (body.action === 'state') {
         if (!isAdmin) return res(403, { error: 'admin only' });
         const cur = await voteState();
-        const next = { open: typeof body.open === 'boolean' ? body.open : cur.open, reveal: typeof body.reveal === 'boolean' ? body.reveal : cur.reveal };
+        if (body.closesAt !== undefined && Number.isNaN(Date.parse(body.closesAt))) return res(400, { error: 'closesAt must be a date and time' });
+        const next = { open: typeof body.open === 'boolean' ? body.open : cur.open, reveal: typeof body.reveal === 'boolean' ? body.reveal : cur.reveal, closesAt: body.closesAt !== undefined ? new Date(body.closesAt).toISOString() : cur.closesAt };
         await db.send(new PutCommand({ TableName: T, Item: { pk, sk: 'VOTESTATE', ...next, by: sub, at: new Date().toISOString() } }));
         return res(200, next);
       }
@@ -96,7 +99,7 @@ module.exports = function tournament({ db, T, q, res, pk, claims = {}, isAdmin, 
         const me = await myPlayer();
         if (!me) return res(403, { error: 'Your account is not linked to a player yet. Ask the host.' });
         const s = await voteState();
-        if (!s.open) return res(409, { error: 'Voting is closed' });
+        if (!s.open || Date.now() > Date.parse(s.closesAt)) return res(409, { error: 'Voting is closed' });
         const choice = String(body.choice || '');
         if (cat.kind === 'player') {
           if (!PLAYERS.includes(choice)) return res(400, { error: 'Pick a player on the roster' });

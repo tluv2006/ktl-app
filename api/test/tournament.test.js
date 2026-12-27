@@ -138,3 +138,29 @@ test('votes: reveal shows results to everyone; closing stops new votes', async (
   const late = await call('POST /pods/{pod}/votes', { sub: 'jax', body: { action: 'vote', category: 'player', choice: 'Josiah' } });
   assert.equal(late.status, 409);
 });
+
+test('votes: open until the end of Dec 29 Alaska time, then closed by itself', async (t) => {
+  await call('POST /pods/{pod}/votes', { sub: 'host', admin: true, body: { action: 'state', open: true } });
+  const real = Date.now;
+  t.after(() => { Date.now = real; });
+  Date.now = () => Date.parse('2026-12-29T23:00:00-09:00'); // 11 PM Dec 29 in Alaska
+  let r = await call('GET /pods/{pod}/votes', { sub: 'jax' });
+  assert.equal(r.body.closesAt, '2026-12-30T08:59:59Z');
+  assert.equal(r.body.open, true);
+  assert.equal((await call('POST /pods/{pod}/votes', { sub: 'jax', body: { action: 'vote', category: 'player', choice: 'Josiah' } })).status, 200);
+  assert.equal((await call('POST /pods/{pod}/votes', { sub: 'jax', body: { action: 'vote', category: 'player', choice: 'Uncle T' } })).status, 200, 'still changeable');
+  Date.now = () => Date.parse('2026-12-30T00:01:00-09:00'); // just after midnight
+  r = await call('GET /pods/{pod}/votes', { sub: 'jax' });
+  assert.equal(r.body.open, false);
+  assert.equal((await call('POST /pods/{pod}/votes', { sub: 'jax', body: { action: 'vote', category: 'player', choice: 'Josiah' } })).status, 409);
+  assert.deepEqual(r.body.mine, { player: 'Uncle T' });
+});
+
+test('votes: the host can move the closing time or close early', async () => {
+  await call('POST /pods/{pod}/votes', { sub: 'host', admin: true, body: { action: 'state', open: true, closesAt: '2026-12-31T08:59:59Z' } });
+  let r = await call('GET /pods/{pod}/votes', { sub: 'jax' });
+  assert.equal(r.body.closesAt, '2026-12-31T08:59:59.000Z');
+  assert.equal((await call('POST /pods/{pod}/votes', { sub: 'host', admin: true, body: { action: 'state', closesAt: 'soon' } })).status, 400);
+  await call('POST /pods/{pod}/votes', { sub: 'host', admin: true, body: { action: 'state', open: false } });
+  assert.equal((await call('POST /pods/{pod}/votes', { sub: 'jax', body: { action: 'vote', category: 'player', choice: 'Josiah' } })).status, 409);
+});

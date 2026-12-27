@@ -35,12 +35,13 @@ export default function Votes() {
   const deckLabel = (id) => { const d = data.choices.decks.find(x => x.id === id); return d ? `${d.name}${d.player ? ' (' + d.player + ')' : ''}` : id; };
   const label = (cat, choice) => (cat.kind === 'player' ? choice : deckLabel(choice));
   const canVote = data.open && !!data.me.player;
+  const closes = new Date(data.closesAt).toLocaleString('en-US', { timeZone: 'America/Anchorage', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
 
   return (
     <>
       <div>
         <h1 className="text-4xl sm:text-5xl">Tournament Votes</h1>
-        <p className="mt-3 text-base sm:text-lg opacity-75 max-w-2xl">One vote per category. You can change it until voting closes. Results are revealed at the ceremony.</p>
+        <p className="mt-3 text-base sm:text-lg opacity-75 max-w-2xl">One vote per category. You can change your votes until {closes}. Results are revealed at the ceremony.</p>
         <div className="mt-3 flex flex-wrap gap-2 items-center">
           <span className={'badge badge-lg ' + (data.open ? 'badge-success' : 'badge-warning')}>{data.open ? 'Voting open' : 'Voting closed'}</span>
           <span className="badge badge-lg badge-outline">{data.voters} {data.voters === 1 ? 'player has' : 'players have'} voted</span>
