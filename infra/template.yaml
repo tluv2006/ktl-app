@@ -684,6 +684,23 @@ Resources:
     Condition: HasApiCode
     Properties: { ApiId: !Ref HttpApi, RouteKey: 'POST /pods/{pod}/vault', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
 
+  RouteLeaderGet:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: HasApiCode
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'GET /pods/{pod}/leader', AuthorizationType: NONE, Target: !Sub 'integrations/${ApiIntegration}' }
+  RouteLeaderPost:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: HasApiCode
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'POST /pods/{pod}/leader', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+  RouteVotesGet:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: HasApiCode
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'GET /pods/{pod}/votes', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+  RouteVotesPost:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: HasApiCode
+    Properties: { ApiId: !Ref HttpApi, RouteKey: 'POST /pods/{pod}/votes', AuthorizationType: JWT, AuthorizerId: !Ref ApiAuthorizer, Target: !Sub 'integrations/${ApiIntegration}' }
+
   RouteMyVaultGet:
     Type: AWS::ApiGatewayV2::Route
     Condition: HasApiCode

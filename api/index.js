@@ -16,6 +16,8 @@
 //   GET  /pods/{pod}/battles            slab battles and the slab vault (public); see battles.js
 //   POST /pods/{pod}/battles            battle actions: create, join, leave, start-voting, vote, set-winner, award, reopen, delete
 //   POST /pods/{pod}/vault              admin: add, update or remove a slab
+//   GET  /pods/{pod}/leader             tournament leader points (public); POST adds or removes an entry (admin); see tournament.js
+//   GET  /pods/{pod}/votes              end-of-week votes (signed in); POST votes, or opens/reveals voting (admin)
 //   GET  /vault/me                      my private card vault (Discord sign-in only); see playervault.js
 //   POST /vault/me                      { action: bulk|update|remove|parse-moxfield, ... } on my own vault only
 //   GET  /trades                        { board: every card up for trade, mine: my trades }
@@ -26,6 +28,7 @@ const { LambdaClient, InvokeCommand } = require('@aws-sdk/client-lambda');
 const catalog = require('./catalog.json');
 const battles = require('./battles.js');
 const playerVault = require('./playervault.js');
+const tournament = require('./tournament.js');
 
 const db = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 const lambda = new LambdaClient({});
@@ -168,6 +171,14 @@ exports.handler = async (e) => {
     if (!sub) return res(401, { error: 'sign in first' });
     if (route === 'POST /pods/{pod}/battles') return b.act();
     if (route === 'POST /pods/{pod}/vault') return b.vault();
+  }
+
+  if (route.endsWith('/leader') || route.endsWith('/votes')) {
+    const t = tournament({ db, T, q, res, pk, claims, isAdmin, sub, body, PLAYERS });
+    if (route === 'GET /pods/{pod}/leader') return t.getLeader();
+    if (route === 'POST /pods/{pod}/leader') return t.postLeader();
+    if (route === 'GET /pods/{pod}/votes') return t.getVotes();
+    if (route === 'POST /pods/{pod}/votes') return t.postVotes();
   }
 
   if (route === 'GET /pods/{pod}/decks') {

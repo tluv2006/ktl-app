@@ -14,6 +14,7 @@ import Shop from './pages/Shop.jsx';
 import Vault from './pages/Vault.jsx';
 import MyVault from './pages/MyVault.jsx';
 import Trades from './pages/Trades.jsx';
+import Votes from './pages/Votes.jsx';
 import { Terms, Privacy } from './pages/Legal.jsx';
 import { useAuth } from './auth.jsx';
 import SignInGate from './components/SignInGate.jsx';
@@ -49,7 +50,7 @@ const Icon = ({ d }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColo
 const tabs = [['/', 'Home', I.home], ['/schedule', 'Schedule', I.cal], ['/life', 'Life', I.heart], ['/shop', 'Shop', I.bag]];
 // Side menu (the ☰ button, and More on phones)
 const sections = [
-  ['League', [['/', 'Home', I.home], ['/schedule', 'Schedule', I.cal], ['/rules', 'Rules', I.book], ['/brackets', 'Brackets', I.layers], ['/standings', 'Standings', I.trophy], ['/decks', 'Decks', I.cards]]],
+  ['League', [['/', 'Home', I.home], ['/schedule', 'Schedule', I.cal], ['/rules', 'Rules', I.book], ['/brackets', 'Brackets', I.layers], ['/standings', 'Standings', I.trophy], ['/votes', 'Votes', I.heart], ['/decks', 'Decks', I.cards]]],
   ['Play', [['/life', 'Life', I.heart], ['/wheel', 'Spin Wheel', I.wheel], ['/gambit', 'Gambit Dice', I.d20], ['/modes', 'Mode Dice', I.dice]]],
   ['Cards & points', [['/shop', 'Shop', I.bag], ['/trades', 'Trades', I.swap], ['/vault', 'Prize Vault', I.swords], ['/my-vault', 'My Vault', I.box]]]
 ];
@@ -171,6 +172,7 @@ export default function App() {
             <Route path="/vault" element={<Vault />} />
             <Route path="/my-vault" element={<MyVault />} />
             <Route path="/trades" element={<Trades />} />
+            <Route path="/votes" element={<Votes />} />
             <Route path="/battles" element={<Navigate to="/life" replace />} />
             <Route path="/signin" element={<SignInGate />} />
             <Route path="/terms" element={<Terms />} />
